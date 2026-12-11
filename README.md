@@ -48,7 +48,7 @@ The baseline is TF-IDF on words and word pairs with logistic regression ([textcl
 | 1 | 90.85% | 34 min |
 | 2 | **92.40%** | 55 min |
 
-A training step takes about 2 seconds on 8 cores (timed before choosing the training size), so 20,000 articles × 2 epochs fit in under an hour. The second epoch added 1.5 points; a third would have cost another 25 minutes, and wasn't tried.
+A training step takes about 2 seconds on 8 cores (timed before choosing the training size), so 20,000 articles × 2 epochs fit in under an hour. The second epoch added 1.5 points; a third would have cost about 20 more minutes, and wasn't tried.
 
 ### 3. Making it fast and small
 

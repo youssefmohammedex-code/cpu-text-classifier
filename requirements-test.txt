@@ -1,0 +1,6 @@
+# The tests run against the served model only, so CI needs no PyTorch.
+pytest==9.2.0
+httpx==0.29.0
+pandas
+pyarrow
+ruff==0.17.7

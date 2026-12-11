@@ -1,0 +1,10 @@
+# Everything: training, export, benchmark, tests. Install PyTorch's CPU build first:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+-r requirements-serve.txt
+-r requirements-test.txt
+transformers==4.57.6
+datasets==5.0.1
+scikit-learn==1.10.0
+joblib==1.6.0
+onnx==1.23.2
+matplotlib==3.11.2

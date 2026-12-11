@@ -1,0 +1,14 @@
+[project]
+name = "cpu-text-classifier"
+version = "1.0.0"
+description = "A news-topic classifier fine-tuned and optimized for CPU inference, served with FastAPI"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = [".venv"]

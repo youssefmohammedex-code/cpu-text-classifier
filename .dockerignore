@@ -1,0 +1,12 @@
+.venv
+.git
+data
+results
+docs
+tests
+models/*
+!models/minilm-onnx
+models/minilm-onnx/model.onnx
+**/__pycache__
+.pytest_cache
+.ruff_cache

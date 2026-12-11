@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+data/
+# Training outputs are large; only the served int8 model and its tokenizer are committed.
+models/*
+!models/minilm-onnx/
+models/minilm-onnx/model.onnx
+models/minilm-onnx/config.json

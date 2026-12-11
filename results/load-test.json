@@ -1,0 +1,13 @@
+{
+  "note": "scripts/load_test.py against uvicorn api.main:app (one worker, int8 model), client and server on the same laptop. 400 requests per row; the 2000-request rows check the tail isn't start-up.",
+  "cpu": "AMD Ryzen 7 4750U (8 cores), 16 GB RAM, Windows 11",
+  "default_threads": [
+    {"requests": 400, "concurrency": 1, "errors": 0, "requests_per_s": 76.3, "p50_ms": 12.9, "p95_ms": 15.9},
+    {"requests": 400, "concurrency": 4, "errors": 0, "requests_per_s": 141.4, "p50_ms": 27.1, "p95_ms": 37.6},
+    {"requests": 400, "concurrency": 16, "errors": 0, "requests_per_s": 76.6, "p50_ms": 86.2, "p95_ms": 667.4},
+    {"requests": 2000, "concurrency": 8, "errors": 0, "requests_per_s": 107.2, "p50_ms": 55.9, "p95_ms": 182.0},
+    {"requests": 2000, "concurrency": 16, "errors": 0, "requests_per_s": 83.1, "p50_ms": 81.3, "p95_ms": 712.3}
+  ],
+  "threads_per_request_at_concurrency_16": {"1": 80.1, "2": 83.0, "4": 90.5},
+  "tried_and_dropped": "Letting only 1, 2 or 4 inferences run at once (a semaphore) left the concurrency-16 tail at 640-670 ms, so it was removed."
+}

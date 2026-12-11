@@ -1,0 +1,208 @@
+# CPU text classifier
+
+[![ci](https://github.com/youssefmohammedex-code/cpu-text-classifier/actions/workflows/ci.yml/badge.svg)](https://github.com/youssefmohammedex-code/cpu-text-classifier/actions/workflows/ci.yml)
+
+A news-topic classifier that is trained, optimized and served entirely on a laptop CPU (AMD Ryzen 7 4750U, 16 GB RAM, no GPU). It sorts English news text into **World, Sports, Business or Sci/Tech**.
+
+- **Trained on the CPU in 55 minutes:** MiniLM-L6 (22.7M parameters) fine-tuned on 20,000 AG News articles.
+- **92.2% accuracy on the 7,600-article held-out test set,** against 89.5% for a TF-IDF baseline.
+- **Made 2.9× faster and 4× smaller for serving:** ONNX export plus int8 quantization take one text from 15.4 ms to 5.3 ms and the model from 91 MB to 23 MB, for −0.07 points of accuracy.
+- **Served by FastAPI without PyTorch:** the API runs on ONNX Runtime and the `tokenizers` library only. Docker image included; CI builds it and calls it.
+
+![Accuracy against latency for each model variant](docs/tradeoff.png)
+
+## Results at a glance
+
+Held-out test set, 7,600 articles, scored once at the end. Latency is one text at a time (what one API request sees); throughput is batches of 32. 8 CPU threads.
+
+| Model | Accuracy | Macro-F1 | Size | Latency p50 | p95 | Texts/s |
+|---|---|---|---|---|---|---|
+| TF-IDF + logistic regression | 89.50% | 0.895 | 5.7 MB | 0.6 ms | 0.7 ms | 12,762 |
+| MiniLM, PyTorch fp32 | **92.25%** | 0.922 | 90.9 MB | 15.4 ms | 19.5 ms | 89 |
+| MiniLM, PyTorch dynamic int8 | 92.17% | 0.922 | 58.6 MB | 22.1 ms | 28.6 ms | 91 |
+| MiniLM, ONNX fp32 | **92.25%** | 0.922 | 91.0 MB | 9.8 ms | 14.3 ms | 106 |
+| **MiniLM, ONNX int8 (served)** | 92.18% | 0.922 | **23.0 MB** | **5.3 ms** | **8.1 ms** | **130** |
+
+Raw numbers, with every prediction: [results/](results/).
+
+## How it was built
+
+### 1. Data and a baseline
+
+[AG News](https://huggingface.co/datasets/fancyzhx/ag_news) has 120,000 training and 7,600 test articles (headline plus first sentence), 4 balanced topics. [textclf/data.py](textclf/data.py) fixes three splits:
+
+- **train:** 20,000 training articles, 5,000 per topic. Small enough to fine-tune on a CPU in under an hour.
+- **dev:** 2,000 other training articles. Every choice (epochs, which variant to serve) was made on dev.
+- **test:** the official 7,600-article test set, scored once at the end, after the served model was chosen.
+
+The text has broken HTML escapes from its source feeds (`world #39;s` for "world's"); `clean()` repairs them, with tests.
+
+The baseline is TF-IDF on words and word pairs with logistic regression ([textclf/baseline.py](textclf/baseline.py)). It fits in 11–18 seconds and reaches **90.3% on dev**, whatever the regularization strength (90.15–90.30% for C from 1 to 30). That's a high bar: news topics are largely decided by keywords.
+
+### 2. Fine-tuning on the CPU
+
+[textclf/train.py](textclf/train.py) fine-tunes [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), a 6-layer, 22.7M-parameter model, with a plain PyTorch loop: batches of 32 padded only to their longest text, AdamW at 1e-4, linear warm-up and decay, 2 epochs.
+
+| Epoch | Dev accuracy | Time |
+|---|---|---|
+| 1 | 90.85% | 34 min |
+| 2 | **92.40%** | 55 min |
+
+A training step takes about 2 seconds on 8 cores (timed before choosing the training size), so 20,000 articles × 2 epochs fit in under an hour. The second epoch added 1.5 points; a third would have cost another 25 minutes, and wasn't tried.
+
+### 3. Making it fast and small
+
+[textclf/export.py](textclf/export.py) exports the model to ONNX, then applies dynamic int8 quantization (weights stored as 8-bit integers, activations quantized on the fly). [textclf/benchmark.py](textclf/benchmark.py) scores each variant on the same texts. On dev:
+
+| Dev, 2,000 texts | Accuracy | Size | 1 text, 8 threads | 1 text, 1 thread |
+|---|---|---|---|---|
+| TF-IDF | 90.30% | 5.7 MB | 0.6 ms | 0.6 ms |
+| PyTorch fp32 | 92.40% | 90.9 MB | 14.9 ms | 25.8 ms |
+| PyTorch int8 | 92.50% | 58.6 MB | 17.5 ms | 21.5 ms |
+| ONNX fp32 | 92.40% | 91.0 MB | 7.0 ms | 14.6 ms |
+| **ONNX int8** | 92.10% | **23.0 MB** | **6.2 ms** | **11.9 ms** |
+
+**Decision (on dev, before the test run): serve ONNX int8.** It's 2.4× faster than PyTorch for one text, 4× smaller, and costs 0.3 points on dev (6 of 2,000 texts). On the test set the cost turned out to be 0.07 points.
+
+What the measurements show:
+
+- **Most of the speed-up comes from ONNX Runtime, not from int8.** ONNX fp32 is already 1.6–2.1× faster than PyTorch for one text (fused operations, less overhead per call). int8 adds a further 1.1–1.8×, and cuts the size by 4×.
+- **PyTorch's own int8 is a poor deal here:** slower than fp32 with 8 threads, and still 58.6 MB, because it only quantizes the linear layers and leaves the word-embedding table (30,522 words × 384 numbers, 47 MB) in fp32; ONNX quantizes it too.
+- **The gain shrinks for big batches:** 89 → 130 texts/s (1.5×). This CPU (Zen 2) has no VNNI instructions for fast int8 arithmetic, so int8's main win here is memory traffic, which matters most for single texts.
+- **Fewer threads hurt PyTorch more:** with one thread, ONNX int8 needs 11.9 ms per text against PyTorch's 25.8 ms, so the model would still answer quickly on a one-core cloud instance.
+- **Quantization makes results depend slightly on the batch.** In fp32, padding changes nothing (a test checks it). In dynamic int8, one activation scale is picked per batch, so a text's scores move by up to 0.05 depending on what it's batched with. The predicted topic didn't change for any test sentence; a test keeps it that way.
+
+### 4. Where it's wrong
+
+On the test set, ONNX int8 gets 594 of 7,600 articles wrong:
+
+| True topic → predicted | Errors |
+|---|---|
+| Business → Sci/Tech | 143 |
+| Sci/Tech → Business | 134 |
+| World → Business | 79 |
+| Sci/Tech → World | 54 |
+| Business → World | 51 |
+| Other pairs | 133 |
+
+- **Almost half the errors (277 of 594) are Business and Sci/Tech confused with each other:** tech-company news ("Microsoft finalises three-year government deal", labeled Sci/Tech) is often both.
+- **Sports is nearly solved** (F1 0.975); Business is the hardest topic (0.888).
+- **Some errors are debatable labels:** "Brazil football great Socrates is set to make his debut for non-league Garforth Town" is labeled World; the model says Sports.
+- **Against TF-IDF:** MiniLM fixes 358 of TF-IDF's mistakes and adds 154 of its own; 440 articles fool both.
+- **fp32 against int8:** they disagree on 76 articles; int8 is right on 33 of them and fp32 on 38.
+
+### 5. Serving
+
+[api/main.py](api/main.py) is a FastAPI app with three endpoints:
+
+```http
+GET  /health          -> {"status": "ok", "labels": [...]}
+POST /predict         {"text": "..."}             -> {"label", "confidence", "scores"}
+POST /predict/batch   {"texts": ["...", ...]}     -> {"predictions": [...], "model", "latency_ms"}
+```
+
+```powershell
+uvicorn api.main:app --port 8000
+```
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/predict -Method Post -ContentType 'application/json' -Body '{"text": "Nvidia unveiled a new AI chip that it says is twice as fast as its predecessor."}'
+```
+
+```json
+{"label": "Sci/Tech", "confidence": 0.9711, "scores": {"World": 0.0036, "Sports": 0.0008, "Business": 0.0245, "Sci/Tech": 0.9711}}
+```
+
+Input is validated (empty, whitespace-only and over-5,000-character texts, and batches over 64, are rejected with 422). Texts longer than 128 tokens are truncated, as in training. Interactive docs are at `/docs`.
+
+The serving code ([textclf/predictor.py](textclf/predictor.py)) needs only ONNX Runtime, `tokenizers` and NumPy, so the [Dockerfile](Dockerfile) installs no PyTorch:
+
+```powershell
+docker build -t news-topic-api .
+```
+
+```powershell
+docker run -p 8000:8000 news-topic-api
+```
+
+**Load test** ([scripts/load_test.py](scripts/load_test.py), one uvicorn worker, client on the same laptop; [results/load-test.json](results/load-test.json)):
+
+| Concurrent requests | Requests/s | p50 | p95 |
+|---|---|---|---|
+| 1 | 76 | 12.9 ms | 15.9 ms |
+| 4 | **141** | 27.1 ms | 37.6 ms |
+| 8 | 107 | 55.9 ms | 182 ms |
+| 16 | 77 | 86.2 ms | **667 ms** |
+
+Throughput peaks at about 4 concurrent requests, and past 8 the slowest requests wait much longer. Neither of the two obvious fixes helped: giving each inference fewer ONNX Runtime threads (1, 2 or 4) and letting only 1, 2 or 4 inferences run at once both left the 16-request tail at 615–775 ms. So I removed the limit again, and the cause is still open. The load generator runs on the same 8 cores as the server, which makes this laptop a poor place to measure it; the next step would be a separate client machine.
+
+## Run it
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.venv\Scripts\python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+```
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+Then, in order:
+
+```text
+python -m textclf.data                        # download AG News, save the three splits (data/)
+python -m textclf.baseline                    # TF-IDF baseline, scored on dev
+python -m textclf.train                       # fine-tune MiniLM, about an hour on 8 cores
+python -m textclf.export                      # ONNX fp32 + int8 in models/minilm-onnx/
+python -m textclf.benchmark                   # every variant on dev (--threads 1, --split test)
+python -m textclf.plot results/benchmark-test-8t.json
+uvicorn api.main:app --port 8000
+```
+
+The int8 model and its tokenizer are committed (23 MB), so the API, its tests and the Docker image work without training.
+
+## Tests
+
+```powershell
+python -m pytest -q
+```
+
+35 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, long texts truncated rather than rejected. A second CI job builds the Docker image, starts it and checks that a football headline comes back as Sports.
+
+## Project layout
+
+```text
+textclf/
+  data.py        AG News download, cleaning, fixed train/dev/test splits
+  baseline.py    TF-IDF + logistic regression
+  train.py       fine-tuning loop (PyTorch, CPU)
+  export.py      ONNX export and int8 quantization
+  predictor.py   inference with ONNX Runtime + tokenizers (what the API uses)
+  benchmark.py   accuracy, size, latency and throughput of every variant
+  metrics.py     accuracy, macro-F1, confusion matrix
+  plot.py        the accuracy-against-latency chart
+api/main.py      FastAPI app
+scripts/         load test
+models/minilm-onnx/   the served int8 model and tokenizer
+results/         benchmark, training and load-test results
+tests/           pytest suite
+```
+
+## Roadmap
+
+- [x] TF-IDF baseline, scored on dev.
+- [x] Fine-tune MiniLM on the CPU, choosing epochs on dev.
+- [x] ONNX export and int8 quantization, benchmarked against PyTorch on accuracy, size, latency and throughput.
+- [x] Held-out test set, scored once.
+- [x] FastAPI service without PyTorch, with tests, a Dockerfile and a load test.
+- [ ] Find the cause of the latency tail past 8 concurrent requests, with the load generator on another machine.
+- [ ] Sort texts by length before batching (less padding) to raise batch throughput.
+- [ ] Static int8 quantization with a calibration set, on a CPU with VNNI, to see whether int8 then speeds up batches too.
+- [ ] Train on all 120,000 articles to see how much of the gap to published results (about 94–95%) is data.
+
+## License
+
+MIT. AG News comes from the [AG corpus of news articles](http://groups.di.unipi.it/~gulli/AG_corpus_of_news_articles.html); see its page for terms of use.

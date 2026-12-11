@@ -156,7 +156,18 @@ docker run -p 8000:8000 news-topic-api
 | 8 | 107 | 55.9 ms | 182 ms |
 | 16 | 77 | 86.2 ms | **667 ms** |
 
-Throughput peaks at about 4 concurrent requests, and past 8 the slowest requests wait much longer. Neither of the two obvious fixes helped: giving each inference fewer ONNX Runtime threads (1, 2 or 4) and letting only 1, 2 or 4 inferences run at once both left the 16-request tail at 615–775 ms. So I removed the limit again, and the cause is still open. The load generator runs on the same 8 cores as the server, which makes this laptop a poor place to measure it; the next step would be a separate client machine.
+Throughput peaks at about 4 concurrent requests, and past 8 the slowest requests wait much longer. **The model isn't the bottleneck; the HTTP layer is.** Five experiments narrowed it down:
+
+| Tried | Requests/s at 16 concurrent | p95 at 16 |
+|---|---|---|
+| As served | 77 | 667 ms |
+| Fewer ONNX Runtime threads per request (1, 2, 4) | 80–91 | 616–775 ms |
+| Only 1, 2 or 4 inferences at once (a semaphore) | 87–92 | 643–671 ms |
+| Server and load generator pinned to separate cores | 100 | 625 ms |
+| `async` endpoint (inference strictly in arrival order) | 69 | 1,036 ms |
+| **`/health`, which runs no model at all** | 127 | **403 ms** |
+
+An endpoint that does nothing manages only about 190 requests/s here even one at a time, and shows the same tail. So the limit is one uvicorn worker on Windows with a Python load generator, not inference (about 6 ms a text). The semaphore didn't help and was removed. The next step would be several uvicorn workers on Linux, measured with a compiled load generator such as `wrk`.
 
 ## Run it
 
@@ -221,7 +232,8 @@ tests/           pytest suite
 - [x] ONNX export and int8 quantization, benchmarked against PyTorch on accuracy, size, latency and throughput.
 - [x] Held-out test set, scored once.
 - [x] FastAPI service without PyTorch, with tests, a Dockerfile and a load test.
-- [ ] Find the cause of the latency tail past 8 concurrent requests, with the load generator on another machine.
+- [x] Find the cause of the latency tail past 8 concurrent requests: the HTTP layer (one uvicorn worker on Windows), not the model.
+- [ ] Several uvicorn workers on Linux, load-tested with `wrk`.
 - [x] Sort texts by length before batching (less padding): 2× the batch throughput.
 - [ ] Static int8 quantization with a calibration set, on a CPU with VNNI, to see whether int8 then speeds up batches too.
 - [ ] Train on all 120,000 articles to see how much of the gap to published results (about 94–95%) is data.

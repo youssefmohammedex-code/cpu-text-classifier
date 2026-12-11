@@ -9,5 +9,21 @@
     {"requests": 2000, "concurrency": 16, "errors": 0, "requests_per_s": 83.1, "p50_ms": 81.3, "p95_ms": 712.3}
   ],
   "threads_per_request_at_concurrency_16": {"1": 80.1, "2": 83.0, "4": 90.5},
-  "tried_and_dropped": "Letting only 1, 2 or 4 inferences run at once (a semaphore) left the concurrency-16 tail at 640-670 ms, so it was removed."
+  "tried_and_dropped": "Letting only 1, 2 or 4 inferences run at once (a semaphore) left the concurrency-16 tail at 640-670 ms, so it was removed.",
+  "separate_cores_1000_requests": [
+    {"concurrency": 1, "requests_per_s": 78.1, "p50_ms": 12.5, "p95_ms": 16.5},
+    {"concurrency": 4, "requests_per_s": 165.1, "p50_ms": 23.0, "p95_ms": 35.6},
+    {"concurrency": 16, "requests_per_s": 99.9, "p50_ms": 65.6, "p95_ms": 624.5}
+  ],
+  "async_endpoint_1000_requests": [
+    {"concurrency": 1, "requests_per_s": 85.8, "p50_ms": 11.4, "p95_ms": 14.6},
+    {"concurrency": 4, "requests_per_s": 122.6, "p50_ms": 32.2, "p95_ms": 39.3},
+    {"concurrency": 16, "requests_per_s": 68.8, "p50_ms": 91.2, "p95_ms": 1035.5}
+  ],
+  "health_endpoint_no_model_1000_requests": [
+    {"concurrency": 1, "requests_per_s": 192, "p50_ms": 5.1, "p95_ms": 5.7},
+    {"concurrency": 4, "requests_per_s": 193, "p50_ms": 15.8, "p95_ms": 16.3},
+    {"concurrency": 16, "requests_per_s": 127, "p50_ms": 66.5, "p95_ms": 402.5}
+  ],
+  "conclusion": "The tail is in the HTTP layer (one uvicorn worker on Windows, Python load generator): /health, which runs no model, shows it too."
 }

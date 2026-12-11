@@ -131,7 +131,11 @@ Invoke-RestMethod http://127.0.0.1:8000/predict -Method Post -ContentType 'appli
 {"label": "Sci/Tech", "confidence": 0.9711, "scores": {"World": 0.0036, "Sports": 0.0008, "Business": 0.0245, "Sci/Tech": 0.9711}}
 ```
 
-Input is validated (empty, whitespace-only and over-5,000-character texts, and batches over 64, are rejected with 422). Texts longer than 128 tokens are truncated, as in training. Interactive docs are at `/docs`.
+The same request in the interactive docs at `/docs` (screenshot taken by [docs/screenshot_api.py](docs/screenshot_api.py)):
+
+<img src="docs/api.png" alt="The /predict endpoint in the interactive API docs, answering Sci/Tech with 0.97 confidence" width="640">
+
+Input is validated (empty, whitespace-only and over-5,000-character texts, and batches over 64, are rejected with 422). Texts longer than 128 tokens are truncated, as in training. 
 
 The serving code ([textclf/predictor.py](textclf/predictor.py)) needs only ONNX Runtime, `tokenizers` and NumPy, so the [Dockerfile](Dockerfile) installs no PyTorch:
 
@@ -204,6 +208,7 @@ textclf/
   plot.py        the accuracy-against-latency chart
 api/main.py      FastAPI app
 scripts/         load test
+docs/            chart, API screenshot and the script that takes it
 models/minilm-onnx/   the served int8 model and tokenizer
 results/         benchmark, training and load-test results
 tests/           pytest suite

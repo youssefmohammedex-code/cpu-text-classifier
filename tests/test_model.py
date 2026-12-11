@@ -64,6 +64,21 @@ def test_batch_gives_the_same_answers_as_one_at_a_time(clf):
     assert np.abs(batched - single).max() < 0.2
 
 
+def test_sorted_batching_keeps_the_input_order():
+    from textclf.predictor import OnnxClassifier
+
+    if not (MODEL / "model.onnx").exists():
+        pytest.skip("fp32 model not exported (it isn't committed)")
+    fp32 = OnnxClassifier(MODEL, "model.onnx")
+    texts = [t for t, _ in OBVIOUS] * 3  # 24 texts of mixed lengths, in batches of 5
+    assert np.allclose(fp32.logits(texts, batch_size=5), np.vstack([fp32.logits([t]) for t in texts]), atol=1e-4)
+
+
+def test_sorted_batching_keeps_labels_in_order(clf):
+    texts = [t for t, _ in OBVIOUS] * 3
+    assert [p.label for p in clf.predict(texts)] == [label for _, label in OBVIOUS] * 3
+
+
 def test_scores_are_probabilities(clf):
     p = clf.predict(["Stocks rallied on Wall Street."])[0]
     assert sum(p.scores.values()) == pytest.approx(1.0, abs=1e-3)

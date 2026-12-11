@@ -71,7 +71,7 @@ def onnx_model(file: str, threads: int) -> tuple[Predict, int]:
 
 
 def measure(name: str, load: Callable[[], tuple[Predict, int]], texts: list[str], labels: list[int],
-            latency_n: int, batch: int = 32) -> dict:
+            latency_n: int, batch: int = 32, lengths: list[int] | None = None) -> dict:
     predict, size = load()
     for t in texts[:10]:  # warm-up
         predict([t])
@@ -80,10 +80,15 @@ def measure(name: str, load: Callable[[], tuple[Predict, int]], texts: list[str]
         start = time.perf_counter()
         predict([t])
         times.append((time.perf_counter() - start) * 1000)
+    # With lengths (MiniLM token counts), batches hold texts of similar length, so less padding. Sorting by
+    # characters instead gained less (200 against 251 texts/s for ONNX int8 on dev).
+    order = sorted(range(len(texts)), key=lambda i: lengths[i]) if lengths else list(range(len(texts)))
     start = time.perf_counter()
-    preds: list[int] = []
-    for i in range(0, len(texts), batch):
-        preds.extend(predict(texts[i:i + batch]))
+    preds = [0] * len(texts)
+    for i in range(0, len(order), batch):
+        idx = order[i:i + batch]
+        for j, p in zip(idx, predict([texts[k] for k in idx]), strict=True):
+            preds[j] = p
     seconds = time.perf_counter() - start
     s = scores(labels, preds)
     row = {"model": name, "accuracy": round(s["accuracy"], 4), "macro_f1": round(s["macro_f1"], 4),
@@ -114,6 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--threads", type=int, default=os.cpu_count() // 2 or 1)
     parser.add_argument("--latency-n", type=int, default=300)
     parser.add_argument("--only", nargs="+", choices=VARIANTS, default=list(VARIANTS))
+    parser.add_argument("--sorted", action="store_true", help="batch texts of similar length together")
     args = parser.parse_args(argv)
 
     import torch
@@ -126,11 +132,19 @@ def main(argv: list[str] | None = None) -> int:
                "onnx-fp32": lambda: onnx_model("model.onnx", args.threads),
                "onnx-int8": lambda: onnx_model("model.int8.onnx", args.threads)}
     print(f"{args.split}: {len(texts):,} texts, {args.threads} thread(s)", flush=True)
-    rows = [measure(name, loaders[name], texts, labels, args.latency_n) for name in args.only]
+    lengths = None
+    if args.sorted:
+        from tokenizers import Tokenizer
+
+        tok = Tokenizer.from_file(str(MODEL_DIR / "minilm-onnx" / "tokenizer.json"))
+        tok.no_padding()  # the saved tokenizer pads every text to the same length, which would hide the lengths
+        tok.enable_truncation(128)
+        lengths = [len(e.ids) for e in tok.encode_batch(texts)]
+    rows = [measure(name, loaders[name], texts, labels, args.latency_n, lengths=lengths) for name in args.only]
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    out = RESULTS_DIR / f"benchmark-{args.split}-{args.threads}t.json"
-    out.write_text(json.dumps({"split": args.split, "threads": args.threads, "n": len(texts),
+    out = RESULTS_DIR / f"benchmark-{args.split}-{args.threads}t{'-sorted' if args.sorted else ''}.json"
+    out.write_text(json.dumps({"split": args.split, "threads": args.threads, "n": len(texts), "sorted": args.sorted,
                                "cpu": "AMD Ryzen 7 4750U (8 cores), 16 GB RAM, Windows 11", "rows": rows},
                               indent=1))
     print("\n" + table(rows) + f"\n\nSaved {out.relative_to(ROOT)}")

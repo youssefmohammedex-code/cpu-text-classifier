@@ -6,14 +6,14 @@ A news-topic classifier that is trained, optimized and served entirely on a lapt
 
 - **Trained on the CPU in 55 minutes:** MiniLM-L6 (22.7M parameters) fine-tuned on 20,000 AG News articles.
 - **92.2% accuracy on the 7,600-article held-out test set,** against 89.5% for a TF-IDF baseline.
-- **Made 2.9× faster and 4× smaller for serving:** ONNX export plus int8 quantization take one text from 15.4 ms to 5.3 ms and the model from 91 MB to 23 MB, for −0.07 points of accuracy.
+- **Made 2.9× faster and 4× smaller for serving:** ONNX export plus int8 quantization take one text from 15.4 ms to 5.3 ms and the model from 91 MB to 23 MB, for −0.07 points of accuracy. Sorting texts by length before batching then doubles batch throughput.
 - **Served by FastAPI without PyTorch:** the API runs on ONNX Runtime and the `tokenizers` library only. Docker image included; CI builds it and calls it.
 
 ![Accuracy against latency for each model variant](docs/tradeoff.png)
 
 ## Results at a glance
 
-Held-out test set, 7,600 articles, scored once at the end. Latency is one text at a time (what one API request sees); throughput is batches of 32. 8 CPU threads.
+Held-out test set, 7,600 articles, scored once at the end. Latency is one text at a time (what one API request sees); throughput is batches of 32 in data order ([sorting by length](#sorting-texts-by-length-2-the-throughput) doubles it). 8 CPU threads.
 
 | Model | Accuracy | Macro-F1 | Size | Latency p50 | p95 | Texts/s |
 |---|---|---|---|---|---|---|
@@ -68,9 +68,27 @@ What the measurements show:
 
 - **Most of the speed-up comes from ONNX Runtime, not from int8.** ONNX fp32 is already 1.6–2.1× faster than PyTorch for one text (fused operations, less overhead per call). int8 adds a further 1.1–1.8×, and cuts the size by 4×.
 - **PyTorch's own int8 is a poor deal here:** slower than fp32 with 8 threads, and still 58.6 MB, because it only quantizes the linear layers and leaves the word-embedding table (30,522 words × 384 numbers, 47 MB) in fp32; ONNX quantizes it too.
-- **The gain shrinks for big batches:** 89 → 130 texts/s (1.5×). This CPU (Zen 2) has no VNNI instructions for fast int8 arithmetic, so int8's main win here is memory traffic, which matters most for single texts.
+- **The gain shrinks for big batches:** 89 → 130 texts/s (1.5×), in data order (sorting by length doubles both, below). This CPU (Zen 2) has no VNNI instructions for fast int8 arithmetic, so int8's main win here is memory traffic, which matters most for single texts.
 - **Fewer threads hurt PyTorch more:** with one thread, ONNX int8 needs 11.9 ms per text against PyTorch's 25.8 ms, so the model would still answer quickly on a one-core cloud instance.
 - **Quantization makes results depend slightly on the batch.** In fp32, padding changes nothing (a test checks it). In dynamic int8, one activation scale is picked per batch, so a text's scores move by up to 0.05 depending on what it's batched with. The predicted topic didn't change for any test sentence; a test keeps it that way.
+
+### Sorting texts by length: 2× the throughput
+
+A batch is padded to its longest text, so a batch that mixes 20-token and 120-token texts spends most of its work on padding. Sorting the texts by token count before cutting them into batches of 32 fixes that. Dev, 8 threads (`python -m textclf.benchmark --sorted`):
+
+| Texts/s, batches of 32 | In data order | Sorted by characters | **Sorted by tokens** | Gain |
+|---|---|---|---|---|
+| PyTorch fp32 | 88 | 126 | **157** | 1.8× |
+| PyTorch int8 | 106 | 157 | **211** | 2.0× |
+| ONNX fp32 | 104 | 163 | **226** | 2.2× |
+| ONNX int8 | 128 | 200 | **251** | 2.0× |
+
+- **Sort by tokens, not characters:** numbers, names and rare words split into many tokens, so character length is a rough guide and gains a third less.
+- **Combined with ONNX int8, batch scoring is 2.9× faster than plain PyTorch** (88 → 251 texts/s).
+- [textclf/predictor.py](textclf/predictor.py) now sorts inside every call, so `/predict/batch` gets it too, and answers still come back in the order sent (a test checks it).
+- **One side effect, the same as above:** ONNX int8's dev accuracy moved from 92.10% to 92.40%, only because its texts were batched differently. That's dynamic quantization's batch dependence again; the 0.3 points are noise, not an improvement.
+
+A bug worth noting: the first sorted run showed no gain at all. The saved `tokenizer.json` keeps a "pad to the same length" setting, so every text seemed to have the same length and the sort did nothing. The benchmark now turns that off before measuring.
 
 ### 4. Where it's wrong
 
@@ -170,7 +188,7 @@ The int8 model and its tokenizer are committed (23 MB), so the API, its tests an
 python -m pytest -q
 ```
 
-35 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, long texts truncated rather than rejected. A second CI job builds the Docker image, starts it and checks that a football headline comes back as Sports.
+37 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. A second CI job builds the Docker image, starts it and checks that a football headline comes back as Sports.
 
 ## Project layout
 
@@ -199,7 +217,7 @@ tests/           pytest suite
 - [x] Held-out test set, scored once.
 - [x] FastAPI service without PyTorch, with tests, a Dockerfile and a load test.
 - [ ] Find the cause of the latency tail past 8 concurrent requests, with the load generator on another machine.
-- [ ] Sort texts by length before batching (less padding) to raise batch throughput.
+- [x] Sort texts by length before batching (less padding): 2× the batch throughput.
 - [ ] Static int8 quantization with a calibration set, on a CPU with VNNI, to see whether int8 then speeds up batches too.
 - [ ] Train on all 120,000 articles to see how much of the gap to published results (about 94–95%) is data.
 

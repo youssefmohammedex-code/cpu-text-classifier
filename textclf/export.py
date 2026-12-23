@@ -41,7 +41,10 @@ def export(src: Path, dst: Path, opset: int = 17) -> None:
 def quantize(dst: Path) -> None:
     from onnxruntime.quantization import QuantType, quantize_dynamic
 
-    quantize_dynamic(str(dst / "model.onnx"), str(dst / "model.int8.onnx"), weight_type=QuantType.QInt8)
+    # One scale per output channel, and unsigned weights: of six settings compared on dev, this one stayed closest
+    # to the 32-bit model. Unsigned weights also can't overflow the 16-bit sums of CPUs without VNNI.
+    quantize_dynamic(str(dst / "model.onnx"), str(dst / "model.int8.onnx"), weight_type=QuantType.QUInt8,
+                     per_channel=True)
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -74,15 +74,18 @@ def score(clf: OnnxClassifier, method, texts: list[str]) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
+    parser.add_argument("--model", default="minilm-onnx", help="folder under models/")
+    parser.add_argument("--out", type=Path, default=ROOT / "results", help="folder for the results")
     args = parser.parse_args(argv)
-    clf = OnnxClassifier(ROOT / "models" / "minilm-onnx")
+    clf = OnnxClassifier(ROOT / "models" / args.model)
     n = 100 if args.split == "dev" else 400
     sample = data.load(args.split).text.sample(n, random_state=0)
     texts = [" ".join(words_of(clf.read_part(t))) for t in sample]
     methods = [leave_out, random_words] if args.split == "test" else [leave_out, mask_out, random_halves, random_words]
     result = {"split": args.split, "articles": n, "words_per_article": round(np.mean([len(words_of(t)) for t in texts])),
               "methods": {m.__name__: score(clf, m, texts) for m in methods}}
-    out = ROOT / "results" / f"words-{args.split}.json"
+    args.out.mkdir(parents=True, exist_ok=True)
+    out = args.out / f"words-{args.split}.json"
     out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(result, indent=1))
     return 0

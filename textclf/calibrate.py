@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +18,7 @@ import numpy as np
 from textclf import data
 from textclf.predictor import OnnxClassifier, softmax
 
-MODEL_DIR = Path(__file__).resolve().parent.parent / "models" / "minilm-onnx"
+MODELS = Path(__file__).resolve().parent.parent / "models"
 CENTERS = 256
 TRAIN_TEXTS = 10_000
 DOUBTED_NEWS = 0.02
@@ -56,13 +57,16 @@ def save(path: Path, centers: np.ndarray, threshold: float, temperature: float, 
              output=output, graph_patch=np.frombuffer(patch, dtype=np.uint8))
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     from sklearn.cluster import MiniBatchKMeans
 
-    path = MODEL_DIR / "newscheck.npz"
-    output, patch = hidden_output(MODEL_DIR / "model.int8.onnx")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--model", default="minilm-onnx", help="folder under models/")
+    model_dir = MODELS / parser.parse_args(argv).model
+    path = model_dir / "newscheck.npz"
+    output, patch = hidden_output(model_dir / "model.int8.onnx")
     save(path, np.zeros((1, 384)), 0.0, 1.0, output, patch)  # placeholder, so the classifier returns hidden states
-    clf = OnnxClassifier(MODEL_DIR)
+    clf = OnnxClassifier(model_dir)
     train, dev = data.load("train"), data.load("dev")
 
     _, hidden = clf.forward(train.text.tolist()[:TRAIN_TEXTS])

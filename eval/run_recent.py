@@ -8,6 +8,7 @@ headline + first sentence, the form the model was trained on. Headlines alone ar
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -48,8 +49,12 @@ def score(rows: list[dict], key: str, topics: list[str]) -> dict:
     }
 
 
-def main() -> int:
-    clf = OnnxClassifier(ROOT / "models" / "minilm-onnx")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--model", default="minilm-onnx", help="folder under models/")
+    parser.add_argument("--out", type=Path, default=ROOT / "results", help="folder for the results")
+    args = parser.parse_args(argv)
+    clf = OnnxClassifier(ROOT / "models" / args.model)
     lines = (ROOT / "eval" / "recent_news.jsonl").read_text(encoding="utf-8").splitlines()
     rows = [json.loads(line) for line in lines]
     missing = set(DOUBTFUL_LABELS) - {r["title"] for r in rows}
@@ -69,7 +74,8 @@ def main() -> int:
         "without_doubtful_labels": {k: score(clear, k, clf.labels) for k in keys},
         "articles": [{k: v for k, v in r.items() if k != "lead"} for r in rows],
     }
-    out = ROOT / "results" / "recent.json"
+    args.out.mkdir(parents=True, exist_ok=True)
+    out = args.out / "recent.json"
     out.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in result.items() if k != "articles"}, indent=1))
     for r in rows:

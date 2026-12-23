@@ -38,8 +38,10 @@ def bands(probs: np.ndarray, y: np.ndarray) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", choices=("tuning", "test"), default="tuning")
+    parser.add_argument("--model", default="minilm-onnx", help="folder under models/")
+    parser.add_argument("--out", type=Path, default=ROOT / "results", help="folder for the results")
     args = parser.parse_args(argv)
-    clf = OnnxClassifier(ROOT / "models" / "minilm-onnx")
+    clf = OnnxClassifier(ROOT / "models" / args.model)
     if clf.check is None:
         raise SystemExit("newscheck.npz is missing: run `python -m textclf.calibrate` first")
 
@@ -74,7 +76,8 @@ def main(argv: list[str] | None = None) -> int:
         "confidence_bands": {"before": bands(before, y), "after": bands(after, y)},
         "texts": rows,
     }
-    out = ROOT / "results" / f"unusual-{args.split}.json"
+    args.out.mkdir(parents=True, exist_ok=True)
+    out = args.out / f"unusual-{args.split}.json"
     out.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in result.items() if k != "texts"}, indent=1))
     for r in rows:

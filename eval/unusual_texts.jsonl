@@ -1,0 +1,136 @@
+{"id": "tu01", "split": "tuning", "kind": "gibberish", "news": false, "text": "asdf qwer zxcv"}
+{"id": "tu02", "split": "tuning", "kind": "gibberish", "news": false, "text": "jkl;jkl;jkl;"}
+{"id": "tu03", "split": "tuning", "kind": "gibberish", "news": false, "text": "blorp fintle wug marn"}
+{"id": "tu04", "split": "tuning", "kind": "gibberish", "news": false, "text": "aaaaaaaaaaaaaaaa"}
+{"id": "tu05", "split": "tuning", "kind": "gibberish", "news": false, "text": "12345 67890 11111"}
+{"id": "tu06", "split": "tuning", "kind": "gibberish", "news": false, "text": "?!?! ... !!!"}
+{"id": "tu07", "split": "tuning", "kind": "other-language", "news": false, "text": "فاز الأهلي على الزمالك في مباراة القمة"}
+{"id": "tu08", "split": "tuning", "kind": "other-language", "news": false, "text": "Le président a signé la loi hier soir."}
+{"id": "tu09", "split": "tuning", "kind": "other-language", "news": false, "text": "Die Bundesregierung plant neue Steuern für Unternehmen."}
+{"id": "tu10", "split": "tuning", "kind": "other-language", "news": false, "text": "El equipo ganó el campeonato después de un partido difícil."}
+{"id": "tu11", "split": "tuning", "kind": "other-language", "news": false, "text": "Правительство объявило о новых мерах поддержки экономики."}
+{"id": "tu12", "split": "tuning", "kind": "other-language", "news": false, "text": "東京で新しい駅が開業した。"}
+{"id": "tu13", "split": "tuning", "kind": "everyday", "news": false, "text": "hello"}
+{"id": "tu14", "split": "tuning", "kind": "everyday", "news": false, "text": "I love my cat, she sleeps all day."}
+{"id": "tu15", "split": "tuning", "kind": "everyday", "news": false, "text": "What time does the pharmacy open?"}
+{"id": "tu16", "split": "tuning", "kind": "everyday", "news": false, "text": "My laptop battery dies after an hour, any advice?"}
+{"id": "tu17", "split": "tuning", "kind": "everyday", "news": false, "text": "Can you pick up some milk on your way home?"}
+{"id": "tu18", "split": "tuning", "kind": "everyday", "news": false, "text": "Thanks for dinner last night, we had a great time."}
+{"id": "tu19", "split": "tuning", "kind": "everyday", "news": false, "text": "I'm running ten minutes late, sorry!"}
+{"id": "tu20", "split": "tuning", "kind": "everyday", "news": false, "text": "Is it going to rain tomorrow?"}
+{"id": "tu21", "split": "tuning", "kind": "everyday", "news": false, "text": "Happy birthday! Hope you have a lovely day."}
+{"id": "tu22", "split": "tuning", "kind": "everyday", "news": false, "text": "I need to book a dentist appointment."}
+{"id": "tu23", "split": "tuning", "kind": "code", "news": false, "text": "SELECT name FROM users WHERE id = 3;"}
+{"id": "tu24", "split": "tuning", "kind": "code", "news": false, "text": "for i in range(10): print(i)"}
+{"id": "tu25", "split": "tuning", "kind": "code", "news": false, "text": "git commit -m 'fix typo' && git push"}
+{"id": "tu26", "split": "tuning", "kind": "code", "news": false, "text": "<div class=\"card\"><p>Hello</p></div>"}
+{"id": "tu27", "split": "tuning", "kind": "code", "news": false, "text": "const total = items.reduce((a, b) => a + b, 0);"}
+{"id": "tu28", "split": "tuning", "kind": "how-to", "news": false, "text": "Preheat the oven to 180 degrees and mix the flour with the butter."}
+{"id": "tu29", "split": "tuning", "kind": "how-to", "news": false, "text": "Fold the paper in half, then fold each corner to the middle."}
+{"id": "tu30", "split": "tuning", "kind": "how-to", "news": false, "text": "Water the plant twice a week and keep it out of direct sunlight."}
+{"id": "tu31", "split": "tuning", "kind": "how-to", "news": false, "text": "Remove the four screws on the back and lift off the cover."}
+{"id": "tu32", "split": "tuning", "kind": "how-to", "news": false, "text": "Simmer the lentils for twenty minutes, then add salt and lemon juice."}
+{"id": "th01", "split": "tuning", "kind": "headline", "news": true, "label": "World", "text": "Ceasefire talks resume in Cairo"}
+{"id": "th02", "split": "tuning", "kind": "headline", "news": true, "label": "World", "text": "Voters head to the polls in Brazil"}
+{"id": "th03", "split": "tuning", "kind": "headline", "news": true, "label": "World", "text": "Earthquake kills dozens in Turkey"}
+{"id": "th04", "split": "tuning", "kind": "headline", "news": true, "label": "World", "text": "Protesters clash with police in Paris"}
+{"id": "th05", "split": "tuning", "kind": "headline", "news": true, "label": "World", "text": "Leaders gather for climate summit"}
+{"id": "th06", "split": "tuning", "kind": "headline", "news": true, "label": "World", "text": "Flooding forces thousands from their homes in Pakistan"}
+{"id": "th07", "split": "tuning", "kind": "headline", "news": true, "label": "Sports", "text": "Salah scores twice as Liverpool beat Arsenal"}
+{"id": "th08", "split": "tuning", "kind": "headline", "news": true, "label": "Sports", "text": "Max Verstappen wins the Dutch Grand Prix"}
+{"id": "th09", "split": "tuning", "kind": "headline", "news": true, "label": "Sports", "text": "Djokovic out of French Open with knee injury"}
+{"id": "th10", "split": "tuning", "kind": "headline", "news": true, "label": "Sports", "text": "Egypt reach Africa Cup of Nations final"}
+{"id": "th11", "split": "tuning", "kind": "headline", "news": true, "label": "Sports", "text": "Warriors rally to beat Celtics in overtime"}
+{"id": "th12", "split": "tuning", "kind": "headline", "news": true, "label": "Sports", "text": "Sprinter breaks 100m national record"}
+{"id": "th13", "split": "tuning", "kind": "headline", "news": true, "label": "Business", "text": "Bitcoin falls below $60,000 as investors sell"}
+{"id": "th14", "split": "tuning", "kind": "headline", "news": true, "label": "Business", "text": "Tesla cuts prices of its electric cars in China"}
+{"id": "th15", "split": "tuning", "kind": "headline", "news": true, "label": "Business", "text": "Netflix gains 9 million subscribers and shares jump"}
+{"id": "th16", "split": "tuning", "kind": "headline", "news": true, "label": "Business", "text": "Central bank holds interest rates"}
+{"id": "th17", "split": "tuning", "kind": "headline", "news": true, "label": "Business", "text": "Airline to cut 2,000 jobs"}
+{"id": "th18", "split": "tuning", "kind": "headline", "news": true, "label": "Business", "text": "Oil prices rise after supply cut"}
+{"id": "th19", "split": "tuning", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "OpenAI releases a new version of ChatGPT"}
+{"id": "th20", "split": "tuning", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "TikTok adds a new feature for creators"}
+{"id": "th21", "split": "tuning", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "SpaceX lands Starship booster after test flight"}
+{"id": "th22", "split": "tuning", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "New vaccine shows promise against malaria"}
+{"id": "th23", "split": "tuning", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "Apple unveils new iPhone with faster chip"}
+{"id": "th24", "split": "tuning", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "Astronomers spot most distant galaxy yet"}
+{"id": "tu01", "split": "test", "kind": "gibberish", "news": false, "text": "qwpoei rutyal skdjfh"}
+{"id": "tu02", "split": "test", "kind": "gibberish", "news": false, "text": "lorp zindle frab"}
+{"id": "tu03", "split": "test", "kind": "gibberish", "news": false, "text": "xxxxxxxx yyyyyyyy"}
+{"id": "tu04", "split": "test", "kind": "gibberish", "news": false, "text": "987 654 321 000"}
+{"id": "tu05", "split": "test", "kind": "gibberish", "news": false, "text": "#### @@@@ %%%%"}
+{"id": "tu06", "split": "test", "kind": "gibberish", "news": false, "text": "hjkl hjkl uiop bnm"}
+{"id": "tu07", "split": "test", "kind": "other-language", "news": false, "text": "أعلنت وزارة التعليم مواعيد امتحانات نهاية العام"}
+{"id": "tu08", "split": "test", "kind": "other-language", "news": false, "text": "La banque centrale a relevé ses taux d'intérêt jeudi."}
+{"id": "tu09", "split": "test", "kind": "other-language", "news": false, "text": "Der Trainer war mit der Leistung seiner Mannschaft zufrieden."}
+{"id": "tu10", "split": "test", "kind": "other-language", "news": false, "text": "Los científicos descubrieron una nueva especie en la selva."}
+{"id": "tu11", "split": "test", "kind": "other-language", "news": false, "text": "Il primo ministro ha incontrato i sindacati a Roma."}
+{"id": "tu12", "split": "test", "kind": "other-language", "news": false, "text": "Türkiye'de seçim sonuçları açıklandı."}
+{"id": "tu13", "split": "test", "kind": "other-language", "news": false, "text": "政府宣布了新的经济政策。"}
+{"id": "tu14", "split": "test", "kind": "everyday", "news": false, "text": "good morning"}
+{"id": "tu15", "split": "test", "kind": "everyday", "news": false, "text": "Do you want to go for a walk later?"}
+{"id": "tu16", "split": "test", "kind": "everyday", "news": false, "text": "I can't find my keys anywhere."}
+{"id": "tu17", "split": "test", "kind": "everyday", "news": false, "text": "The kids are finally asleep."}
+{"id": "tu18", "split": "test", "kind": "everyday", "news": false, "text": "Let me know when you get home safely."}
+{"id": "tu19", "split": "test", "kind": "everyday", "news": false, "text": "My sister is moving to a new flat next month."}
+{"id": "tu20", "split": "test", "kind": "everyday", "news": false, "text": "How do I get to the train station from here?"}
+{"id": "tu21", "split": "test", "kind": "everyday", "news": false, "text": "I'm so tired today, I barely slept."}
+{"id": "tu22", "split": "test", "kind": "everyday", "news": false, "text": "This coffee is too strong for me."}
+{"id": "tu23", "split": "test", "kind": "everyday", "news": false, "text": "Could you send me the notes from class?"}
+{"id": "tu24", "split": "test", "kind": "code", "news": false, "text": "def add(a, b): return a + b"}
+{"id": "tu25", "split": "test", "kind": "code", "news": false, "text": "npm install --save-dev eslint"}
+{"id": "tu26", "split": "test", "kind": "code", "news": false, "text": "UPDATE orders SET status = 'paid' WHERE order_id = 17;"}
+{"id": "tu27", "split": "test", "kind": "code", "news": false, "text": "if (x == null) { throw new Error('missing'); }"}
+{"id": "tu28", "split": "test", "kind": "code", "news": false, "text": "docker run -p 8000:8000 my-image"}
+{"id": "tu29", "split": "test", "kind": "how-to", "news": false, "text": "Whisk the eggs with the sugar until pale, then fold in the cream."}
+{"id": "tu30", "split": "test", "kind": "how-to", "news": false, "text": "Cut along the dotted line and glue the two edges together."}
+{"id": "tu31", "split": "test", "kind": "how-to", "news": false, "text": "Sand the wood lightly before you apply the second coat of varnish."}
+{"id": "tu32", "split": "test", "kind": "how-to", "news": false, "text": "Press and hold the button for five seconds until the light turns green."}
+{"id": "tu33", "split": "test", "kind": "how-to", "news": false, "text": "Knit two rows, then purl one row and repeat to the end."}
+{"id": "tu34", "split": "test", "kind": "review", "news": false, "text": "The room was clean but the breakfast was disappointing."}
+{"id": "tu35", "split": "test", "kind": "review", "news": false, "text": "Great shoes, very comfortable, but they run a size small."}
+{"id": "tu36", "split": "test", "kind": "review", "news": false, "text": "Our waiter was friendly and the soup was delicious."}
+{"id": "tu37", "split": "test", "kind": "review", "news": false, "text": "The handle broke after a week, I want my money back."}
+{"id": "tu38", "split": "test", "kind": "review", "news": false, "text": "Lovely quiet beach, we will definitely come back."}
+{"id": "tu39", "split": "test", "kind": "story", "news": false, "text": "The old man opened the door and stared into the dark garden."}
+{"id": "tu40", "split": "test", "kind": "story", "news": false, "text": "She folded the letter and hid it under her pillow."}
+{"id": "tu41", "split": "test", "kind": "story", "news": false, "text": "Once upon a time a fox lived at the edge of a great forest."}
+{"id": "tu42", "split": "test", "kind": "story", "news": false, "text": "He had not spoken to his brother in eleven years."}
+{"id": "tu43", "split": "test", "kind": "story", "news": false, "text": "The dragon yawned, and smoke curled up to the ceiling."}
+{"id": "tu44", "split": "test", "kind": "encyclopedia", "news": false, "text": "A triangle is a polygon with three edges and three vertices."}
+{"id": "tu45", "split": "test", "kind": "encyclopedia", "news": false, "text": "The adjective comes before the noun in most English sentences."}
+{"id": "tu46", "split": "test", "kind": "encyclopedia", "news": false, "text": "Granite is a coarse-grained rock composed mostly of quartz and feldspar."}
+{"id": "tu47", "split": "test", "kind": "encyclopedia", "news": false, "text": "Photosynthesis turns light, water and carbon dioxide into sugar."}
+{"id": "tu48", "split": "test", "kind": "encyclopedia", "news": false, "text": "A sonnet is a poem of fourteen lines with a fixed rhyme scheme."}
+{"id": "th01", "split": "test", "kind": "headline", "news": true, "label": "World", "text": "President resigns after weeks of protests"}
+{"id": "th02", "split": "test", "kind": "headline", "news": true, "label": "World", "text": "Peace deal signed in Geneva"}
+{"id": "th03", "split": "test", "kind": "headline", "news": true, "label": "World", "text": "Wildfires spread across southern Greece"}
+{"id": "th04", "split": "test", "kind": "headline", "news": true, "label": "World", "text": "Court orders release of jailed journalist"}
+{"id": "th05", "split": "test", "kind": "headline", "news": true, "label": "World", "text": "Ferry sinks off coast of Indonesia"}
+{"id": "th06", "split": "test", "kind": "headline", "news": true, "label": "World", "text": "UN warns of famine in Sudan"}
+{"id": "th07", "split": "test", "kind": "headline", "news": true, "label": "World", "text": "New prime minister sworn in"}
+{"id": "th08", "split": "test", "kind": "headline", "news": true, "label": "World", "text": "Border reopens after two years"}
+{"id": "th09", "split": "test", "kind": "headline", "news": true, "label": "Sports", "text": "Real Madrid win Champions League"}
+{"id": "th10", "split": "test", "kind": "headline", "news": true, "label": "Sports", "text": "Alcaraz beats Sinner in five sets"}
+{"id": "th11", "split": "test", "kind": "headline", "news": true, "label": "Sports", "text": "Hamilton takes pole in Monaco"}
+{"id": "th12", "split": "test", "kind": "headline", "news": true, "label": "Sports", "text": "Al Ahly sign Moroccan striker"}
+{"id": "th13", "split": "test", "kind": "headline", "news": true, "label": "Sports", "text": "Marathon champion banned for doping"}
+{"id": "th14", "split": "test", "kind": "headline", "news": true, "label": "Sports", "text": "Coach sacked after fifth straight defeat"}
+{"id": "th15", "split": "test", "kind": "headline", "news": true, "label": "Sports", "text": "India win Test series in Australia"}
+{"id": "th16", "split": "test", "kind": "headline", "news": true, "label": "Sports", "text": "Teenager wins Olympic swimming gold"}
+{"id": "th17", "split": "test", "kind": "headline", "news": true, "label": "Business", "text": "Inflation slows to 2.4 percent"}
+{"id": "th18", "split": "test", "kind": "headline", "news": true, "label": "Business", "text": "Amazon to open warehouse in Egypt"}
+{"id": "th19", "split": "test", "kind": "headline", "news": true, "label": "Business", "text": "Startup raises $50 million"}
+{"id": "th20", "split": "test", "kind": "headline", "news": true, "label": "Business", "text": "Shares slide on recession fears"}
+{"id": "th21", "split": "test", "kind": "headline", "news": true, "label": "Business", "text": "Carmaker recalls 300,000 vehicles"}
+{"id": "th22", "split": "test", "kind": "headline", "news": true, "label": "Business", "text": "Regulator blocks supermarket merger"}
+{"id": "th23", "split": "test", "kind": "headline", "news": true, "label": "Business", "text": "Pound hits two-year high against dollar"}
+{"id": "th24", "split": "test", "kind": "headline", "news": true, "label": "Business", "text": "Retail sales fall in December"}
+{"id": "th25", "split": "test", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "Google launches AI search in 40 countries"}
+{"id": "th26", "split": "test", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "Hackers steal data from hospital network"}
+{"id": "th27", "split": "test", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "Rover finds signs of water on Mars"}
+{"id": "th28", "split": "test", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "New battery charges in five minutes"}
+{"id": "th29", "split": "test", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "Instagram tests new app for teenagers"}
+{"id": "th30", "split": "test", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "Scientists sequence genome of ancient wolf"}
+{"id": "th31", "split": "test", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "Quantum computer solves problem in minutes"}
+{"id": "th32", "split": "test", "kind": "headline", "news": true, "label": "Sci/Tech", "text": "Chipmaker reveals smaller processor"}

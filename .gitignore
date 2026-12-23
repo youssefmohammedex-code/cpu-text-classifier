@@ -8,3 +8,6 @@ models/*
 !models/minilm-onnx/
 models/minilm-onnx/model.onnx
 models/minilm-onnx/config.json
+# The browser demo: installed packages, and what scripts/build_web.py makes.
+node_modules/
+site/

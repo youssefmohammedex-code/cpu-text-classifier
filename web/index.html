@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A news topic classifier that runs entirely in your browser: World, Sports, Business or Sci/Tech, and the words that decided it.">
+<title>News topic classifier</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light; --for: 21, 128, 90; --against: 200, 80, 30; --blue: #1f4e8c; }
+  body { font: 16px/1.5 system-ui, sans-serif; color: #1d2329; background: #fff; max-width: 720px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; }
+  p { margin: 0 0 16px; }
+  a { color: var(--blue); }
+  .muted { color: #55606b; font-size: 14px; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border: 1px solid #7b8794; border-radius: 6px; resize: vertical; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; }
+  button:disabled { opacity: .6; cursor: wait; }
+  #go { font-weight: 600; margin: 10px 12px 20px 0; padding: 8px 18px; border: 0; background: var(--blue); color: #fff; }
+  #examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  #examples button { font-size: 14px; padding: 4px 10px; border: 1px solid #b6c0ca; background: #f5f7f9; color: inherit; text-align: left; }
+  #answer { font-size: 22px; font-weight: 600; margin: 0 0 10px; }
+  #warning { background: #fff4d6; border-left: 4px solid #c98a00; padding: 8px 12px; }
+  .score { display: grid; grid-template-columns: 80px 1fr 48px; align-items: center; gap: 10px; font-size: 14px; }
+  .bar { height: 10px; background: #e8ecf0; border-radius: 5px; overflow: hidden; }
+  .bar div { height: 100%; background: var(--blue); }
+  .score span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  #words { font-size: 19px; line-height: 2; margin-top: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #words span { padding: 3px 2px; border-radius: 4px; }
+  .for { background: rgba(var(--for), var(--strength)); }
+  .against { background: rgba(var(--against), var(--strength)); text-decoration: underline dotted; text-underline-offset: 5px; }
+  .key { padding: 2px 6px; border-radius: 4px; --strength: .4; color: #1d2329; }
+  #error { color: #a32020; }
+  footer { border-top: 1px solid #dde3e8; margin-top: 32px; padding-top: 16px; }
+</style>
+</head>
+<body>
+<h1>News topic classifier</h1>
+<p>Sorts English news into World, Sports, Business or Sci/Tech, and shows which words decided it. The model runs in your browser, so your text never leaves your device.</p>
+<div id="examples" aria-label="Examples"></div>
+<form id="form">
+  <textarea id="text" rows="3" maxlength="5000" required aria-label="News text"></textarea>
+  <button id="go" disabled>Classify</button><span id="status" class="muted" role="status">Loading the model…</span>
+</form>
+<div id="result" hidden>
+  <p id="answer" aria-live="polite"></p>
+  <p id="warning" hidden></p>
+  <div id="scores"></div>
+  <p id="words"></p>
+  <p class="muted"><span class="key for">towards this answer</span> <span class="key against">towards another topic</span>
+    &nbsp;Stronger color means more influence.</p>
+</div>
+<p id="error" role="alert"></p>
+<footer class="muted">
+  MiniLM (22.7M parameters) fine-tuned on a laptop CPU and shrunk to 23 MB. It gets 92% of its 2004-era test articles right,
+  and 84% of 260 recent ones, so expect some mistakes.
+  <a href="https://github.com/youssefmohammedex-code/cpu-text-classifier">Code and results on GitHub</a>
+</footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>

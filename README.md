@@ -10,6 +10,7 @@ A news-topic classifier that is trained, optimized and served entirely on a lapt
 - **Says when it shouldn't be trusted:** it warned about 42 of 48 held-out texts that aren't English news, and wrongly doubted 2% of 7,600 real articles ([details](#5-knowing-when-not-to-trust-it)).
 - **Checked on recent news:** 84% on 260 articles from 2018 to 2026, against 92% on the 2004-era test set ([details](#6-does-it-still-work-on-recent-news)).
 - **Shows which words drove each answer,** in the API and on a small web page ([details](#7-which-words-drove-the-answer)).
+- **Also runs entirely in the browser,** with no server: the same topic as the Python version on 895 of 896 texts ([details](#9-in-the-browser)).
 - **Served by FastAPI without PyTorch:** the API runs on ONNX Runtime and the `tokenizers` library only. Docker image included; CI builds it and calls it.
 
 ![Accuracy against latency for each model variant](docs/tradeoff.png)
@@ -253,6 +254,39 @@ Throughput peaks at about 4 concurrent requests, and past 8 the slowest requests
 
 An endpoint that does nothing manages only about 190 requests/s here even one at a time, and shows the same tail. So the limit is one uvicorn worker on Windows with a Python load generator, not inference (about 6 ms a text). The semaphore didn't help and was removed. The next step would be several uvicorn workers on Linux, measured with a compiled load generator such as `wrk`.
 
+### 9. In the browser
+
+[web/](web/) runs the same int8 model on the visitor's own device with [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) (WebAssembly), so a static host is enough and the text never leaves the browser. [web/classifier.js](web/classifier.js) is a rewrite of the Python inference code, including the WordPiece tokenizer, the confidence correction, the news check and the word weights.
+
+[eval/compare_web.py](eval/compare_web.py) compares the two versions in Microsoft Edge ([results/web.json](results/web.json)):
+
+| | Browser against Python |
+|---|---|
+| Same tokens | 7,996 of 7,996 texts |
+| Same topic | 499 of 500 AG News test articles, 260 of 260 recent ones, 136 of 136 unusual texts |
+| Same "not news" warning | 896 of 896 |
+| Largest difference in confidence | 0.046 (0.001–0.003 on average) |
+| Time for one prediction | 55 ms (median, one thread) |
+| Time to weigh the words of an article | 1.5 s (median) |
+
+- **Word weights are less stable than topics.** The heaviest word was the same in 30 of 40 articles. Most of that is int8's dependence on the batch, not the browser: Python agrees with itself in only 32 of 40 when it uses batches of 8 instead of 32.
+- **The first visit downloads 39 MB** (about 20 MB if the host compresses it): the model, and the runtime.
+- **Timings vary with load:** an earlier run on a busier laptop took 94 ms per prediction and 5 s for the words. The page shows the topic first and the progress of the rest.
+
+To build it (needs [Node.js](https://nodejs.org)) and open it at http://127.0.0.1:8080:
+
+```powershell
+npm --prefix web ci --ignore-scripts
+```
+
+```powershell
+python scripts/build_web.py
+```
+
+```powershell
+python -m http.server 8080 --bind 127.0.0.1 --directory site
+```
+
 ## Run it
 
 ```powershell
@@ -291,7 +325,7 @@ The int8 model and its tokenizer are committed (23 MB), so the API, its tests an
 python -m pytest -q
 ```
 
-68 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic, and that word weights point at the right place in the text. A second CI job builds the Docker image, starts it and checks that a football headline comes back as Sports.
+69 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic, and that word weights point at the right place in the text. Four more tests in Node hold the browser version to the Python version's answers, in their own CI job. Another job builds the Docker image, starts it and checks that a football headline comes back as Sports.
 
 ## Project layout
 
@@ -308,7 +342,8 @@ textclf/
   plot.py        the accuracy-against-latency chart
 api/             FastAPI app (main.py) and its web page (index.html)
 eval/            texts that aren't news, recent news articles, and the scripts that score them
-scripts/         load test
+scripts/         load test, and the script that builds the browser demo
+web/             the browser demo and its tests
 docs/            chart, screenshots and the script that takes them
 models/minilm-onnx/   the served int8 model and tokenizer
 results/         benchmark, training and load-test results
@@ -326,6 +361,7 @@ tests/           pytest suite
 - [x] Warn about texts that aren't English news (42 of 48 held out) and correct the confidence.
 - [x] Test on recent news (84% on 260 articles, 2018 to 2026).
 - [x] Show which words drove each answer.
+- [x] Run the model in the browser, checked against the Python version.
 - [ ] Several uvicorn workers on Linux, load-tested with `wrk`.
 - [x] Sort texts by length before batching (less padding): 2× the batch throughput.
 - [ ] Static int8 quantization with a calibration set, on a CPU with VNNI, to see whether int8 then speeds up batches too.

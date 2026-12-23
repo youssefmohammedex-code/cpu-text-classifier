@@ -1,0 +1,7 @@
+{
+  "name": "news-topic-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "devDependencies": { "onnxruntime-web": "1.31.1" }
+}

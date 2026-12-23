@@ -1,0 +1,47 @@
+{
+ "browser": "Edge 159.0.4402.78",
+ "start_ms": 2038,
+ "tokens": {
+  "texts": 7996,
+  "different": 0
+ },
+ "answers": {
+  "ag_news_test": {
+   "texts": 500,
+   "same_topic": 499,
+   "same_warning": 500,
+   "confidence_gap_mean": 0.0012,
+   "confidence_gap_max": 0.0316
+  },
+  "recent_news": {
+   "texts": 260,
+   "same_topic": 260,
+   "same_warning": 260,
+   "confidence_gap_mean": 0.0016,
+   "confidence_gap_max": 0.0283
+  },
+  "unusual_texts": {
+   "texts": 136,
+   "same_topic": 136,
+   "same_warning": 136,
+   "confidence_gap_mean": 0.0029,
+   "confidence_gap_max": 0.0464
+  }
+ },
+ "accuracy_on_ag_news_sample": {
+  "python": 0.9,
+  "browser": 0.9
+ },
+ "words": {
+  "texts": 40,
+  "same_words": 40,
+  "same_heaviest_word": 30,
+  "same_heaviest_word_python_batch_8": 32,
+  "weight_correlation": 0.883
+ },
+ "latency_ms": {
+  "predict_p50": 54.5,
+  "predict_p95": 103.7,
+  "words_p50": 1470
+ }
+}

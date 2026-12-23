@@ -23,6 +23,24 @@ jobs:
       - run: python -m pytest -q
       - run: ruff check --select E4,E7,E9,F,W,I,B,UP --line-length 120 .
 
+  web:
+    name: browser demo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+        working-directory: web
+      - run: pip install numpy
+      - run: python scripts/build_web.py
+      - run: npm test
+        working-directory: web
+
   docker:
     runs-on: ubuntu-latest
     steps:

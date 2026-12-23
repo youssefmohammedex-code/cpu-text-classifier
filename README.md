@@ -9,6 +9,7 @@ A news-topic classifier that is trained, optimized and served entirely on a lapt
 - **Made 2.9× faster and 4× smaller for serving:** ONNX export plus int8 quantization take one text from 15.4 ms to 5.3 ms and the model from 91 MB to 23 MB, for −0.07 points of accuracy. Sorting texts by length before batching then doubles batch throughput.
 - **Says when it shouldn't be trusted:** it warned about 42 of 48 held-out texts that aren't English news, and wrongly doubted 2% of 7,600 real articles ([details](#5-knowing-when-not-to-trust-it)).
 - **Checked on recent news:** 84% on 260 articles from 2018 to 2026, against 92% on the 2004-era test set ([details](#6-does-it-still-work-on-recent-news)).
+- **Shows which words drove each answer,** in the API and on a small web page ([details](#7-which-words-drove-the-answer)).
 - **Served by FastAPI without PyTorch:** the API runs on ONNX Runtime and the `tokenizers` library only. Docker image included; CI builds it and calls it.
 
 ![Accuracy against latency for each model variant](docs/tradeoff.png)
@@ -164,13 +165,35 @@ AG News is about 20 years old, so its test set says little about today's news. I
 
 The headlines and first sentences in `eval/recent_news.jsonl` are from Wikinews and its contributors, under [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) (published before 16 December 2024) or [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (after). Each entry links to its article. Only the first sentence of each article is kept.
 
-### 7. Serving
+### 7. Which words drove the answer
 
-[api/main.py](api/main.py) is a FastAPI app with three endpoints:
+<img src="docs/words.png" alt="The web page answering Sci/Tech for the headline Technology giant Microsoft completes acquisition of GitHub, with GitHub highlighted as the main reason" width="640">
+
+Each word is left out in turn and the text is scored again. A word's weight is how far the answer's log-odds fall without it; below zero, the word was pushing towards another topic. This explains two of the mistakes in section 6 (weights for the headline alone):
+
+- "Technology giant Microsoft completes acquisition of GitHub" (Business, called Sci/Tech): "GitHub" alone (+2.2) outweighs "giant" (−0.6) and "acquisition" (−0.4).
+- "Australian cricketer Shane Warne dies aged 52" (Sports, called World): "cricketer" does push away from World (−2.3), but "Australian" (+1.9) and "dies" (+1.4) win.
+
+**Are these really the words the model uses?** [eval/run_words.py](eval/run_words.py) checks on 400 test articles of about 38 words, against words of 4 letters or more picked at random:
+
+| | Heaviest words | Random words |
+|---|---|---|
+| Answer changes without the top 3 words | **18.0%** | 2.8% |
+| Answer stays the same with only the top 5 words | **92.3%** | 82.8% |
+
+- **Most answers don't hang on a few words:** in 82% of articles the answer survives losing its three heaviest words, because the rest of the text points the same way.
+- **Two other methods did no better** on 100 dev articles: replacing words with `[MASK]`, and scoring random halves of the text. All three changed 13–15% of answers and kept 97–98%, so the simplest is served.
+- **Limits:** words are left out one at a time, so when two words say the same thing, each looks less important than it is. The weights explain the model, not the news.
+- **Cost:** one inference per word, about 160 ms for an average article and 1.7 s for the longest text the model reads. That's why it has its own endpoint and `/predict` is unchanged.
+
+### 8. Serving
+
+[api/main.py](api/main.py) is a FastAPI app with four endpoints, and the page above at `/`:
 
 ```http
 GET  /health          -> {"status": "ok", "labels": [...]}
 POST /predict         {"text": "..."}             -> {"label", "confidence", "scores", "warning"}
+POST /explain         {"text": "..."}             -> the same, plus "words": [{"word", "start", "end", "weight"}, ...]
 POST /predict/batch   {"texts": ["...", ...]}     -> {"predictions": [...], "model", "latency_ms"}
 ```
 
@@ -254,6 +277,7 @@ python -m textclf.export                      # ONNX fp32 + int8 in models/minil
 python -m textclf.calibrate                   # confidence correction and the news check, about 2 minutes
 python -m eval.run_unusual                    # does it warn about the right texts? (--split test: held out, already used)
 python -m eval.run_recent                     # accuracy on 260 recent articles
+python -m eval.run_words                      # are the highlighted words the ones that matter? (--split test: held out)
 python -m textclf.benchmark                   # every variant on dev (--threads 1, --split test)
 python -m textclf.plot results/benchmark-test-8t.json
 uvicorn api.main:app --port 8000
@@ -267,7 +291,7 @@ The int8 model and its tokenizer are committed (23 MB), so the API, its tests an
 python -m pytest -q
 ```
 
-59 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic. A second CI job builds the Docker image, starts it and checks that a football headline comes back as Sports.
+68 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic, and that word weights point at the right place in the text. A second CI job builds the Docker image, starts it and checks that a football headline comes back as Sports.
 
 ## Project layout
 
@@ -282,10 +306,10 @@ textclf/
   benchmark.py   accuracy, size, latency and throughput of every variant
   metrics.py     accuracy, macro-F1, confusion matrix
   plot.py        the accuracy-against-latency chart
-api/main.py      FastAPI app
+api/             FastAPI app (main.py) and its web page (index.html)
 eval/            texts that aren't news, recent news articles, and the scripts that score them
 scripts/         load test
-docs/            chart, API screenshot and the script that takes it
+docs/            chart, screenshots and the script that takes them
 models/minilm-onnx/   the served int8 model and tokenizer
 results/         benchmark, training and load-test results
 tests/           pytest suite
@@ -301,6 +325,7 @@ tests/           pytest suite
 - [x] Find the cause of the latency tail past 8 concurrent requests: the HTTP layer (one uvicorn worker on Windows), not the model.
 - [x] Warn about texts that aren't English news (42 of 48 held out) and correct the confidence.
 - [x] Test on recent news (84% on 260 articles, 2018 to 2026).
+- [x] Show which words drove each answer.
 - [ ] Several uvicorn workers on Linux, load-tested with `wrk`.
 - [x] Sort texts by length before batching (less padding): 2× the batch throughput.
 - [ ] Static int8 quantization with a calibration set, on a CPU with VNNI, to see whether int8 then speeds up batches too.

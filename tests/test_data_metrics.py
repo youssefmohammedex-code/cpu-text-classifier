@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from textclf.data import DEV_PER_LABEL, TRAIN_PER_LABEL, all_but, batch_order, clean, sample_splits
+from textclf.data import DEV_PER_LABEL, TRAIN_PER_LABEL, all_but, batch_order, clean, first_words, sample_splits
 from textclf.metrics import confusion, scores
 from textclf.predictor import softmax
 
@@ -68,3 +68,11 @@ def test_softmax_rows_sum_to_one_and_survive_large_logits():
     p = softmax(np.array([[1000.0, 0.0, -1000.0, 5.0], [0.0, 0.0, 0.0, 0.0]]))
     assert np.allclose(p.sum(axis=1), 1.0)
     assert p[0].argmax() == 0 and np.allclose(p[1], 0.25)
+
+
+def test_first_words_keeps_the_start_and_is_repeatable():
+    texts = [" ".join(f"w{i}" for i in range(n)) for n in (1, 4, 40, 40, 40, 40)]
+    cut = first_words(texts, seed=1)
+    assert cut == first_words(texts, seed=1) != first_words(texts, seed=2)
+    assert cut[:2] == texts[:2]
+    assert all(t.startswith(c) and 4 <= len(c.split()) <= 12 for t, c in zip(texts[1:], cut[1:], strict=True))

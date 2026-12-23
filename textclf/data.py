@@ -57,6 +57,12 @@ def all_but(full_train: pd.DataFrame, *held_out: pd.DataFrame) -> pd.DataFrame:
     return full_train[~full_train.text.isin(seen)].drop_duplicates("text").reset_index(drop=True)
 
 
+def first_words(texts: list[str], seed: int, low: int = 4, high: int = 12) -> list[str]:
+    """The first 4 to 12 words of each text, roughly its headline: AG News doesn't mark where the headline ends."""
+    rng = random.Random(seed)
+    return [" ".join(t.split()[:rng.randint(low, high)]) for t in texts]
+
+
 def batch_order(lengths: list[int], size: int, seed: int, chunk: int = 50) -> list[list[int]]:
     """Random batches of texts of similar length, so little work goes into padding.
 

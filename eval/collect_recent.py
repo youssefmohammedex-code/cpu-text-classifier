@@ -1,6 +1,8 @@
 """Collect recent news headlines with topics chosen by the outlet's own editors, not by us.
 
     python -m eval.collect_recent             # writes eval/recent_news.jsonl
+    python -m eval.collect_recent --since 2010-01-01 --per-topic 100 --tuning 40 --exclude eval/recent_news.jsonl
+                                  --out eval/headlines.jsonl      # a second set, with none of the first one's articles
 
 Source: English Wikinews (CC BY 2.5, and CC BY 4.0 for text published after 16 December 2024), through its public API.
 The newest --per-topic articles of each topic are kept, by publication date, if published since --since. An article filed under two of our four
@@ -11,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 import time
 import urllib.error
@@ -94,12 +97,18 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--per-topic", type=int, default=75)
     parser.add_argument("--since", type=date.fromisoformat, default=date(2018, 1, 1), help="YYYY-MM-DD")
+    parser.add_argument("--exclude", type=Path, help="a file written by this script, whose articles are left out")
+    parser.add_argument("--tuning", type=int, default=0, help="mark this many articles per topic, drawn at random, as "
+                                                             "tuning and the rest as test")
+    parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args(argv)
+    lines = args.exclude.read_text(encoding="utf-8").splitlines() if args.exclude else []
+    used = {int(json.loads(line)["url"].rpartition("=")[2]) for line in lines}
 
     found = {topic: {k: v for c in names for k, v in members(c).items()} for topic, names in TOPICS.items()}
     rows = []
     for topic, pages in found.items():
-        single = [i for i in pages if sum(i in other for other in found.values()) == 1]
+        single = [i for i in pages if i not in used and sum(i in other for other in found.values()) == 1]
         newest = sorted(single, reverse=True)[:CANDIDATES]  # page ids grow with time
         dated = []
         for i, names in page_categories(newest).items():
@@ -120,8 +129,15 @@ def main(argv: list[str] | None = None) -> int:
         for r in part:
             r["lead"] = first_sentence(text[r["pageid"]])
             r["url"] = f"https://en.wikinews.org/?curid={r.pop('pageid')}"
-    OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
-    print(f"{len(rows)} articles, {sum(not r['lead'] for r in rows)} without a first sentence -> {OUT.name}")
+    if args.tuning:
+        rng = random.Random(0)
+        for topic in TOPICS:
+            group = [r for r in rows if r["label"] == topic]
+            chosen = {id(r) for r in rng.sample(group, args.tuning)}
+            for r in group:
+                r["split"] = "tuning" if id(r) in chosen else "test"
+    args.out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
+    print(f"{len(rows)} articles, {sum(not r['lead'] for r in rows)} without a first sentence -> {args.out.name}")
     return 0
 
 

@@ -3,6 +3,7 @@
     python -m textclf.train                       # MiniLM-L6, 2 epochs, scores dev after each
     python -m textclf.train --epochs 3 --lr 1e-4
     python -m textclf.train --data train_full --name minilm-full        # hours; run it again to continue
+    python -m textclf.train --short-copies --name minilm-short          # also learn from headlines alone
 
 A plain PyTorch loop: each batch holds texts of similar length and is padded only to its longest one, linear warm-up
 and decay, and the model with the best dev accuracy is kept in models/<name>/. Progress is saved in
@@ -62,6 +63,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--base", default=BASE, help="Hugging Face model to start from")
     parser.add_argument("--name", default="minilm", help="folder under models/ to save to")
     parser.add_argument("--data", choices=("train", "train_full"), default="train")
+    parser.add_argument("--short-copies", action="store_true",
+                        help="add a copy of every article cut to its first 4 to 12 words, cut anew each epoch")
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -83,15 +86,16 @@ def main(argv: list[str] | None = None) -> int:
     model = AutoModelForSequenceClassification.from_pretrained(
         args.base, num_labels=len(LABELS), id2label=dict(enumerate(LABELS)),
         label2id={label: i for i, label in enumerate(LABELS)})
-    encoded = tokenizer(texts, truncation=True, max_length=MAX_LEN)["input_ids"]
-    lengths = [len(ids) for ids in encoded]
-    steps_per_epoch = math.ceil(len(texts) / args.batch_size)
+    full = tokenizer(texts, truncation=True, max_length=MAX_LEN)["input_ids"]
+    if args.short_copies:
+        labels = labels * 2
+    steps_per_epoch = math.ceil(len(labels) / args.batch_size)
     total = steps_per_epoch * args.epochs
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     schedule = get_linear_schedule_with_warmup(optimizer, int(0.06 * total), total)
     out_dir = MODEL_DIR / args.name
     print(f"{args.base}: {sum(p.numel() for p in model.parameters()) / 1e6:.1f}M parameters, "
-          f"{len(texts):,} texts, {total} steps, {args.threads} threads", flush=True)
+          f"{len(labels):,} texts, {total} steps, {args.threads} threads", flush=True)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     resume = out_dir / "resume.pt"
@@ -117,6 +121,10 @@ def main(argv: list[str] | None = None) -> int:
     for epoch in range(done // steps_per_epoch + 1, args.epochs + 1):
         model.train()
         running = 0.0
+        encoded = full
+        if args.short_copies:
+            encoded = full + tokenizer(data.first_words(texts, args.seed + epoch))["input_ids"]
+        lengths = [len(ids) for ids in encoded]
         order = data.batch_order(lengths, args.batch_size, args.seed + epoch)
         for step, idx in enumerate(order, 1):
             if (epoch - 1) * steps_per_epoch + step <= done:

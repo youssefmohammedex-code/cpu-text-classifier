@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from eval.collect_recent import first_sentence, publication_date
+from eval.run_headlines import DOUBTFUL_LABELS as NEW_DOUBTFUL
 from eval.run_recent import DOUBTFUL_LABELS
 from textclf.predictor import OnnxClassifier
 
@@ -47,3 +48,13 @@ def test_saved_results_match_the_model():
     same = [clf.predict([f"{r['title']} {r['lead']}"])[0].label == a["headline_and_lead"]["answer"]
             for r, a in zip(ROWS[::5], saved["articles"][::5], strict=True)]
     assert sum(same) >= len(same) - 1  # int8 kernels differ slightly between CPUs
+
+
+def test_the_headline_set_is_clean_and_new():
+    rows = [json.loads(line) for line in (ROOT / "eval" / "headlines.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len({r["title"] for r in rows}) == len({r["url"] for r in rows}) == 400
+    assert not {r["url"] for r in rows} & {r["url"] for r in ROWS}
+    counts = {(t, s): sum(r["label"] == t and r["split"] == s for r in rows)
+              for t in ("World", "Sports", "Business", "Sci/Tech") for s in ("tuning", "test")}
+    assert counts == {(t, s): 40 if s == "tuning" else 60 for t, s in counts}
+    assert set(NEW_DOUBTFUL) <= {r["title"] for r in rows if r["split"] == "test"}

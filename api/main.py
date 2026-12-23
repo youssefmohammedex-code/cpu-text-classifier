@@ -12,11 +12,13 @@ from __future__ import annotations
 
 import os
 import time
+from dataclasses import asdict
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from textclf.predictor import OnnxClassifier, Prediction
@@ -41,6 +43,17 @@ class PredictResponse(BaseModel):
     confidence: float
     scores: dict[str, float]
     warning: str | None = Field(None, description="Set when the text does not look like English news")
+
+
+class WordWeight(BaseModel):
+    word: str
+    start: int
+    end: int
+    weight: float = Field(description="Above zero: pushed towards the answer. Below zero: towards another topic")
+
+
+class ExplainResponse(PredictResponse):
+    words: list[WordWeight]
 
 
 class BatchResponse(BaseModel):
@@ -68,6 +81,11 @@ app = FastAPI(title="News topic classifier",
               version="1.0.0")
 
 
+@app.get("/", include_in_schema=False)
+def page() -> FileResponse:
+    return FileResponse(Path(__file__).with_name("index.html"), media_type="text/html")
+
+
 @app.get("/health")
 def health(clf: Classifier) -> dict:
     return {"status": "ok", "labels": clf.labels}
@@ -77,6 +95,13 @@ def health(clf: Classifier) -> dict:
 def predict(request: PredictRequest, clf: Classifier) -> PredictResponse:
     p = clf.predict([request.text])[0]
     return to_response(p)
+
+
+@app.post("/explain")
+def explain(request: PredictRequest, clf: Classifier) -> ExplainResponse:
+    """Like /predict, plus how much each word pushed the answer. Slower: one inference per word."""
+    p, words = clf.explain(request.text)
+    return ExplainResponse(**to_response(p).model_dump(), words=[WordWeight(**asdict(w)) for w in words])
 
 
 @app.post("/predict/batch")

@@ -1,4 +1,4 @@
-"""Take docs/api.png: the API's interactive docs (/docs) answering a real request.
+"""Take docs/api.png (the interactive docs at /docs answering a real request) and docs/words.png (the page at /).
 
     pip install playwright          # drives the Microsoft Edge already on Windows; no browser download
     uvicorn api.main:app --port 8000
@@ -15,6 +15,7 @@ from playwright.sync_api import sync_playwright
 URL = "http://127.0.0.1:8000/docs"
 TEXT = "Nvidia unveiled a new AI chip that it says is twice as fast as its predecessor."
 OUT = Path(__file__).resolve().parent / "api.png"
+WORDS = OUT.with_name("words.png")
 
 
 def main() -> int:
@@ -38,8 +39,13 @@ def main() -> int:
                     live.getBoundingClientRect().bottom + scrollY + 8];
         }""")
         page.screenshot(path=str(OUT), full_page=True, clip={"x": 20, "y": top, "width": 1060, "height": bottom - top})
+        page = browser.new_page(viewport={"width": 760, "height": 420}, device_scale_factor=2)
+        page.goto(URL.removesuffix("docs"))
+        page.locator("#go").click()  # the example already in the box
+        page.locator("#words span").first.wait_for(timeout=15_000)
+        page.screenshot(path=str(WORDS), full_page=True)
         browser.close()
-    print(f"Wrote {OUT}")
+    print(f"Wrote {OUT} and {WORDS}")
     return 0
 
 

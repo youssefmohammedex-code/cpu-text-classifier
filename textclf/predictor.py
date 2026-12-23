@@ -11,6 +11,7 @@ This is what the API serves, so its Docker image stays small. A model folder hol
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -28,10 +29,30 @@ class Prediction:
     warning: str | None = None
 
 
+@dataclass(frozen=True)
+class Word:
+    """One word of a text (text[start:end]) and how much it pushed the model towards its answer.
+
+    `weight` is how far the answer's log-odds fall when the word is removed. Below zero: it pushed towards another topic.
+    """
+
+    word: str
+    start: int
+    end: int
+    weight: float
+
+
 def softmax(logits: np.ndarray) -> np.ndarray:
     z = logits - logits.max(axis=-1, keepdims=True)
     e = np.exp(z)
     return e / e.sum(axis=-1, keepdims=True)
+
+
+def log_odds(logits: np.ndarray, label: int) -> np.ndarray:
+    """log(p / (1 - p)) of one label for each row. Unlike p itself, it still moves when p is close to 1."""
+    rest = np.delete(logits, label, axis=1)
+    top = rest.max(axis=1)
+    return logits[:, label] - top - np.log(np.exp(rest - top[:, None]).sum(axis=1))
 
 
 def mostly_latin(text: str) -> bool:
@@ -134,3 +155,20 @@ class OnnxClassifier:
                            {label: round(float(v), 4) for label, v in zip(self.labels, p, strict=True)},
                            None if news else NOT_NEWS)
                 for p, news in zip(probs, is_news, strict=True)]
+
+    def read_part(self, text: str) -> str:
+        """The start of the text that fits in MAX_LEN tokens: all the model reads."""
+        return text[:max((end for _, end in self.tokenizer.encode(text).offsets), default=0)]
+
+    def explain(self, text: str) -> tuple[Prediction, list[Word]]:
+        """The prediction, and the weight of every word the model read, in text order.
+
+        Each word is left out in turn and the text is scored again, so this costs one inference per word.
+        """
+        prediction = self.predict([text])[0]
+        read = self.read_part(text)
+        spans = [m.span() for m in re.finditer(r"\S+", read)]
+        logits = self.logits([read] + [read[:start] + read[end:] for start, end in spans])
+        odds = log_odds(logits / (self.check.temperature if self.check else 1.0), self.labels.index(prediction.label))
+        return prediction, [Word(read[start:end], start, end, round(float(odds[0] - without), 3))
+                            for (start, end), without in zip(spans, odds[1:], strict=True)]

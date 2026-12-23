@@ -1,0 +1,27 @@
+{
+ "split": "dev",
+ "articles": 100,
+ "words_per_article": 38,
+ "methods": {
+  "leave_out": {
+   "changed_without_top_3": 0.14,
+   "same_with_only_top_5": 0.97,
+   "ms_per_text": 194.1
+  },
+  "mask_out": {
+   "changed_without_top_3": 0.13,
+   "same_with_only_top_5": 0.98,
+   "ms_per_text": 196.9
+  },
+  "random_halves": {
+   "changed_without_top_3": 0.15,
+   "same_with_only_top_5": 0.98,
+   "ms_per_text": 231.0
+  },
+  "random_words": {
+   "changed_without_top_3": 0.01,
+   "same_with_only_top_5": 0.9,
+   "ms_per_text": 0.1
+  }
+ }
+}

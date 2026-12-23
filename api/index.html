@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News topic classifier</title>
+<style>
+  :root { color-scheme: light; --for: 21, 128, 90; --against: 200, 80, 30; }
+  body { font: 16px/1.5 system-ui, sans-serif; color: #1d2329; background: #fff; max-width: 720px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p { margin: 0 0 16px; }
+  .muted { color: #5a6570; font-size: 14px; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border: 1px solid #9aa5b1; border-radius: 6px; resize: vertical; }
+  button { font: inherit; font-weight: 600; margin: 10px 0 24px; padding: 8px 18px; border: 0; border-radius: 6px; background: #1f4e8c; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  #answer { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  #warning { background: #fff4d6; border-left: 4px solid #c98a00; padding: 8px 12px; }
+  #words { font-size: 19px; line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #words span { padding: 3px 2px; border-radius: 4px; }
+  .for { background: rgba(var(--for), var(--strength)); }
+  .against { background: rgba(var(--against), var(--strength)); text-decoration: underline dotted; text-underline-offset: 5px; }
+  .key { padding: 2px 6px; border-radius: 4px; --strength: .4; }
+</style>
+</head>
+<body>
+<h1>News topic classifier</h1>
+<p class="muted">Sorts English news into World, Sports, Business or Sci/Tech, and shows which words decided it.</p>
+<form id="form">
+  <textarea id="text" rows="3" maxlength="5000" required aria-label="News text">Technology giant Microsoft completes acquisition of GitHub</textarea>
+  <button id="go">Classify</button>
+</form>
+<div id="result" hidden aria-live="polite">
+  <p id="answer"></p>
+  <p id="warning" hidden></p>
+  <p id="words"></p>
+  <p class="muted" id="key"><span class="key for">towards this answer</span> <span class="key against">towards another topic</span>
+    &nbsp;Stronger color means more influence. Hover over a word for its weight.</p>
+</div>
+<p id="error" role="alert"></p>
+<script>
+const $ = id => document.getElementById(id);
+
+function show(text, r) {
+  $("answer").textContent = `${r.label}, ${Math.round(r.confidence * 100)}% confident`;
+  $("warning").hidden = !r.warning;
+  $("warning").textContent = r.warning || "";
+  // The API counts characters as Python does (code points), so slice the same way.
+  const chars = Array.from(text), out = $("words");
+  const most = Math.max(1, ...r.words.map(w => Math.abs(w.weight)));
+  out.textContent = "";
+  let at = 0;
+  for (const w of r.words) {
+    out.append(chars.slice(at, w.start).join(""));
+    const span = document.createElement("span");
+    span.textContent = w.word;
+    span.title = `weight ${w.weight.toFixed(2)}`;
+    const strength = Math.abs(w.weight) / most;
+    if (strength >= 0.1) {
+      span.className = w.weight > 0 ? "for" : "against";
+      span.style.setProperty("--strength", (strength * 0.6).toFixed(2));
+    }
+    out.append(span);
+    at = w.end;
+  }
+  out.append(chars.slice(at).join(""));
+  $("result").hidden = false;
+}
+
+$("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const text = $("text").value;
+  $("go").disabled = true;
+  $("error").textContent = "";
+  try {
+    const response = await fetch("explain", {
+      method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text}),
+    });
+    if (!response.ok) throw new Error(response.status === 422 ? "Please enter some text." : `Error ${response.status}`);
+    show(text, await response.json());
+  } catch (error) {
+    $("result").hidden = true;
+    $("error").textContent = error.message;
+  } finally {
+    $("go").disabled = false;
+  }
+});
+</script>
+</body>
+</html>

@@ -67,4 +67,4 @@ def test_batch_rejects_bad_input(client, fake, texts):
 
 def test_openapi_lists_the_endpoints(client):
     paths = client.get("/openapi.json").json()["paths"]
-    assert {"/health", "/predict", "/predict/batch"} <= set(paths)
+    assert {"/health", "/predict", "/explain", "/predict/batch"} <= set(paths)

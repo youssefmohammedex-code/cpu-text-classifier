@@ -1,0 +1,17 @@
+{
+ "split": "test",
+ "articles": 400,
+ "words_per_article": 38,
+ "methods": {
+  "leave_out": {
+   "changed_without_top_3": 0.1475,
+   "same_with_only_top_5": 0.955,
+   "ms_per_text": 846.4
+  },
+  "random_words": {
+   "changed_without_top_3": 0.025,
+   "same_with_only_top_5": 0.7675,
+   "ms_per_text": 0.2
+  }
+ }
+}

@@ -9,6 +9,7 @@ A news-topic classifier that is trained, optimized and served entirely on a lapt
 - **Made 2.9× faster and 4× smaller for serving:** ONNX export plus int8 quantization take one text from 15.4 ms to 5.3 ms and the model from 91 MB to 23 MB, for −0.07 points of accuracy. Sorting texts by length before batching then doubles batch throughput.
 - **Says when it shouldn't be trusted:** it warned about 42 of 48 held-out texts that aren't English news, and wrongly doubted 2% of 7,600 real articles ([details](#5-knowing-when-not-to-trust-it)).
 - **Checked on recent news:** 84% on 260 articles from 2018 to 2026, against 92% on the 2004-era test set ([details](#6-does-it-still-work-on-recent-news)).
+- **Tested against six times more training data:** 94.0% on the test set, but no better on recent news, so the smaller run is still the one served ([details](#would-more-training-data-help)).
 - **Shows which words drove each answer,** in the API and on a small web page ([details](#7-which-words-drove-the-answer)).
 - **Also runs entirely in the browser,** with no server: the same topic as the Python version on 895 of 896 texts ([details](#9-in-the-browser)).
 - **Served by FastAPI without PyTorch:** the API runs on ONNX Runtime and the `tokenizers` library only. Docker image included; CI builds it and calls it.
@@ -165,6 +166,28 @@ AG News is about 20 years old, so its test set says little about today's news. I
 **What this can't show:** Wikinews differs from AG News in its writers and its topic rules as well as its age, so the drop isn't all due to time. Business has only 35 articles, because articles filed under two of the topics were left out. The World articles are all from 2025 and 2026, and the other topics go back to 2018.
 
 The headlines and first sentences in `eval/recent_news.jsonl` are from Wikinews and its contributors, under [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) (published before 16 December 2024) or [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (after). Each entry links to its article. Only the first sentence of each article is kept.
+
+### Would more training data help?
+
+I trained the same model on every AG News article left after removing dev, test and duplicates: 117,835 instead of 20,000, in 2 hours 47 minutes. Its int8 setting and calibration were chosen on dev. Before the held-out runs I committed a rule: it replaces the served model only if it scores higher on the test set **and** no lower on recent news.
+
+| | Served (20,000 articles) | Trained on 117,835 |
+|---|---|---|
+| AG News test accuracy | 92.2% | **94.0%** |
+| TF-IDF baseline, same training data | 89.5% | 92.2% |
+| Calibration error on the test set | 1.9 points | **1.1 points** |
+| Recent news, headline + first sentence | **84.2%** | 83.5% |
+| Recent news, headline only | **81.8%** | 77.8% |
+| Not English news: warned | **42 of 48** | 40 of 48 |
+| Short news headlines: wrongly doubted | **3 of 32** | 5 of 32 |
+
+**It isn't served.** It is clearly better on news like its training data, and no better on today's.
+
+- **The recent-news gaps are within chance** (95% interval of the difference: −4.1 to +2.6 points with the first sentence, −8.3 to +0.1 for headlines alone), but there is no sign of a gain.
+- **One cause is visible.** 15 Sports headlines were lost (and 2 gained), and 9 of the 15 start with "Football:" or the like ("English football:"). "Football: Cristiano Ronaldo leaves Real Madrid for Juventus" is World with 98% confidence; without the first word it is Sports with 98%. In the training data, 33 of the 88 articles that start that way are labeled World, which probably taught it this.
+- **For TF-IDF, six times the data is worth as much as switching to MiniLM:** both reach 92.2%.
+
+Results: [results/full-training/](results/full-training/). To repeat it, run `python -m textclf.train --data train_full --name minilm-full` (it continues where it stopped if interrupted), then `python -m textclf.export --src models/minilm-full --dst models/minilm-full-onnx --per-channel`, and pass `--model minilm-full-onnx` to the calibration and evaluation scripts.
 
 ### 7. Which words drove the answer
 
@@ -325,7 +348,7 @@ The int8 model and its tokenizer are committed (23 MB), so the API, its tests an
 python -m pytest -q
 ```
 
-69 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic, and that word weights point at the right place in the text. Four more tests in Node hold the browser version to the Python version's answers, in their own CI job. Another job builds the Docker image, starts it and checks that a football headline comes back as Sports.
+71 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic, and that word weights point at the right place in the text. Four more tests in Node hold the browser version to the Python version's answers, in their own CI job. Another job builds the Docker image, starts it and checks that a football headline comes back as Sports.
 
 ## Project layout
 
@@ -365,7 +388,8 @@ tests/           pytest suite
 - [ ] Several uvicorn workers on Linux, load-tested with `wrk`.
 - [x] Sort texts by length before batching (less padding): 2× the batch throughput.
 - [ ] Static int8 quantization with a calibration set, on a CPU with VNNI, to see whether int8 then speeds up batches too.
-- [ ] Train on all 120,000 articles to see how much of the gap to published results (about 94–95%) is data.
+- [x] Train on all the articles: 94.0% on the test set, close to published results (about 94–95%), but no gain on recent news.
+- [ ] Make the model handle bare headlines, for example by training on some articles without their description.
 
 ## License
 

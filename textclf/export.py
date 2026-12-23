@@ -38,23 +38,24 @@ def export(src: Path, dst: Path, opset: int = 17) -> None:
     shutil.copy(src / "config.json", dst / "config.json")
 
 
-def quantize(dst: Path) -> None:
+def quantize(dst: Path, per_channel: bool = False) -> None:
     from onnxruntime.quantization import QuantType, quantize_dynamic
 
-    # One scale per output channel, and unsigned weights: of six settings compared on dev, this one stayed closest
-    # to the 32-bit model. Unsigned weights also can't overflow the 16-bit sums of CPUs without VNNI.
-    quantize_dynamic(str(dst / "model.onnx"), str(dst / "model.int8.onnx"), weight_type=QuantType.QUInt8,
-                     per_channel=True)
+    # per_channel: one scale per output channel, and unsigned weights. Of six settings compared on dev, this one
+    # stayed closest to the 32-bit model. The served model was made before that, with the default.
+    quantize_dynamic(str(dst / "model.onnx"), str(dst / "model.int8.onnx"), per_channel=per_channel,
+                     weight_type=QuantType.QUInt8 if per_channel else QuantType.QInt8)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--src", default=str(MODEL_DIR / "minilm"))
     parser.add_argument("--dst", default=str(MODEL_DIR / "minilm-onnx"))
+    parser.add_argument("--per-channel", action="store_true", help="int8 weights closer to fp32 (see quantize)")
     args = parser.parse_args(argv)
     src, dst = Path(args.src), Path(args.dst)
     export(src, dst)
-    quantize(dst)
+    quantize(dst, args.per_channel)
     for f in ("model.onnx", "model.int8.onnx"):
         print(f"{f}: {(dst / f).stat().st_size / 1e6:.1f} MB")
     return 0

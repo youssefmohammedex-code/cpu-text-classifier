@@ -1,0 +1,28 @@
+{
+  "base": "sentence-transformers/all-MiniLM-L6-v2",
+  "name": "minilm-full",
+  "data": "train_full",
+  "epochs": 2,
+  "lr": 0.0001,
+  "batch_size": 32,
+  "train_size": null,
+  "seed": 0,
+  "threads": 8,
+  "save_every": 200,
+  "stop_after": null,
+  "history": [
+    {
+      "epoch": 1,
+      "dev_accuracy": 0.9335,
+      "dev_macro_f1": 0.933451250163582,
+      "minutes": 80.9
+    },
+    {
+      "epoch": 2,
+      "dev_accuracy": 0.94,
+      "dev_macro_f1": 0.9399642373654047,
+      "minutes": 166.5
+    }
+  ],
+  "best_dev": 0.94
+}

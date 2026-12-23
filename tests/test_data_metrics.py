@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from textclf.data import DEV_PER_LABEL, TRAIN_PER_LABEL, clean, sample_splits
+from textclf.data import DEV_PER_LABEL, TRAIN_PER_LABEL, all_but, batch_order, clean, sample_splits
 from textclf.metrics import confusion, scores
 from textclf.predictor import softmax
 
@@ -30,6 +30,22 @@ def test_splits_are_balanced_disjoint_and_repeatable():
     assert a.dev.label.value_counts().tolist() == [DEV_PER_LABEL] * 4
     assert not set(a.train.text) & set(a.dev.text)
     assert a.train.equals(b.train) and a.dev.equals(b.dev)
+
+
+def test_all_but_leaves_out_held_out_texts_and_repeats():
+    full = pd.DataFrame({"text": ["a", "b", "b", "c", "d"], "label": [0, 1, 1, 2, 3]})
+    left = all_but(full, full[full.text == "a"], pd.DataFrame({"text": ["d", "z"]}))
+    assert left.text.tolist() == ["b", "c"] and left.label.tolist() == [1, 2]
+
+
+def test_batch_order_uses_every_text_once_and_saves_padding():
+    lengths = np.random.default_rng(0).integers(5, 128, 1003).tolist()
+    order = batch_order(lengths, 32, seed=1)
+    assert sorted(i for batch in order for i in batch) == list(range(1003))
+    assert len(order) == 32 and max(map(len, order)) == 32
+    assert order == batch_order(lengths, 32, seed=1) != batch_order(lengths, 32, seed=2)
+    padded = sum(len(b) * max(lengths[i] for i in b) for b in order)
+    assert padded < 1.05 * sum(lengths)
 
 
 def test_confusion_and_scores():

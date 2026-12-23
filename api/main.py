@@ -19,7 +19,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI
 from pydantic import BaseModel, Field
 
-from textclf.predictor import OnnxClassifier
+from textclf.predictor import OnnxClassifier, Prediction
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_CHARS = 5_000
@@ -40,12 +40,17 @@ class PredictResponse(BaseModel):
     label: str
     confidence: float
     scores: dict[str, float]
+    warning: str | None = Field(None, description="Set when the text does not look like English news")
 
 
 class BatchResponse(BaseModel):
     predictions: list[PredictResponse]
     model: str
     latency_ms: float
+
+
+def to_response(p: Prediction) -> PredictResponse:
+    return PredictResponse(label=p.label, confidence=p.confidence, scores=p.scores, warning=p.warning)
 
 
 @lru_cache(maxsize=1)
@@ -71,14 +76,13 @@ def health(clf: Classifier) -> dict:
 @app.post("/predict")
 def predict(request: PredictRequest, clf: Classifier) -> PredictResponse:
     p = clf.predict([request.text])[0]
-    return PredictResponse(label=p.label, confidence=p.confidence, scores=p.scores)
+    return to_response(p)
 
 
 @app.post("/predict/batch")
 def predict_batch(request: BatchRequest, clf: Classifier) -> BatchResponse:
     start = time.perf_counter()
     preds = clf.predict(request.texts)
-    return BatchResponse(predictions=[PredictResponse(label=p.label, confidence=p.confidence, scores=p.scores)
-                                      for p in preds],
+    return BatchResponse(predictions=[to_response(p) for p in preds],
                          model=os.environ.get("MODEL_FILE", "model.int8.onnx"),
                          latency_ms=round((time.perf_counter() - start) * 1000, 2))

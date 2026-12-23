@@ -13,7 +13,7 @@ RUN pip install -r requirements-serve.txt
 COPY textclf/__init__.py textclf/predictor.py textclf/
 COPY api/ api/
 COPY models/minilm-onnx/model.int8.onnx models/minilm-onnx/tokenizer.json models/minilm-onnx/labels.json \
-     models/minilm-onnx/
+     models/minilm-onnx/newscheck.npz models/minilm-onnx/
 
 RUN useradd --create-home --uid 1000 app
 USER app

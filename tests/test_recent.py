@@ -1,0 +1,49 @@
+"""The recent-news test set and the helpers that collected it. No network."""
+
+import json
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from eval.collect_recent import first_sentence, publication_date
+from eval.run_recent import DOUBTFUL_LABELS
+from textclf.predictor import OnnxClassifier
+
+ROOT = Path(__file__).resolve().parent.parent
+ROWS = [json.loads(line) for line in (ROOT / "eval" / "recent_news.jsonl").read_text(encoding="utf-8").splitlines()]
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Friday, May 3, 2024\n\nA team in Leeds found a new species of beetle in a garden last week. It is small.",
+     "A team in Leeds found a new species of beetle in a garden last week."),
+    ("Shortly after 9:00 a.m. Friday, two trains collided outside the central station. Nobody died.",
+     "Shortly after 9:00 a.m. Friday, two trains collided outside the central station."),
+    ("Last month, a study by the archaeologist Dr. Naomi Example described stone tools. It was long.",
+     "Last month, a study by the archaeologist Dr. Naomi Example described stone tools."),
+    ("Too short.", ""),
+])
+def test_first_sentence(text, expected):
+    assert first_sentence(text) == expected
+
+
+def test_publication_date():
+    assert publication_date(["Sports", "March 5, 2024"]) == date(2024, 3, 5)
+    assert publication_date(["Sports", "Published"]) is None
+
+
+def test_the_set_is_clean():
+    assert len(ROWS) == 260
+    assert len({r["title"] for r in ROWS}) == len({r["url"] for r in ROWS}) == 260
+    assert all(r["date"] >= "2018-01-01" and r["lead"] and r["title"] for r in ROWS)
+    assert {r["label"] for r in ROWS} == {"World", "Sports", "Business", "Sci/Tech"}
+    assert set(DOUBTFUL_LABELS) <= {r["title"] for r in ROWS}
+
+
+def test_saved_results_match_the_model():
+    saved = json.loads((ROOT / "results" / "recent.json").read_text(encoding="utf-8"))
+    assert [a["url"] for a in saved["articles"]] == [r["url"] for r in ROWS]
+    clf = OnnxClassifier(ROOT / "models" / "minilm-onnx")
+    same = [clf.predict([f"{r['title']} {r['lead']}"])[0].label == a["headline_and_lead"]["answer"]
+            for r, a in zip(ROWS[::5], saved["articles"][::5], strict=True)]
+    assert sum(same) >= len(same) - 1  # int8 kernels differ slightly between CPUs

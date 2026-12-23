@@ -8,6 +8,7 @@ A news-topic classifier that is trained, optimized and served entirely on a lapt
 - **92.2% accuracy on the 7,600-article held-out test set,** against 89.5% for a TF-IDF baseline.
 - **Made 2.9× faster and 4× smaller for serving:** ONNX export plus int8 quantization take one text from 15.4 ms to 5.3 ms and the model from 91 MB to 23 MB, for −0.07 points of accuracy. Sorting texts by length before batching then doubles batch throughput.
 - **Says when it shouldn't be trusted:** it warned about 42 of 48 held-out texts that aren't English news, and wrongly doubted 2% of 7,600 real articles ([details](#5-knowing-when-not-to-trust-it)).
+- **Checked on recent news:** 84% on 260 articles from 2018 to 2026, against 92% on the 2004-era test set ([details](#6-does-it-still-work-on-recent-news)).
 - **Served by FastAPI without PyTorch:** the API runs on ONNX Runtime and the `tokenizers` library only. Docker image included; CI builds it and calls it.
 
 ![Accuracy against latency for each model variant](docs/tradeoff.png)
@@ -144,7 +145,26 @@ The average gap between confidence and accuracy (expected calibration error) fel
 
 **Cost:** about 0.3 ms per text in the quietest of four rounds; the other rounds were too noisy to tell. The timings elsewhere in this README were measured before the check was added.
 
-### 6. Serving
+### 6. Does it still work on recent news?
+
+AG News is about 20 years old, so its test set says little about today's news. I collected 260 [Wikinews](https://en.wikinews.org) articles published from March 2018 to May 2026, with the topics its editors gave them, and committed them before running the model on them once ([eval/collect_recent.py](eval/collect_recent.py), [eval/run_recent.py](eval/run_recent.py)).
+
+| | World | Sports | Business | Sci/Tech | **Average of the topics** |
+|---|---|---|---|---|---|
+| Headline + first sentence (as in training) | 66 of 75 | 68 of 75 | 26 of 35 | 63 of 75 | **84.2%** (95% interval 79–89%) |
+| Headline only | 66 of 75 | 66 of 75 | 24 of 35 | 62 of 75 | **81.8%** (77–87%) |
+| AG News test, for comparison | | | | | **92.2%** |
+
+- **About 8 points lower.** Part of that is the labels: before the run I listed 7 articles whose topic looked wrong for these four, such as a shooting at an amusement park filed under Business. Without them the score is 86.7% (82–91%).
+- **Most mistakes are on the border between two topics:** "Microsoft completes acquisition of GitHub" (Business) was called Sci/Tech, and "Australian cricketer Shane Warne dies aged 52" (Sports) was called World.
+- **Confidence is too high here:** 91% on average, for 86% of all 260 articles right. The correction in section 5 was fitted on old news and only partly carries over.
+- **The warning is useful, but fires more often:** on 17 of the 260 articles (6.5%, against 2% on AG News). The model got only 6 of those 17 right.
+
+**What this can't show:** Wikinews differs from AG News in its writers and its topic rules as well as its age, so the drop isn't all due to time. Business has only 35 articles, because articles filed under two of the topics were left out. The World articles are all from 2025 and 2026, and the other topics go back to 2018.
+
+The headlines and first sentences in `eval/recent_news.jsonl` are from Wikinews and its contributors, under [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) (published before 16 December 2024) or [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (after). Each entry links to its article. Only the first sentence of each article is kept.
+
+### 7. Serving
 
 [api/main.py](api/main.py) is a FastAPI app with three endpoints:
 
@@ -233,6 +253,7 @@ python -m textclf.train                       # fine-tune MiniLM, about an hour 
 python -m textclf.export                      # ONNX fp32 + int8 in models/minilm-onnx/
 python -m textclf.calibrate                   # confidence correction and the news check, about 2 minutes
 python -m eval.run_unusual                    # does it warn about the right texts? (--split test: held out, already used)
+python -m eval.run_recent                     # accuracy on 260 recent articles
 python -m textclf.benchmark                   # every variant on dev (--threads 1, --split test)
 python -m textclf.plot results/benchmark-test-8t.json
 uvicorn api.main:app --port 8000
@@ -246,7 +267,7 @@ The int8 model and its tokenizer are committed (23 MB), so the API, its tests an
 python -m pytest -q
 ```
 
-52 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic. A second CI job builds the Docker image, starts it and checks that a football headline comes back as Sports.
+59 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic. A second CI job builds the Docker image, starts it and checks that a football headline comes back as Sports.
 
 ## Project layout
 
@@ -262,7 +283,7 @@ textclf/
   metrics.py     accuracy, macro-F1, confusion matrix
   plot.py        the accuracy-against-latency chart
 api/main.py      FastAPI app
-eval/            texts that aren't news, and the script that scores the warning
+eval/            texts that aren't news, recent news articles, and the scripts that score them
 scripts/         load test
 docs/            chart, API screenshot and the script that takes it
 models/minilm-onnx/   the served int8 model and tokenizer
@@ -279,6 +300,7 @@ tests/           pytest suite
 - [x] FastAPI service without PyTorch, with tests, a Dockerfile and a load test.
 - [x] Find the cause of the latency tail past 8 concurrent requests: the HTTP layer (one uvicorn worker on Windows), not the model.
 - [x] Warn about texts that aren't English news (42 of 48 held out) and correct the confidence.
+- [x] Test on recent news (84% on 260 articles, 2018 to 2026).
 - [ ] Several uvicorn workers on Linux, load-tested with `wrk`.
 - [x] Sort texts by length before batching (less padding): 2× the batch throughput.
 - [ ] Static int8 quantization with a calibration set, on a CPU with VNNI, to see whether int8 then speeds up batches too.

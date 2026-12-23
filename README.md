@@ -165,7 +165,7 @@ AG News is about 20 years old, so its test set says little about today's news. I
 
 **What this can't show:** Wikinews differs from AG News in its writers and its topic rules as well as its age, so the drop isn't all due to time. Business has only 35 articles, because articles filed under two of the topics were left out. The World articles are all from 2025 and 2026, and the other topics go back to 2018.
 
-The headlines and first sentences in `eval/recent_news.jsonl` are from Wikinews and its contributors, under [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) (published before 16 December 2024) or [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (after). Each entry links to its article. Only the first sentence of each article is kept.
+The headlines and first sentences in `eval/recent_news.jsonl` and `eval/headlines.jsonl` are from Wikinews and its contributors, under [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) (published before 16 December 2024) or [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (after). Each entry links to its article. Only the first sentence of each article is kept.
 
 ### Would more training data help?
 
@@ -188,6 +188,18 @@ I trained the same model on every AG News article left after removing dev, test 
 - **For TF-IDF, six times the data is worth as much as switching to MiniLM:** both reach 92.2%.
 
 Results: [results/full-training/](results/full-training/). To repeat it, run `python -m textclf.train --data train_full --name minilm-full` (it continues where it stopped if interrupted), then `python -m textclf.export --src models/minilm-full --dst models/minilm-full-onnx --per-channel`, and pass `--model minilm-full-onnx` to the calibration and evaluation scripts.
+
+### Would training on headlines help?
+
+Nearly every training text is a headline plus a description, and the model is weaker on headlines alone. So I trained it again on the same 20,000 articles plus a copy of each one cut to its first 4 to 12 words (AG News doesn't mark where the headline ends), in 51 minutes. To judge it I collected 400 more Wikinews headlines from 2011 to 2025, none of them in the first set: 160 for tuning and 240 held out ([eval/headlines.jsonl](eval/headlines.jsonl), [eval/run_headlines.py](eval/run_headlines.py)). On tuning data:
+
+| | Served | With short copies | Trained on 117,835 |
+|---|---|---|---|
+| Wikinews headlines (160) | **81.3%** | 80.0% | 75.0% |
+| Wikinews headline + first sentence (160) | **86.3%** | 84.4% | 84.4% |
+| AG News dev articles cut to 4 to 12 words (2,000) | 84.2% | **86.0%** | 85.3% |
+
+**It didn't help, so it isn't served.** The model did get better at short texts, but only at AG News ones: it fixed 4 of the 160 headlines and broke 6, which is within chance. That suggests the problem is less the length of today's headlines than how they differ from 2004's, and more old news can't teach that. The model trained on all the articles is behind on this second set too. Since the new model was no better on tuning data, the 240 held-out headlines were not used and remain for a later idea.
 
 ### 7. Which words drove the answer
 
@@ -348,7 +360,7 @@ The int8 model and its tokenizer are committed (23 MB), so the API, its tests an
 python -m pytest -q
 ```
 
-71 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic, and that word weights point at the right place in the text. Four more tests in Node hold the browser version to the Python version's answers, in their own CI job. Another job builds the Docker image, starts it and checks that a football headline comes back as Sports.
+73 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic, and that word weights point at the right place in the text. Four more tests in Node hold the browser version to the Python version's answers, in their own CI job. Another job builds the Docker image, starts it and checks that a football headline comes back as Sports.
 
 ## Project layout
 
@@ -389,7 +401,8 @@ tests/           pytest suite
 - [x] Sort texts by length before batching (less padding): 2× the batch throughput.
 - [ ] Static int8 quantization with a calibration set, on a CPU with VNNI, to see whether int8 then speeds up batches too.
 - [x] Train on all the articles: 94.0% on the test set, close to published results (about 94–95%), but no gain on recent news.
-- [ ] Make the model handle bare headlines, for example by training on some articles without their description.
+- [x] Train on short copies of the articles too, for bare headlines: no gain on Wikinews headlines, so not served.
+- [ ] Train on recent news with an open license, and score it on the 240 held-out headlines.
 
 ## License
 

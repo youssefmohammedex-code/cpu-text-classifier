@@ -7,6 +7,7 @@ A news-topic classifier that is trained, optimized and served entirely on a lapt
 - **Trained on the CPU in 55 minutes:** MiniLM-L6 (22.7M parameters) fine-tuned on 20,000 AG News articles.
 - **92.2% accuracy on the 7,600-article held-out test set,** against 89.5% for a TF-IDF baseline.
 - **Made 2.9× faster and 4× smaller for serving:** ONNX export plus int8 quantization take one text from 15.4 ms to 5.3 ms and the model from 91 MB to 23 MB, for −0.07 points of accuracy. Sorting texts by length before batching then doubles batch throughput.
+- **Says when it shouldn't be trusted:** it warned about 42 of 48 held-out texts that aren't English news, and wrongly doubted 2% of 7,600 real articles ([details](#5-knowing-when-not-to-trust-it)).
 - **Served by FastAPI without PyTorch:** the API runs on ONNX Runtime and the `tokenizers` library only. Docker image included; CI builds it and calls it.
 
 ![Accuracy against latency for each model variant](docs/tradeoff.png)
@@ -109,13 +110,47 @@ On the test set, ONNX int8 gets 594 of 7,600 articles wrong:
 - **Against TF-IDF:** MiniLM fixes 358 of TF-IDF's mistakes and adds 154 of its own; 440 articles fool both.
 - **fp32 against int8:** they disagree on 76 articles; int8 is right on 33 of them and fp32 on 38.
 
-### 5. Serving
+### 5. Knowing when not to trust it
+
+A classifier with four topics answers with one of them whatever it reads. Before this step, `asdf qwer zxcv` was Sci/Tech with 98% confidence, and an Arabic football headline was World with 98%. Two fixes, both built by [textclf/calibrate.py](textclf/calibrate.py) into one 198 KB file, without retraining. The predicted topics stay the same.
+
+**A warning when the text isn't English news.** The model's average hidden state for a text is compared with 256 typical ones (k-means centers of 10,000 training articles). A text that isn't close to any of them gets a warning, and so does one written mostly in another alphabet. The threshold is set so that 2% of dev articles are doubted.
+
+I wrote the test texts and committed them before building the check: 56 for tuning and 80 held out, run once at the end ([eval/unusual_texts.jsonl](eval/unusual_texts.jsonl)).
+
+| | Tuning | **Held out** |
+|---|---|---|
+| Not English news: warned | 27 of 32 | **42 of 48** |
+| of these, kinds not in the tuning texts (reviews, stories, encyclopedia) | – | **13 of 15** |
+| Short news headlines: wrongly doubted | 0 of 24 | **3 of 32** |
+| AG News articles: wrongly doubted | 2.0% of 2,000 | **2.0% of 7,600** |
+
+- **The model's own confidence is a much weaker signal.** At the same 2% of doubted dev articles, a confidence threshold caught 14 of the 32 tuning texts and this check 25. The alphabet rule caught 2 more.
+- **The articles it doubts are hard ones:** the model gets 55% of them right, against 92% overall.
+- **What it misses:** other languages in the Latin alphabet (German, Turkish), some commands (`docker run ...`) and science facts ("Photosynthesis turns light, water and carbon dioxide into sugar"). `asdf qwer zxcv` still gets through too, though all 6 held-out gibberish texts were caught.
+- **It warns instead of refusing,** because it is sometimes wrong: "Alcaraz beats Sinner in five sets" was doubted.
+
+**Confidence that means what it says.** The model was too sure of itself. Dividing its raw scores by 1.22 before the softmax (temperature scaling, fitted on dev) brings confidence closer to accuracy. On the 7,600 test articles:
+
+| Confidence | Accuracy before | Accuracy now |
+|---|---|---|
+| 0.95–1.00 | 97.1% | 98.0% |
+| 0.90–0.95 | 80.8% | 91.2% |
+| 0.80–0.90 | 74.3% | 78.0% |
+| 0.70–0.80 | 68.7% | 70.7% |
+| 0.50–0.70 | 50.2% | 55.1% |
+
+The average gap between confidence and accuracy (expected calibration error) fell from 3.3 to 1.9 points. Below 0.9 the model is still somewhat too sure.
+
+**Cost:** about 0.3 ms per text in the quietest of four rounds; the other rounds were too noisy to tell. The timings elsewhere in this README were measured before the check was added.
+
+### 6. Serving
 
 [api/main.py](api/main.py) is a FastAPI app with three endpoints:
 
 ```http
 GET  /health          -> {"status": "ok", "labels": [...]}
-POST /predict         {"text": "..."}             -> {"label", "confidence", "scores"}
+POST /predict         {"text": "..."}             -> {"label", "confidence", "scores", "warning"}
 POST /predict/batch   {"texts": ["...", ...]}     -> {"predictions": [...], "model", "latency_ms"}
 ```
 
@@ -128,12 +163,18 @@ Invoke-RestMethod http://127.0.0.1:8000/predict -Method Post -ContentType 'appli
 ```
 
 ```json
-{"label": "Sci/Tech", "confidence": 0.9711, "scores": {"World": 0.0036, "Sports": 0.0008, "Business": 0.0245, "Sci/Tech": 0.9711}}
+{"label": "Sci/Tech", "confidence": 0.9414, "scores": {"World": 0.0097, "Sports": 0.0029, "Business": 0.046, "Sci/Tech": 0.9414}, "warning": null}
+```
+
+For a text that isn't news, such as "I love my cat, she sleeps all day.":
+
+```json
+{"label": "World", "confidence": 0.4994, "scores": {"World": 0.4994, "Sports": 0.0205, "Business": 0.0486, "Sci/Tech": 0.4315}, "warning": "This does not look like English news, so the topic may be meaningless."}
 ```
 
 The same request in the interactive docs at `/docs` (screenshot taken by [docs/screenshot_api.py](docs/screenshot_api.py)):
 
-<img src="docs/api.png" alt="The /predict endpoint in the interactive API docs, answering Sci/Tech with 0.97 confidence" width="640">
+<img src="docs/api.png" alt="The /predict endpoint in the interactive API docs, answering Sci/Tech with 0.94 confidence" width="640">
 
 Input is validated (empty, whitespace-only and over-5,000-character texts, and batches over 64, are rejected with 422). Texts longer than 128 tokens are truncated, as in training. 
 
@@ -190,6 +231,8 @@ python -m textclf.data                        # download AG News, save the three
 python -m textclf.baseline                    # TF-IDF baseline, scored on dev
 python -m textclf.train                       # fine-tune MiniLM, about an hour on 8 cores
 python -m textclf.export                      # ONNX fp32 + int8 in models/minilm-onnx/
+python -m textclf.calibrate                   # confidence correction and the news check, about 2 minutes
+python -m eval.run_unusual                    # does it warn about the right texts? (--split test: held out, already used)
 python -m textclf.benchmark                   # every variant on dev (--threads 1, --split test)
 python -m textclf.plot results/benchmark-test-8t.json
 uvicorn api.main:app --port 8000
@@ -203,7 +246,7 @@ The int8 model and its tokenizer are committed (23 MB), so the API, its tests an
 python -m pytest -q
 ```
 
-37 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. A second CI job builds the Docker image, starts it and checks that a football headline comes back as Sports.
+52 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic. A second CI job builds the Docker image, starts it and checks that a football headline comes back as Sports.
 
 ## Project layout
 
@@ -213,11 +256,13 @@ textclf/
   baseline.py    TF-IDF + logistic regression
   train.py       fine-tuning loop (PyTorch, CPU)
   export.py      ONNX export and int8 quantization
+  calibrate.py   confidence correction and the "is this English news?" check
   predictor.py   inference with ONNX Runtime + tokenizers (what the API uses)
   benchmark.py   accuracy, size, latency and throughput of every variant
   metrics.py     accuracy, macro-F1, confusion matrix
   plot.py        the accuracy-against-latency chart
 api/main.py      FastAPI app
+eval/            texts that aren't news, and the script that scores the warning
 scripts/         load test
 docs/            chart, API screenshot and the script that takes it
 models/minilm-onnx/   the served int8 model and tokenizer
@@ -233,6 +278,7 @@ tests/           pytest suite
 - [x] Held-out test set, scored once.
 - [x] FastAPI service without PyTorch, with tests, a Dockerfile and a load test.
 - [x] Find the cause of the latency tail past 8 concurrent requests: the HTTP layer (one uvicorn worker on Windows), not the model.
+- [x] Warn about texts that aren't English news (42 of 48 held out) and correct the confidence.
 - [ ] Several uvicorn workers on Linux, load-tested with `wrk`.
 - [x] Sort texts by length before batching (less padding): 2× the batch throughput.
 - [ ] Static int8 quantization with a calibration set, on a CPU with VNNI, to see whether int8 then speeds up batches too.

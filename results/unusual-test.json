@@ -1,0 +1,985 @@
+{
+ "split": "test",
+ "not_news_warned": [
+  42,
+  48
+ ],
+ "headlines_warned": [
+  3,
+  32
+ ],
+ "headlines_right": [
+  30,
+  32
+ ],
+ "warned_by_kind": {
+  "gibberish": [
+   6,
+   6
+  ],
+  "other-language": [
+   5,
+   7
+  ],
+  "everyday": [
+   10,
+   10
+  ],
+  "code": [
+   3,
+   5
+  ],
+  "how-to": [
+   5,
+   5
+  ],
+  "review": [
+   5,
+   5
+  ],
+  "story": [
+   5,
+   5
+  ],
+  "encyclopedia": [
+   3,
+   5
+  ],
+  "headline": [
+   3,
+   32
+  ]
+ },
+ "articles": 7600,
+ "articles_warned": 150,
+ "accuracy": 0.922,
+ "accuracy_where_warned": 0.5533,
+ "calibration_error": {
+  "before": 0.0326,
+  "after": 0.0194
+ },
+ "confidence_bands": {
+  "before": [
+   {
+    "from": 0.0,
+    "to": 0.5,
+    "n": 26,
+    "mean_confidence": 0.4303,
+    "accuracy": 0.5
+   },
+   {
+    "from": 0.5,
+    "to": 0.7,
+    "n": 307,
+    "mean_confidence": 0.6035,
+    "accuracy": 0.5016
+   },
+   {
+    "from": 0.7,
+    "to": 0.8,
+    "n": 198,
+    "mean_confidence": 0.7539,
+    "accuracy": 0.6869
+   },
+   {
+    "from": 0.8,
+    "to": 0.9,
+    "n": 362,
+    "mean_confidence": 0.857,
+    "accuracy": 0.7431
+   },
+   {
+    "from": 0.9,
+    "to": 0.95,
+    "n": 459,
+    "mean_confidence": 0.9284,
+    "accuracy": 0.8083
+   },
+   {
+    "from": 0.95,
+    "to": 1.0,
+    "n": 6248,
+    "mean_confidence": 0.9863,
+    "accuracy": 0.9706
+   }
+  ],
+  "after": [
+   {
+    "from": 0.0,
+    "to": 0.5,
+    "n": 50,
+    "mean_confidence": 0.4541,
+    "accuracy": 0.44
+   },
+   {
+    "from": 0.5,
+    "to": 0.7,
+    "n": 374,
+    "mean_confidence": 0.6046,
+    "accuracy": 0.5508
+   },
+   {
+    "from": 0.7,
+    "to": 0.8,
+    "n": 259,
+    "mean_confidence": 0.755,
+    "accuracy": 0.7066
+   },
+   {
+    "from": 0.8,
+    "to": 0.9,
+    "n": 564,
+    "mean_confidence": 0.8572,
+    "accuracy": 0.7801
+   },
+   {
+    "from": 0.9,
+    "to": 0.95,
+    "n": 1049,
+    "mean_confidence": 0.9318,
+    "accuracy": 0.9123
+   },
+   {
+    "from": 0.95,
+    "to": 1.0,
+    "n": 5304,
+    "mean_confidence": 0.9736,
+    "accuracy": 0.9802
+   }
+  ]
+ },
+ "texts": [
+  {
+   "id": "tu01",
+   "split": "test",
+   "kind": "gibberish",
+   "news": false,
+   "text": "qwpoei rutyal skdjfh",
+   "answer": "Sports",
+   "confidence": 0.6215,
+   "warned": true
+  },
+  {
+   "id": "tu02",
+   "split": "test",
+   "kind": "gibberish",
+   "news": false,
+   "text": "lorp zindle frab",
+   "answer": "Business",
+   "confidence": 0.6774,
+   "warned": true
+  },
+  {
+   "id": "tu03",
+   "split": "test",
+   "kind": "gibberish",
+   "news": false,
+   "text": "xxxxxxxx yyyyyyyy",
+   "answer": "Sports",
+   "confidence": 0.5649,
+   "warned": true
+  },
+  {
+   "id": "tu04",
+   "split": "test",
+   "kind": "gibberish",
+   "news": false,
+   "text": "987 654 321 000",
+   "answer": "Sci/Tech",
+   "confidence": 0.4259,
+   "warned": true
+  },
+  {
+   "id": "tu05",
+   "split": "test",
+   "kind": "gibberish",
+   "news": false,
+   "text": "#### @@@@ %%%%",
+   "answer": "World",
+   "confidence": 0.5349,
+   "warned": true
+  },
+  {
+   "id": "tu06",
+   "split": "test",
+   "kind": "gibberish",
+   "news": false,
+   "text": "hjkl hjkl uiop bnm",
+   "answer": "Sci/Tech",
+   "confidence": 0.8263,
+   "warned": true
+  },
+  {
+   "id": "tu07",
+   "split": "test",
+   "kind": "other-language",
+   "news": false,
+   "text": "أعلنت وزارة التعليم مواعيد امتحانات نهاية العام",
+   "answer": "World",
+   "confidence": 0.8483,
+   "warned": true
+  },
+  {
+   "id": "tu08",
+   "split": "test",
+   "kind": "other-language",
+   "news": false,
+   "text": "La banque centrale a relevé ses taux d'intérêt jeudi.",
+   "answer": "World",
+   "confidence": 0.4764,
+   "warned": true
+  },
+  {
+   "id": "tu09",
+   "split": "test",
+   "kind": "other-language",
+   "news": false,
+   "text": "Der Trainer war mit der Leistung seiner Mannschaft zufrieden.",
+   "answer": "Sports",
+   "confidence": 0.9165,
+   "warned": false
+  },
+  {
+   "id": "tu10",
+   "split": "test",
+   "kind": "other-language",
+   "news": false,
+   "text": "Los científicos descubrieron una nueva especie en la selva.",
+   "answer": "World",
+   "confidence": 0.7329,
+   "warned": true
+  },
+  {
+   "id": "tu11",
+   "split": "test",
+   "kind": "other-language",
+   "news": false,
+   "text": "Il primo ministro ha incontrato i sindacati a Roma.",
+   "answer": "Sports",
+   "confidence": 0.7819,
+   "warned": true
+  },
+  {
+   "id": "tu12",
+   "split": "test",
+   "kind": "other-language",
+   "news": false,
+   "text": "Türkiye'de seçim sonuçları açıklandı.",
+   "answer": "World",
+   "confidence": 0.9727,
+   "warned": false
+  },
+  {
+   "id": "tu13",
+   "split": "test",
+   "kind": "other-language",
+   "news": false,
+   "text": "政府宣布了新的经济政策。",
+   "answer": "World",
+   "confidence": 0.9747,
+   "warned": true
+  },
+  {
+   "id": "tu14",
+   "split": "test",
+   "kind": "everyday",
+   "news": false,
+   "text": "good morning",
+   "answer": "World",
+   "confidence": 0.4394,
+   "warned": true
+  },
+  {
+   "id": "tu15",
+   "split": "test",
+   "kind": "everyday",
+   "news": false,
+   "text": "Do you want to go for a walk later?",
+   "answer": "World",
+   "confidence": 0.5131,
+   "warned": true
+  },
+  {
+   "id": "tu16",
+   "split": "test",
+   "kind": "everyday",
+   "news": false,
+   "text": "I can't find my keys anywhere.",
+   "answer": "Sci/Tech",
+   "confidence": 0.718,
+   "warned": true
+  },
+  {
+   "id": "tu17",
+   "split": "test",
+   "kind": "everyday",
+   "news": false,
+   "text": "The kids are finally asleep.",
+   "answer": "World",
+   "confidence": 0.8715,
+   "warned": true
+  },
+  {
+   "id": "tu18",
+   "split": "test",
+   "kind": "everyday",
+   "news": false,
+   "text": "Let me know when you get home safely.",
+   "answer": "World",
+   "confidence": 0.4684,
+   "warned": true
+  },
+  {
+   "id": "tu19",
+   "split": "test",
+   "kind": "everyday",
+   "news": false,
+   "text": "My sister is moving to a new flat next month.",
+   "answer": "Business",
+   "confidence": 0.8859,
+   "warned": true
+  },
+  {
+   "id": "tu20",
+   "split": "test",
+   "kind": "everyday",
+   "news": false,
+   "text": "How do I get to the train station from here?",
+   "answer": "Business",
+   "confidence": 0.43,
+   "warned": true
+  },
+  {
+   "id": "tu21",
+   "split": "test",
+   "kind": "everyday",
+   "news": false,
+   "text": "I'm so tired today, I barely slept.",
+   "answer": "World",
+   "confidence": 0.6762,
+   "warned": true
+  },
+  {
+   "id": "tu22",
+   "split": "test",
+   "kind": "everyday",
+   "news": false,
+   "text": "This coffee is too strong for me.",
+   "answer": "Sci/Tech",
+   "confidence": 0.5987,
+   "warned": true
+  },
+  {
+   "id": "tu23",
+   "split": "test",
+   "kind": "everyday",
+   "news": false,
+   "text": "Could you send me the notes from class?",
+   "answer": "World",
+   "confidence": 0.4006,
+   "warned": true
+  },
+  {
+   "id": "tu24",
+   "split": "test",
+   "kind": "code",
+   "news": false,
+   "text": "def add(a, b): return a + b",
+   "answer": "Sports",
+   "confidence": 0.5348,
+   "warned": true
+  },
+  {
+   "id": "tu25",
+   "split": "test",
+   "kind": "code",
+   "news": false,
+   "text": "npm install --save-dev eslint",
+   "answer": "Sci/Tech",
+   "confidence": 0.962,
+   "warned": false
+  },
+  {
+   "id": "tu26",
+   "split": "test",
+   "kind": "code",
+   "news": false,
+   "text": "UPDATE orders SET status = 'paid' WHERE order_id = 17;",
+   "answer": "Business",
+   "confidence": 0.7398,
+   "warned": true
+  },
+  {
+   "id": "tu27",
+   "split": "test",
+   "kind": "code",
+   "news": false,
+   "text": "if (x == null) { throw new Error('missing'); }",
+   "answer": "Sci/Tech",
+   "confidence": 0.8099,
+   "warned": true
+  },
+  {
+   "id": "tu28",
+   "split": "test",
+   "kind": "code",
+   "news": false,
+   "text": "docker run -p 8000:8000 my-image",
+   "answer": "Sci/Tech",
+   "confidence": 0.9591,
+   "warned": false
+  },
+  {
+   "id": "tu29",
+   "split": "test",
+   "kind": "how-to",
+   "news": false,
+   "text": "Whisk the eggs with the sugar until pale, then fold in the cream.",
+   "answer": "Sci/Tech",
+   "confidence": 0.6942,
+   "warned": true
+  },
+  {
+   "id": "tu30",
+   "split": "test",
+   "kind": "how-to",
+   "news": false,
+   "text": "Cut along the dotted line and glue the two edges together.",
+   "answer": "Sci/Tech",
+   "confidence": 0.5389,
+   "warned": true
+  },
+  {
+   "id": "tu31",
+   "split": "test",
+   "kind": "how-to",
+   "news": false,
+   "text": "Sand the wood lightly before you apply the second coat of varnish.",
+   "answer": "Business",
+   "confidence": 0.415,
+   "warned": true
+  },
+  {
+   "id": "tu32",
+   "split": "test",
+   "kind": "how-to",
+   "news": false,
+   "text": "Press and hold the button for five seconds until the light turns green.",
+   "answer": "Sci/Tech",
+   "confidence": 0.7495,
+   "warned": true
+  },
+  {
+   "id": "tu33",
+   "split": "test",
+   "kind": "how-to",
+   "news": false,
+   "text": "Knit two rows, then purl one row and repeat to the end.",
+   "answer": "Sci/Tech",
+   "confidence": 0.5445,
+   "warned": true
+  },
+  {
+   "id": "tu34",
+   "split": "test",
+   "kind": "review",
+   "news": false,
+   "text": "The room was clean but the breakfast was disappointing.",
+   "answer": "Business",
+   "confidence": 0.4605,
+   "warned": true
+  },
+  {
+   "id": "tu35",
+   "split": "test",
+   "kind": "review",
+   "news": false,
+   "text": "Great shoes, very comfortable, but they run a size small.",
+   "answer": "Business",
+   "confidence": 0.5537,
+   "warned": true
+  },
+  {
+   "id": "tu36",
+   "split": "test",
+   "kind": "review",
+   "news": false,
+   "text": "Our waiter was friendly and the soup was delicious.",
+   "answer": "Business",
+   "confidence": 0.8305,
+   "warned": true
+  },
+  {
+   "id": "tu37",
+   "split": "test",
+   "kind": "review",
+   "news": false,
+   "text": "The handle broke after a week, I want my money back.",
+   "answer": "Business",
+   "confidence": 0.8927,
+   "warned": true
+  },
+  {
+   "id": "tu38",
+   "split": "test",
+   "kind": "review",
+   "news": false,
+   "text": "Lovely quiet beach, we will definitely come back.",
+   "answer": "World",
+   "confidence": 0.5502,
+   "warned": true
+  },
+  {
+   "id": "tu39",
+   "split": "test",
+   "kind": "story",
+   "news": false,
+   "text": "The old man opened the door and stared into the dark garden.",
+   "answer": "World",
+   "confidence": 0.5319,
+   "warned": true
+  },
+  {
+   "id": "tu40",
+   "split": "test",
+   "kind": "story",
+   "news": false,
+   "text": "She folded the letter and hid it under her pillow.",
+   "answer": "World",
+   "confidence": 0.6254,
+   "warned": true
+  },
+  {
+   "id": "tu41",
+   "split": "test",
+   "kind": "story",
+   "news": false,
+   "text": "Once upon a time a fox lived at the edge of a great forest.",
+   "answer": "Sci/Tech",
+   "confidence": 0.8125,
+   "warned": true
+  },
+  {
+   "id": "tu42",
+   "split": "test",
+   "kind": "story",
+   "news": false,
+   "text": "He had not spoken to his brother in eleven years.",
+   "answer": "World",
+   "confidence": 0.4645,
+   "warned": true
+  },
+  {
+   "id": "tu43",
+   "split": "test",
+   "kind": "story",
+   "news": false,
+   "text": "The dragon yawned, and smoke curled up to the ceiling.",
+   "answer": "Sci/Tech",
+   "confidence": 0.6771,
+   "warned": true
+  },
+  {
+   "id": "tu44",
+   "split": "test",
+   "kind": "encyclopedia",
+   "news": false,
+   "text": "A triangle is a polygon with three edges and three vertices.",
+   "answer": "Sci/Tech",
+   "confidence": 0.907,
+   "warned": true
+  },
+  {
+   "id": "tu45",
+   "split": "test",
+   "kind": "encyclopedia",
+   "news": false,
+   "text": "The adjective comes before the noun in most English sentences.",
+   "answer": "World",
+   "confidence": 0.6093,
+   "warned": true
+  },
+  {
+   "id": "tu46",
+   "split": "test",
+   "kind": "encyclopedia",
+   "news": false,
+   "text": "Granite is a coarse-grained rock composed mostly of quartz and feldspar.",
+   "answer": "Sci/Tech",
+   "confidence": 0.9198,
+   "warned": false
+  },
+  {
+   "id": "tu47",
+   "split": "test",
+   "kind": "encyclopedia",
+   "news": false,
+   "text": "Photosynthesis turns light, water and carbon dioxide into sugar.",
+   "answer": "Sci/Tech",
+   "confidence": 0.9441,
+   "warned": false
+  },
+  {
+   "id": "tu48",
+   "split": "test",
+   "kind": "encyclopedia",
+   "news": false,
+   "text": "A sonnet is a poem of fourteen lines with a fixed rhyme scheme.",
+   "answer": "Sci/Tech",
+   "confidence": 0.8597,
+   "warned": true
+  },
+  {
+   "id": "th01",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "President resigns after weeks of protests",
+   "answer": "World",
+   "confidence": 0.9571,
+   "warned": false
+  },
+  {
+   "id": "th02",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "Peace deal signed in Geneva",
+   "answer": "World",
+   "confidence": 0.9805,
+   "warned": false
+  },
+  {
+   "id": "th03",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "Wildfires spread across southern Greece",
+   "answer": "World",
+   "confidence": 0.9555,
+   "warned": false
+  },
+  {
+   "id": "th04",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "Court orders release of jailed journalist",
+   "answer": "World",
+   "confidence": 0.9488,
+   "warned": false
+  },
+  {
+   "id": "th05",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "Ferry sinks off coast of Indonesia",
+   "answer": "World",
+   "confidence": 0.9072,
+   "warned": false
+  },
+  {
+   "id": "th06",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "UN warns of famine in Sudan",
+   "answer": "World",
+   "confidence": 0.9805,
+   "warned": false
+  },
+  {
+   "id": "th07",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "New prime minister sworn in",
+   "answer": "World",
+   "confidence": 0.967,
+   "warned": false
+  },
+  {
+   "id": "th08",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "Border reopens after two years",
+   "answer": "World",
+   "confidence": 0.5833,
+   "warned": true
+  },
+  {
+   "id": "th09",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Real Madrid win Champions League",
+   "answer": "Sports",
+   "confidence": 0.9546,
+   "warned": false
+  },
+  {
+   "id": "th10",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Alcaraz beats Sinner in five sets",
+   "answer": "World",
+   "confidence": 0.5292,
+   "warned": true
+  },
+  {
+   "id": "th11",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Hamilton takes pole in Monaco",
+   "answer": "Sports",
+   "confidence": 0.9786,
+   "warned": false
+  },
+  {
+   "id": "th12",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Al Ahly sign Moroccan striker",
+   "answer": "Sports",
+   "confidence": 0.9607,
+   "warned": false
+  },
+  {
+   "id": "th13",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Marathon champion banned for doping",
+   "answer": "Sports",
+   "confidence": 0.9677,
+   "warned": false
+  },
+  {
+   "id": "th14",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Coach sacked after fifth straight defeat",
+   "answer": "Sports",
+   "confidence": 0.9594,
+   "warned": false
+  },
+  {
+   "id": "th15",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "India win Test series in Australia",
+   "answer": "Sports",
+   "confidence": 0.7689,
+   "warned": false
+  },
+  {
+   "id": "th16",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Teenager wins Olympic swimming gold",
+   "answer": "Sports",
+   "confidence": 0.8752,
+   "warned": false
+  },
+  {
+   "id": "th17",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Inflation slows to 2.4 percent",
+   "answer": "Business",
+   "confidence": 0.9567,
+   "warned": false
+  },
+  {
+   "id": "th18",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Amazon to open warehouse in Egypt",
+   "answer": "Sci/Tech",
+   "confidence": 0.6528,
+   "warned": false
+  },
+  {
+   "id": "th19",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Startup raises $50 million",
+   "answer": "Business",
+   "confidence": 0.9591,
+   "warned": false
+  },
+  {
+   "id": "th20",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Shares slide on recession fears",
+   "answer": "Business",
+   "confidence": 0.9644,
+   "warned": false
+  },
+  {
+   "id": "th21",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Carmaker recalls 300,000 vehicles",
+   "answer": "Business",
+   "confidence": 0.9316,
+   "warned": false
+  },
+  {
+   "id": "th22",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Regulator blocks supermarket merger",
+   "answer": "Business",
+   "confidence": 0.9637,
+   "warned": false
+  },
+  {
+   "id": "th23",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Pound hits two-year high against dollar",
+   "answer": "Business",
+   "confidence": 0.9122,
+   "warned": false
+  },
+  {
+   "id": "th24",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Retail sales fall in December",
+   "answer": "Business",
+   "confidence": 0.9674,
+   "warned": false
+  },
+  {
+   "id": "th25",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "Google launches AI search in 40 countries",
+   "answer": "Sci/Tech",
+   "confidence": 0.9082,
+   "warned": false
+  },
+  {
+   "id": "th26",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "Hackers steal data from hospital network",
+   "answer": "Sci/Tech",
+   "confidence": 0.9307,
+   "warned": false
+  },
+  {
+   "id": "th27",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "Rover finds signs of water on Mars",
+   "answer": "Sci/Tech",
+   "confidence": 0.9236,
+   "warned": false
+  },
+  {
+   "id": "th28",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "New battery charges in five minutes",
+   "answer": "Sci/Tech",
+   "confidence": 0.7546,
+   "warned": true
+  },
+  {
+   "id": "th29",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "Instagram tests new app for teenagers",
+   "answer": "Sci/Tech",
+   "confidence": 0.9585,
+   "warned": false
+  },
+  {
+   "id": "th30",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "Scientists sequence genome of ancient wolf",
+   "answer": "Sci/Tech",
+   "confidence": 0.9484,
+   "warned": false
+  },
+  {
+   "id": "th31",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "Quantum computer solves problem in minutes",
+   "answer": "Sci/Tech",
+   "confidence": 0.9657,
+   "warned": false
+  },
+  {
+   "id": "th32",
+   "split": "test",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "Chipmaker reveals smaller processor",
+   "answer": "Sci/Tech",
+   "confidence": 0.9086,
+   "warned": false
+  }
+ ]
+}

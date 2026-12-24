@@ -225,6 +225,23 @@ Yes, on news like today's. I added 4,865 Wikinews articles from 2006 to 2023 to 
 - **Part of the gain may be Wikinews itself:** the test headlines come from the same site, so the model may have learned its style and its editors' topic rules as well as newer news.
 - **Business gains least** (44 to 47 of 60), and its extra articles all date from 2006 to 2011: the newer ones are in the test sets.
 
+### Would both together help?
+
+On AG News, yes; on held-out headlines, not measurably. I trained on all 117,835 AG News articles plus the same Wikinews articles (3 h 9 min), under the same rule, committed beforehand:
+
+| | Served | 20,000 + Wikinews | All of AG News + Wikinews |
+|---|---|---|---|
+| Tuning headlines (160) | 81.3% | 87.5% | **88.1%** |
+| **Held-out headlines (240)** | 89.2% | **93.8%** | 89.6% (gain +0.4 points, 95% interval -2.9 to 3.8) |
+| Held-out headline + first sentence | 89.2% | **91.7%** | 90.0% |
+| The first 260 recent articles, headline + first sentence | 84.2% | **88.9%** | 86.9% |
+| AG News test accuracy | 92.20% | 91.67% | **94.11%** |
+| Not English news: warned | **42 of 48** | 36 of 48 | 39 of 48 |
+
+**It isn't served either:** the rule asked for a gain on the held-out headlines that isn't chance. The likely reason is dilution: the Wikinews texts are about a third of the training set with 20,000 AG News articles, but only 8% with all of them.
+
+The tuning headlines alone would have picked this model, which is why the held-out ones are kept apart. They have now scored two new models, so a further attempt needs new headlines.
+
 ### 7. Which words drove the answer
 
 <img src="docs/words.png" alt="The web page answering Sci/Tech for the headline Technology giant Microsoft completes acquisition of GitHub, with GitHub highlighted as the main reason" width="640">
@@ -430,7 +447,8 @@ tests/           pytest suite
 - [x] Train on all the articles: 94.0% on the test set, close to published results (about 94–95%), but no gain on recent news.
 - [x] Train on short copies of the articles too, for bare headlines: no gain on Wikinews headlines, so not served.
 - [x] Train on newer news from Wikinews: +4.6 points on held-out headlines, but 0.53 points lost on AG News, just over the limit set beforehand, so not served.
-- [ ] Combine the newer articles with more of AG News, to keep both gains.
+- [x] Combine the newer articles with all of AG News: 94.1% on AG News, but no measurable gain on held-out headlines, so not served.
+- [ ] Give the newer articles more weight in the combined training, and score it on newly collected headlines.
 
 ## License
 

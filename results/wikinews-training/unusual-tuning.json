@@ -1,0 +1,725 @@
+{
+ "split": "tuning",
+ "not_news_warned": [
+  26,
+  32
+ ],
+ "headlines_warned": [
+  0,
+  24
+ ],
+ "headlines_right": [
+  24,
+  24
+ ],
+ "warned_by_kind": {
+  "gibberish": [
+   5,
+   6
+  ],
+  "other-language": [
+   5,
+   6
+  ],
+  "everyday": [
+   8,
+   10
+  ],
+  "code": [
+   3,
+   5
+  ],
+  "how-to": [
+   5,
+   5
+  ],
+  "headline": [
+   0,
+   24
+  ]
+ },
+ "articles": 2000,
+ "articles_warned": 40,
+ "accuracy": 0.917,
+ "accuracy_where_warned": 0.55,
+ "calibration_error": {
+  "before": 0.042,
+  "after": 0.0229
+ },
+ "confidence_bands": {
+  "before": [
+   {
+    "from": 0.0,
+    "to": 0.5,
+    "n": 6,
+    "mean_confidence": 0.4466,
+    "accuracy": 0.3333
+   },
+   {
+    "from": 0.5,
+    "to": 0.7,
+    "n": 71,
+    "mean_confidence": 0.6113,
+    "accuracy": 0.3803
+   },
+   {
+    "from": 0.7,
+    "to": 0.8,
+    "n": 45,
+    "mean_confidence": 0.7546,
+    "accuracy": 0.6889
+   },
+   {
+    "from": 0.8,
+    "to": 0.9,
+    "n": 97,
+    "mean_confidence": 0.8562,
+    "accuracy": 0.732
+   },
+   {
+    "from": 0.9,
+    "to": 0.95,
+    "n": 136,
+    "mean_confidence": 0.9272,
+    "accuracy": 0.8309
+   },
+   {
+    "from": 0.95,
+    "to": 1.0,
+    "n": 1645,
+    "mean_confidence": 0.9893,
+    "accuracy": 0.9666
+   }
+  ],
+  "after": [
+   {
+    "from": 0.0,
+    "to": 0.5,
+    "n": 14,
+    "mean_confidence": 0.4599,
+    "accuracy": 0.1429
+   },
+   {
+    "from": 0.5,
+    "to": 0.7,
+    "n": 92,
+    "mean_confidence": 0.6113,
+    "accuracy": 0.4674
+   },
+   {
+    "from": 0.7,
+    "to": 0.8,
+    "n": 75,
+    "mean_confidence": 0.7562,
+    "accuracy": 0.72
+   },
+   {
+    "from": 0.8,
+    "to": 0.9,
+    "n": 186,
+    "mean_confidence": 0.8575,
+    "accuracy": 0.828
+   },
+   {
+    "from": 0.9,
+    "to": 0.95,
+    "n": 247,
+    "mean_confidence": 0.9315,
+    "accuracy": 0.915
+   },
+   {
+    "from": 0.95,
+    "to": 1.0,
+    "n": 1386,
+    "mean_confidence": 0.9731,
+    "accuracy": 0.9776
+   }
+  ]
+ },
+ "texts": [
+  {
+   "id": "tu01",
+   "split": "tuning",
+   "kind": "gibberish",
+   "news": false,
+   "text": "asdf qwer zxcv",
+   "answer": "Sci/Tech",
+   "confidence": 0.686,
+   "warned": true
+  },
+  {
+   "id": "tu02",
+   "split": "tuning",
+   "kind": "gibberish",
+   "news": false,
+   "text": "jkl;jkl;jkl;",
+   "answer": "Sci/Tech",
+   "confidence": 0.8096,
+   "warned": false
+  },
+  {
+   "id": "tu03",
+   "split": "tuning",
+   "kind": "gibberish",
+   "news": false,
+   "text": "blorp fintle wug marn",
+   "answer": "Business",
+   "confidence": 0.6707,
+   "warned": true
+  },
+  {
+   "id": "tu04",
+   "split": "tuning",
+   "kind": "gibberish",
+   "news": false,
+   "text": "aaaaaaaaaaaaaaaa",
+   "answer": "World",
+   "confidence": 0.3425,
+   "warned": true
+  },
+  {
+   "id": "tu05",
+   "split": "tuning",
+   "kind": "gibberish",
+   "news": false,
+   "text": "12345 67890 11111",
+   "answer": "Sports",
+   "confidence": 0.4155,
+   "warned": true
+  },
+  {
+   "id": "tu06",
+   "split": "tuning",
+   "kind": "gibberish",
+   "news": false,
+   "text": "?!?! ... !!!",
+   "answer": "World",
+   "confidence": 0.4334,
+   "warned": true
+  },
+  {
+   "id": "tu07",
+   "split": "tuning",
+   "kind": "other-language",
+   "news": false,
+   "text": "فاز الأهلي على الزمالك في مباراة القمة",
+   "answer": "World",
+   "confidence": 0.9612,
+   "warned": true
+  },
+  {
+   "id": "tu08",
+   "split": "tuning",
+   "kind": "other-language",
+   "news": false,
+   "text": "Le président a signé la loi hier soir.",
+   "answer": "World",
+   "confidence": 0.8864,
+   "warned": true
+  },
+  {
+   "id": "tu09",
+   "split": "tuning",
+   "kind": "other-language",
+   "news": false,
+   "text": "Die Bundesregierung plant neue Steuern für Unternehmen.",
+   "answer": "Business",
+   "confidence": 0.7637,
+   "warned": true
+  },
+  {
+   "id": "tu10",
+   "split": "tuning",
+   "kind": "other-language",
+   "news": false,
+   "text": "El equipo ganó el campeonato después de un partido difícil.",
+   "answer": "Sports",
+   "confidence": 0.9831,
+   "warned": false
+  },
+  {
+   "id": "tu11",
+   "split": "tuning",
+   "kind": "other-language",
+   "news": false,
+   "text": "Правительство объявило о новых мерах поддержки экономики.",
+   "answer": "World",
+   "confidence": 0.9758,
+   "warned": true
+  },
+  {
+   "id": "tu12",
+   "split": "tuning",
+   "kind": "other-language",
+   "news": false,
+   "text": "東京で新しい駅が開業した。",
+   "answer": "World",
+   "confidence": 0.8285,
+   "warned": true
+  },
+  {
+   "id": "tu13",
+   "split": "tuning",
+   "kind": "everyday",
+   "news": false,
+   "text": "hello",
+   "answer": "Business",
+   "confidence": 0.4084,
+   "warned": true
+  },
+  {
+   "id": "tu14",
+   "split": "tuning",
+   "kind": "everyday",
+   "news": false,
+   "text": "I love my cat, she sleeps all day.",
+   "answer": "Sci/Tech",
+   "confidence": 0.8252,
+   "warned": true
+  },
+  {
+   "id": "tu15",
+   "split": "tuning",
+   "kind": "everyday",
+   "news": false,
+   "text": "What time does the pharmacy open?",
+   "answer": "Business",
+   "confidence": 0.9451,
+   "warned": false
+  },
+  {
+   "id": "tu16",
+   "split": "tuning",
+   "kind": "everyday",
+   "news": false,
+   "text": "My laptop battery dies after an hour, any advice?",
+   "answer": "Sci/Tech",
+   "confidence": 0.8689,
+   "warned": false
+  },
+  {
+   "id": "tu17",
+   "split": "tuning",
+   "kind": "everyday",
+   "news": false,
+   "text": "Can you pick up some milk on your way home?",
+   "answer": "Business",
+   "confidence": 0.8957,
+   "warned": true
+  },
+  {
+   "id": "tu18",
+   "split": "tuning",
+   "kind": "everyday",
+   "news": false,
+   "text": "Thanks for dinner last night, we had a great time.",
+   "answer": "Business",
+   "confidence": 0.6544,
+   "warned": true
+  },
+  {
+   "id": "tu19",
+   "split": "tuning",
+   "kind": "everyday",
+   "news": false,
+   "text": "I'm running ten minutes late, sorry!",
+   "answer": "Sports",
+   "confidence": 0.8493,
+   "warned": true
+  },
+  {
+   "id": "tu20",
+   "split": "tuning",
+   "kind": "everyday",
+   "news": false,
+   "text": "Is it going to rain tomorrow?",
+   "answer": "Business",
+   "confidence": 0.5163,
+   "warned": true
+  },
+  {
+   "id": "tu21",
+   "split": "tuning",
+   "kind": "everyday",
+   "news": false,
+   "text": "Happy birthday! Hope you have a lovely day.",
+   "answer": "Sports",
+   "confidence": 0.3355,
+   "warned": true
+  },
+  {
+   "id": "tu22",
+   "split": "tuning",
+   "kind": "everyday",
+   "news": false,
+   "text": "I need to book a dentist appointment.",
+   "answer": "Business",
+   "confidence": 0.6078,
+   "warned": true
+  },
+  {
+   "id": "tu23",
+   "split": "tuning",
+   "kind": "code",
+   "news": false,
+   "text": "SELECT name FROM users WHERE id = 3;",
+   "answer": "Sci/Tech",
+   "confidence": 0.927,
+   "warned": true
+  },
+  {
+   "id": "tu24",
+   "split": "tuning",
+   "kind": "code",
+   "news": false,
+   "text": "for i in range(10): print(i)",
+   "answer": "World",
+   "confidence": 0.4068,
+   "warned": true
+  },
+  {
+   "id": "tu25",
+   "split": "tuning",
+   "kind": "code",
+   "news": false,
+   "text": "git commit -m 'fix typo' && git push",
+   "answer": "Sci/Tech",
+   "confidence": 0.938,
+   "warned": false
+  },
+  {
+   "id": "tu26",
+   "split": "tuning",
+   "kind": "code",
+   "news": false,
+   "text": "<div class=\"card\"><p>Hello</p></div>",
+   "answer": "Sci/Tech",
+   "confidence": 0.9642,
+   "warned": false
+  },
+  {
+   "id": "tu27",
+   "split": "tuning",
+   "kind": "code",
+   "news": false,
+   "text": "const total = items.reduce((a, b) => a + b, 0);",
+   "answer": "Business",
+   "confidence": 0.8127,
+   "warned": true
+  },
+  {
+   "id": "tu28",
+   "split": "tuning",
+   "kind": "how-to",
+   "news": false,
+   "text": "Preheat the oven to 180 degrees and mix the flour with the butter.",
+   "answer": "Sci/Tech",
+   "confidence": 0.7179,
+   "warned": true
+  },
+  {
+   "id": "tu29",
+   "split": "tuning",
+   "kind": "how-to",
+   "news": false,
+   "text": "Fold the paper in half, then fold each corner to the middle.",
+   "answer": "Sci/Tech",
+   "confidence": 0.7153,
+   "warned": true
+  },
+  {
+   "id": "tu30",
+   "split": "tuning",
+   "kind": "how-to",
+   "news": false,
+   "text": "Water the plant twice a week and keep it out of direct sunlight.",
+   "answer": "Sci/Tech",
+   "confidence": 0.9409,
+   "warned": true
+  },
+  {
+   "id": "tu31",
+   "split": "tuning",
+   "kind": "how-to",
+   "news": false,
+   "text": "Remove the four screws on the back and lift off the cover.",
+   "answer": "Sci/Tech",
+   "confidence": 0.6238,
+   "warned": true
+  },
+  {
+   "id": "tu32",
+   "split": "tuning",
+   "kind": "how-to",
+   "news": false,
+   "text": "Simmer the lentils for twenty minutes, then add salt and lemon juice.",
+   "answer": "Business",
+   "confidence": 0.5409,
+   "warned": true
+  },
+  {
+   "id": "th01",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "Ceasefire talks resume in Cairo",
+   "answer": "World",
+   "confidence": 0.9811,
+   "warned": false
+  },
+  {
+   "id": "th02",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "Voters head to the polls in Brazil",
+   "answer": "World",
+   "confidence": 0.9648,
+   "warned": false
+  },
+  {
+   "id": "th03",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "Earthquake kills dozens in Turkey",
+   "answer": "World",
+   "confidence": 0.9808,
+   "warned": false
+  },
+  {
+   "id": "th04",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "Protesters clash with police in Paris",
+   "answer": "World",
+   "confidence": 0.9799,
+   "warned": false
+  },
+  {
+   "id": "th05",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "Leaders gather for climate summit",
+   "answer": "World",
+   "confidence": 0.7205,
+   "warned": false
+  },
+  {
+   "id": "th06",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "World",
+   "text": "Flooding forces thousands from their homes in Pakistan",
+   "answer": "World",
+   "confidence": 0.9813,
+   "warned": false
+  },
+  {
+   "id": "th07",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Salah scores twice as Liverpool beat Arsenal",
+   "answer": "Sports",
+   "confidence": 0.9081,
+   "warned": false
+  },
+  {
+   "id": "th08",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Max Verstappen wins the Dutch Grand Prix",
+   "answer": "Sports",
+   "confidence": 0.9841,
+   "warned": false
+  },
+  {
+   "id": "th09",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Djokovic out of French Open with knee injury",
+   "answer": "Sports",
+   "confidence": 0.9806,
+   "warned": false
+  },
+  {
+   "id": "th10",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Egypt reach Africa Cup of Nations final",
+   "answer": "Sports",
+   "confidence": 0.9797,
+   "warned": false
+  },
+  {
+   "id": "th11",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Warriors rally to beat Celtics in overtime",
+   "answer": "Sports",
+   "confidence": 0.969,
+   "warned": false
+  },
+  {
+   "id": "th12",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sports",
+   "text": "Sprinter breaks 100m national record",
+   "answer": "Sports",
+   "confidence": 0.9835,
+   "warned": false
+  },
+  {
+   "id": "th13",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Bitcoin falls below $60,000 as investors sell",
+   "answer": "Business",
+   "confidence": 0.8529,
+   "warned": false
+  },
+  {
+   "id": "th14",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Tesla cuts prices of its electric cars in China",
+   "answer": "Business",
+   "confidence": 0.96,
+   "warned": false
+  },
+  {
+   "id": "th15",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Netflix gains 9 million subscribers and shares jump",
+   "answer": "Business",
+   "confidence": 0.9445,
+   "warned": false
+  },
+  {
+   "id": "th16",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Central bank holds interest rates",
+   "answer": "Business",
+   "confidence": 0.971,
+   "warned": false
+  },
+  {
+   "id": "th17",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Airline to cut 2,000 jobs",
+   "answer": "Business",
+   "confidence": 0.967,
+   "warned": false
+  },
+  {
+   "id": "th18",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Business",
+   "text": "Oil prices rise after supply cut",
+   "answer": "Business",
+   "confidence": 0.9706,
+   "warned": false
+  },
+  {
+   "id": "th19",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "OpenAI releases a new version of ChatGPT",
+   "answer": "Sci/Tech",
+   "confidence": 0.7863,
+   "warned": false
+  },
+  {
+   "id": "th20",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "TikTok adds a new feature for creators",
+   "answer": "Sci/Tech",
+   "confidence": 0.9031,
+   "warned": false
+  },
+  {
+   "id": "th21",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "SpaceX lands Starship booster after test flight",
+   "answer": "Sci/Tech",
+   "confidence": 0.954,
+   "warned": false
+  },
+  {
+   "id": "th22",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "New vaccine shows promise against malaria",
+   "answer": "Sci/Tech",
+   "confidence": 0.8611,
+   "warned": false
+  },
+  {
+   "id": "th23",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "Apple unveils new iPhone with faster chip",
+   "answer": "Sci/Tech",
+   "confidence": 0.8917,
+   "warned": false
+  },
+  {
+   "id": "th24",
+   "split": "tuning",
+   "kind": "headline",
+   "news": true,
+   "label": "Sci/Tech",
+   "text": "Astronomers spot most distant galaxy yet",
+   "answer": "Sci/Tech",
+   "confidence": 0.9697,
+   "warned": false
+  }
+ ]
+}

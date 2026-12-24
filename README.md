@@ -6,6 +6,10 @@ A news-topic classifier that is trained, optimized and served entirely on a lapt
 
 **[Try it in your browser](https://youssefmohammedex-code.github.io/cpu-text-classifier/)** (downloads about 20 MB the first time; your text stays on your device).
 
+<a href="https://youssefmohammedex-code.github.io/cpu-text-classifier/"><img src="docs/demo.png" alt="The demo page for the headline San Diego joins US-wide No Kings protests. A green band for Sports fills 88% of the page, and the words Kings, Diego and joins are the heaviest" width="760"></a>
+
+The page is the chart: each topic's band is as wide as it is likely, and the words that pushed the answer are heavier. This one is a mistake, and "Kings" caused it. Strike that word out and the page turns to World.
+
 - **Trained on the CPU in 55 minutes:** MiniLM-L6 (22.7M parameters) fine-tuned on 20,000 AG News articles.
 - **92.2% accuracy on the 7,600-article held-out test set,** against 89.5% for a TF-IDF baseline.
 - **Made 2.9× faster and 4× smaller for serving:** ONNX export plus int8 quantization take one text from 15.4 ms to 5.3 ms and the model from 91 MB to 23 MB, for −0.07 points of accuracy. Sorting texts by length before batching then doubles batch throughput.
@@ -222,7 +226,7 @@ Each word is left out in turn and the text is scored again. A word's weight is h
 - **Most answers don't hang on a few words:** in 82% of articles the answer survives losing its three heaviest words, because the rest of the text points the same way.
 - **Two other methods did no better** on 100 dev articles: replacing words with `[MASK]`, and scoring random halves of the text. All three changed 13–15% of answers and kept 97–98%, so the simplest is served.
 - **Limits:** words are left out one at a time, so when two words say the same thing, each looks less important than it is. The weights explain the model, not the news.
-- **The pages only color weights of 0.5 or more.** When the model is very sure, as with "The striker scored twice as United beat City 3-1 in the derby.", no single word changes much, and the small weights that remain can even point away from the answer. The pages then say that the answer comes from the text as a whole.
+- **The pages only mark weights of 0.5 or more.** When the model is very sure, as with "The striker scored twice as United beat City 3-1 in the derby.", no single word changes much, and the small weights that remain can even point away from the answer. The pages then say that the answer comes from the text as a whole.
 - **Cost:** one inference per word, about 160 ms for an average article and 1.7 s for the longest text the model reads. That's why it has its own endpoint and `/predict` is unchanged.
 
 ### 8. Serving
@@ -310,6 +314,8 @@ An endpoint that does nothing manages only about 190 requests/s here even one at
 - **Word weights are less stable than topics.** The heaviest word was the same in 30 of 40 articles. Most of that is int8's dependence on the batch, not the browser: Python agrees with itself in only 32 of 40 when it uses batches of 8 instead of 32.
 - **It is online at [youssefmohammedex-code.github.io/cpu-text-classifier](https://youssefmohammedex-code.github.io/cpu-text-classifier/).** GitHub Actions puts it there after every push to main that passes all the checks. The first visit downloads about 20 MB (39 MB uncompressed): the model, and the runtime.
 - **Timings vary with load:** an earlier run on a busier laptop took 94 ms per prediction and 5 s for the words. The page shows the topic first and the progress of the rest.
+
+The headlines on the page are from Wikinews, with links to the articles. Its typeface is [Archivo](https://fontsource.org/fonts/archivo) (SIL Open Font License), served with the page.
 
 To build it (needs [Node.js](https://nodejs.org)) and open it at http://127.0.0.1:8080:
 

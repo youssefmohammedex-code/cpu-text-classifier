@@ -2,6 +2,11 @@
   "name": "news-topic-web",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test" },
-  "devDependencies": { "onnxruntime-web": "1.31.1" }
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "onnxruntime-web": "1.31.1"
+  }
 }

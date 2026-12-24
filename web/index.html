@@ -3,60 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A news topic classifier that runs entirely in your browser: World, Sports, Business or Sci/Tech, and the words that decided it.">
+<meta name="description" content="Give it a headline and the page divides between World, Sports, Business and Sci/Tech. Strike out words to see what decided it. Runs entirely in your browser.">
 <title>News topic classifier</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Cpath fill='%238cb6f0' d='M0 0h1v4H0z'/%3E%3Cpath fill='%2374c47a' d='M1 0h1v4H1z'/%3E%3Cpath fill='%23f59d86' d='M2 0h1v4H2z'/%3E%3Cpath fill='%23f5cf3d' d='M3 0h1v4H3z'/%3E%3C/svg%3E">
+<link rel="preload" href="archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { color-scheme: light; --for: 21, 128, 90; --against: 200, 80, 30; --blue: #1f4e8c; }
-  body { font: 16px/1.5 system-ui, sans-serif; color: #1d2329; background: #fff; max-width: 720px; margin: 40px auto; padding: 0 20px; }
-  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; }
-  p { margin: 0 0 16px; }
-  a { color: var(--blue); }
-  .muted { color: #55606b; font-size: 14px; }
-  textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border: 1px solid #7b8794; border-radius: 6px; resize: vertical; }
-  button { font: inherit; cursor: pointer; border-radius: 6px; }
-  button:disabled { opacity: .6; cursor: wait; }
-  #go { font-weight: 600; margin: 10px 12px 20px 0; padding: 8px 18px; border: 0; background: var(--blue); color: #fff; }
-  #examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
-  #examples button { font-size: 14px; padding: 4px 10px; border: 1px solid #b6c0ca; background: #f5f7f9; color: inherit; text-align: left; }
-  #answer { font-size: 22px; font-weight: 600; margin: 0 0 10px; }
-  #warning { background: #fff4d6; border-left: 4px solid #c98a00; padding: 8px 12px; }
-  .score { display: grid; grid-template-columns: 80px 1fr 48px; align-items: center; gap: 10px; font-size: 14px; }
-  .bar { height: 10px; background: #e8ecf0; border-radius: 5px; overflow: hidden; }
-  .bar div { height: 100%; background: var(--blue); }
-  .score span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-  #words { font-size: 19px; line-height: 2; margin-top: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  #words span { padding: 3px 2px; border-radius: 4px; }
-  .for { background: rgba(var(--for), var(--strength)); }
-  .against { background: rgba(var(--against), var(--strength)); text-decoration: underline dotted; text-underline-offset: 5px; }
-  .key { padding: 2px 6px; border-radius: 4px; --strength: .4; color: #1d2329; }
-  #error { color: #a32020; }
-  footer { border-top: 1px solid #dde3e8; margin-top: 32px; padding-top: 16px; }
+  /* Archivo is drawn after newspaper headline type. Its weight and width show how much each word mattered. */
+  @font-face {
+    font-family: Archivo; src: url(archivo-latin-ext.woff2) format("woff2");
+    font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+      U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: Archivo; src: url(archivo-latin.woff2) format("woff2");
+    font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122,
+      U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* Colored newsprint: airmail blue, a football paper's green, a financial paper's salmon, and yellow. */
+  :root {
+    color-scheme: light;
+    --world: #8cb6f0; --sports: #74c47a; --business: #f59d86; --scitech: #f5cf3d;
+    --ink: #0e1a33; --paper: #fff;
+    --edge: clamp(20px, 5vw, 72px);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh; padding: 28px var(--edge) 32px;
+    display: flex; flex-direction: column;
+    font: 450 18px/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--paper);
+  }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  /* The page is the chart: each band is as wide as its topic is likely. */
+  #field { position: fixed; inset: 0; z-index: -1; display: flex; transition: opacity .5s; }
+  #field div { flex: 1 0 0; min-width: 0; transition: flex-grow .7s cubic-bezier(.3, 0, .1, 1); }
+  .doubted #field { opacity: .4; }
+  [data-topic="World"] { --topic: var(--world); }
+  [data-topic="Sports"] { --topic: var(--sports); }
+  [data-topic="Business"] { --topic: var(--business); }
+  [data-topic="Sci/Tech"] { --topic: var(--scitech); }
+  #field div, .chip { background: var(--topic); }
+
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; }
+  h1 { font-size: 18px; line-height: inherit; font-weight: 750; margin: 0; }
+
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 56px 0 48px; max-width: 1180px; }
+  #headline, #text { --size: clamp(40px, 7.2vw, 92px); font-size: var(--size); line-height: 1.06; font-weight: 520; letter-spacing: -.02em; }
+  .medium { --size: clamp(28px, 4.2vw, 54px) !important; line-height: 1.14 !important; letter-spacing: -.01em !important; }
+  .long { --size: clamp(19px, 2vw, 25px) !important; line-height: 1.45 !important; letter-spacing: 0 !important; }
+  #headline { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #headline button {
+    display: inline; max-width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+    font: inherit; letter-spacing: inherit; text-align: left; white-space: normal; overflow-wrap: anywhere;
+    font-weight: var(--weight, 520); font-stretch: var(--width, 100%);
+    transition: font-weight .5s, font-stretch .5s, color .15s;
+    text-decoration: line-through transparent .09em;
+  }
+  #headline button:hover:enabled { text-decoration-color: rgb(14 26 51 / .35); }
+  #headline button[aria-pressed="true"], #headline button[aria-pressed="true"]:hover { color: rgb(14 26 51 / .45); text-decoration-color: var(--ink); }
+  #headline button:disabled { cursor: default; color: rgb(14 26 51 / .65); }
+
+  #form { margin: 0; }
+  #text {
+    display: block; width: 100%; min-height: 3.4em; padding: .15em .2em; resize: vertical; font-family: inherit; color: inherit;
+    background: rgb(255 255 255 / .6); border: 3px solid var(--ink); border-radius: 0;
+  }
+  #text:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+  #text::placeholder { color: rgb(14 26 51 / .6); }
+  #verdict { margin: 32px 0 4px; font-size: 24px; line-height: 1.35; font-weight: 700; min-height: 1.35em; }
+  #verdict span { font-weight: 450; }
+  #reading { margin: 0; max-width: 62ch; min-height: 1.5em; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
+  .actions button { font: inherit; font-weight: 700; cursor: pointer; border-radius: 0; }
+  .solid { padding: 11px 20px; border: 0; background: var(--ink); color: #fff; }
+  .solid:hover { box-shadow: 0 0 0 3px var(--ink); }
+  .solid:disabled { opacity: .55; cursor: wait; box-shadow: none; }
+  .plain { padding: 8px 0; border: 0; background: none; color: inherit; text-decoration: underline 2px; text-underline-offset: 5px; }
+  .plain:hover { text-decoration-thickness: 4px; }
+
+  #scores { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 20px 32px; margin: 0; max-width: 1180px; }
+  #scores dt { display: flex; align-items: center; gap: 9px; }
+  .chip { width: 15px; height: 15px; border: 2px solid var(--ink); }
+  #scores dd { margin: 0; font-size: 44px; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; transition: font-weight .5s; }
+
+  footer { margin-top: 44px; max-width: 68ch; font-size: 16px; }
+  footer p { margin: 0; }
+
+  @media (max-width: 620px) {
+    body { padding-top: 20px; }
+    main { padding: 40px 0; }
+    #scores { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+    #scores dd { font-size: 36px; }
+    #verdict { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, #headline button { transition: none !important; } }
 </style>
 </head>
 <body>
-<h1>News topic classifier</h1>
-<p>Sorts English news into World, Sports, Business or Sci/Tech, and shows which words decided it. The model runs in your browser, so your text never leaves your device.</p>
-<div id="examples" aria-label="Examples"></div>
-<form id="form">
-  <textarea id="text" rows="3" maxlength="5000" required aria-label="News text"></textarea>
-  <button id="go" disabled>Classify</button><span id="status" class="muted" role="status">Loading the model…</span>
-</form>
-<div id="result" hidden>
-  <p id="answer" aria-live="polite"></p>
-  <p id="warning" hidden></p>
-  <div id="scores"></div>
-  <p id="words"></p>
-  <p class="muted" id="key" hidden><span class="key for">towards this answer</span> <span class="key against">towards another topic</span>
-    &nbsp;Stronger color means more influence.</p>
-  <p class="muted" id="no-key" hidden>No single word matters much here: the answer comes from the text as a whole.</p>
+<div id="field" aria-hidden="true">
+  <div data-topic="World"></div><div data-topic="Sports"></div><div data-topic="Business"></div><div data-topic="Sci/Tech"></div>
 </div>
-<p id="error" role="alert"></p>
-<footer class="muted">
-  MiniLM (22.7M parameters) fine-tuned on a laptop CPU and shrunk to 23 MB. It gets 92% of its 2004-era test articles right,
-  and 84% of 260 recent ones, so expect some mistakes.
+
+<header>
+  <h1>News topic classifier</h1>
   <a href="https://github.com/youssefmohammedex-code/cpu-text-classifier">Code and results on GitHub</a>
+</header>
+
+<main>
+  <p id="headline"></p>
+  <form id="form" hidden>
+    <textarea id="text" maxlength="5000" required aria-label="Your headline" placeholder="Type or paste a headline"></textarea>
+    <div class="actions">
+      <button class="solid" id="sort">Sort it</button>
+      <button class="plain" id="cancel" type="button">Cancel</button>
+    </div>
+  </form>
+  <div id="result">
+    <p id="verdict"></p>
+    <p id="reading"></p>
+    <div class="actions">
+      <button class="solid" id="write" type="button">Write your own</button>
+      <button class="plain" id="another" type="button">Another headline</button>
+      <button class="plain" id="restore" type="button" hidden>Put the words back</button>
+    </div>
+  </div>
+</main>
+
+<dl id="scores">
+  <div data-topic="World"><dt><span class="chip"></span>World</dt><dd></dd></div>
+  <div data-topic="Sports"><dt><span class="chip"></span>Sports</dt><dd></dd></div>
+  <div data-topic="Business"><dt><span class="chip"></span>Business</dt><dd></dd></div>
+  <div data-topic="Sci/Tech"><dt><span class="chip"></span>Sci/Tech</dt><dd></dd></div>
+</dl>
+
+<footer>
+  <p>A small language model, trained on a laptop with 20,000 news articles from around 2004. It gets 92% of articles from that era
+    right and 84% of recent ones. It runs in your browser, so what you type stays on your device.</p>
 </footer>
+<noscript>This page needs JavaScript to run the model.</noscript>
 <script type="module" src="page.js"></script>
 </body>
 </html>

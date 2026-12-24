@@ -32,12 +32,14 @@ const ready = (async () => {
 ready.then(() => postMessage({type: "ready"}), error => postMessage({type: "failed", message: error.message}));
 
 let queue = ready; // one text at a time
-onmessage = ({data: {id, text}}) => {
+// With `weigh`, the prediction is followed by every word's weight. `strike` is only passed back.
+onmessage = ({data: {id, strike, text, weigh}}) => {
   queue = queue.then(async () => {
     const classifier = await ready;
     try {
       const prediction = await classifier.predict(text);
-      postMessage({type: "prediction", id, prediction});
+      postMessage({type: "prediction", id, strike, prediction});
+      if (!weigh) return;
       const words = await classifier.weigh(text, prediction.label, share => postMessage({type: "weighing", id, share}));
       postMessage({type: "words", id, words});
     } catch (error) {

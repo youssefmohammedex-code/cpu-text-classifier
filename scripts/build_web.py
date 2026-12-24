@@ -16,6 +16,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 MODEL = ROOT / "models" / "minilm-onnx"
 RUNTIME = ROOT / "web" / "node_modules" / "onnxruntime-web"
+FONT = ROOT / "web" / "node_modules" / "@fontsource-variable" / "archivo"
 SITE = ROOT / "site"
 
 
@@ -25,6 +26,10 @@ def main() -> int:
         shutil.copy(ROOT / "web" / name, SITE / name)
     shutil.copy(RUNTIME / "dist" / "ort.wasm.bundle.min.mjs", SITE / "ort.js")  # some servers don't know .mjs
     shutil.copy(RUNTIME / "dist" / "ort-wasm-simd-threaded.wasm", SITE / "ort-wasm-simd-threaded.wasm")
+
+    for part in ("latin", "latin-ext"):
+        shutil.copy(FONT / "files" / f"archivo-{part}-wdth-normal.woff2", SITE / f"archivo-{part}.woff2")
+    shutil.copy(FONT / "LICENSE", SITE / "archivo-LICENSE.txt")
 
     with np.load(MODEL / "newscheck.npz") as check:
         # The patch makes the last hidden layer an output of the model; see OnnxClassifier in textclf/predictor.py.

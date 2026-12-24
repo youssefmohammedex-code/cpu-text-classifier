@@ -1,0 +1,29 @@
+{
+  "base": "sentence-transformers/all-MiniLM-L6-v2",
+  "name": "minilm-full-wikinews",
+  "data": "train_full_wikinews",
+  "short_copies": false,
+  "epochs": 2,
+  "lr": 0.0001,
+  "batch_size": 32,
+  "train_size": null,
+  "seed": 0,
+  "threads": 8,
+  "save_every": 200,
+  "stop_after": null,
+  "history": [
+    {
+      "epoch": 1,
+      "dev_accuracy": 0.9315,
+      "dev_macro_f1": 0.9316422110765117,
+      "minutes": 111.4
+    },
+    {
+      "epoch": 2,
+      "dev_accuracy": 0.944,
+      "dev_macro_f1": 0.9440028010321049,
+      "minutes": 189.4
+    }
+  ],
+  "best_dev": 0.944
+}

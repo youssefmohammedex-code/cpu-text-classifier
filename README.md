@@ -222,6 +222,7 @@ Each word is left out in turn and the text is scored again. A word's weight is h
 - **Most answers don't hang on a few words:** in 82% of articles the answer survives losing its three heaviest words, because the rest of the text points the same way.
 - **Two other methods did no better** on 100 dev articles: replacing words with `[MASK]`, and scoring random halves of the text. All three changed 13–15% of answers and kept 97–98%, so the simplest is served.
 - **Limits:** words are left out one at a time, so when two words say the same thing, each looks less important than it is. The weights explain the model, not the news.
+- **The pages only color weights of 0.5 or more.** When the model is very sure, as with "The striker scored twice as United beat City 3-1 in the derby.", no single word changes much, and the small weights that remain can even point away from the answer. The pages then say that the answer comes from the text as a whole.
 - **Cost:** one inference per word, about 160 ms for an average article and 1.7 s for the longest text the model reads. That's why it has its own endpoint and `/predict` is unchanged.
 
 ### 8. Serving

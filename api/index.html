@@ -35,10 +35,13 @@
   <p id="words"></p>
   <p class="muted" id="key"><span class="key for">towards this answer</span> <span class="key against">towards another topic</span>
     &nbsp;Stronger color means more influence. Hover over a word for its weight.</p>
+  <p class="muted" id="no-key" hidden>No single word matters much here: the answer comes from the text as a whole.</p>
 </div>
 <p id="error" role="alert"></p>
 <script>
 const $ = id => document.getElementById(id);
+// Below this, leaving the word out barely moves the answer, and int8 rounding alone can move a weight by 0.1 to 0.2.
+const MATTERS = 0.5;
 
 function show(text, r) {
   $("answer").textContent = `${r.label}, ${Math.round(r.confidence * 100)}% confident`;
@@ -55,7 +58,7 @@ function show(text, r) {
     span.textContent = w.word;
     span.title = `weight ${w.weight.toFixed(2)}`;
     const strength = Math.abs(w.weight) / most;
-    if (strength >= 0.1) {
+    if (Math.abs(w.weight) >= MATTERS) {
       span.className = w.weight > 0 ? "for" : "against";
       span.style.setProperty("--strength", (strength * 0.6).toFixed(2));
     }
@@ -63,6 +66,9 @@ function show(text, r) {
     at = w.end;
   }
   out.append(chars.slice(at).join(""));
+  const some = r.words.some(w => Math.abs(w.weight) >= MATTERS);
+  $("key").hidden = !some;
+  $("no-key").hidden = some;
   $("result").hidden = false;
 }
 

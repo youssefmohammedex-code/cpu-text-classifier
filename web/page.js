@@ -6,6 +6,9 @@ const EXAMPLES = [
   "I love my cat, she sleeps all day.",
 ];
 
+// Below this, leaving the word out barely moves the answer, and int8 rounding alone can move a weight by 0.1 to 0.2.
+const MATTERS = 0.5;
+
 const worker = new Worker(new URL("./worker.js", import.meta.url), {type: "module"});
 let loaded = false, current = 0, text = "";
 
@@ -36,6 +39,7 @@ function showPrediction({label, confidence, scores, warning}) {
     return row;
   }));
   $("words").textContent = text;
+  $("key").hidden = $("no-key").hidden = true;
   $("result").hidden = false;
   $("status").textContent = "Weighing the words…";
 }
@@ -46,7 +50,7 @@ function showWords(words) {
   for (const {word, start, end, weight} of words) {
     const span = element("span", "", word), strength = Math.abs(weight) / most;
     span.title = `weight ${weight.toFixed(2)}`;
-    if (strength >= 0.1) {
+    if (Math.abs(weight) >= MATTERS) {
       span.className = weight > 0 ? "for" : "against";
       span.style.setProperty("--strength", (strength * 0.6).toFixed(2));
     }
@@ -54,6 +58,9 @@ function showWords(words) {
     at = end;
   }
   $("words").replaceChildren(...parts, text.slice(at));
+  const some = words.some(w => Math.abs(w.weight) >= MATTERS);
+  $("key").hidden = !some;
+  $("no-key").hidden = some;
   $("status").textContent = "";
 }
 

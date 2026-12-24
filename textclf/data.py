@@ -5,6 +5,7 @@ The splits are fixed so every model is compared on the same data:
 - train: 20,000 articles from AG News' training set, 5,000 per topic (a CPU can fine-tune on this in minutes).
 - train_full: every other training article that isn't in dev, and whose text isn't in dev or test (about 118,000).
 - train_wikinews: train plus newer articles from Wikinews, each with and without its first sentence (optional).
+- train_full_wikinews: train_full plus the same Wikinews articles (optional).
 - dev:   2,000 other training articles, 500 per topic. Every choice (epochs, learning rate) is made on dev.
 - test:  the official 7,600-article test set, held out: each final model is scored on it once.
 """
@@ -114,9 +115,10 @@ def with_wikinews(train: pd.DataFrame, articles: list[dict]) -> pd.DataFrame:
 def add_wikinews() -> None:
     """Needs data/wikinews.jsonl, from eval/collect_training.py."""
     lines = (DATA_DIR / "wikinews.jsonl").read_text(encoding="utf-8").splitlines()
-    both = with_wikinews(load("train"), [json.loads(line) for line in lines])
-    both.to_parquet(DATA_DIR / "train_wikinews.parquet", index=False)
-    print(f"train_wikinews: {len(both):,} rows")
+    for name in ("train", "train_full"):
+        both = with_wikinews(load(name), [json.loads(line) for line in lines])
+        both.to_parquet(DATA_DIR / f"{name}_wikinews.parquet", index=False)
+        print(f"{name}_wikinews: {len(both):,} rows")
 
 
 def load(name: str) -> pd.DataFrame:

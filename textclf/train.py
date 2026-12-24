@@ -62,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base", default=BASE, help="Hugging Face model to start from")
     parser.add_argument("--name", default="minilm", help="folder under models/ to save to")
-    parser.add_argument("--data", choices=("train", "train_full", "train_wikinews"), default="train")
+    parser.add_argument("--data", choices=("train", "train_full", "train_wikinews", "train_full_wikinews"), default="train")
     parser.add_argument("--short-copies", action="store_true",
                         help="add a copy of every article cut to its first 4 to 12 words, cut anew each epoch")
     parser.add_argument("--epochs", type=int, default=2)

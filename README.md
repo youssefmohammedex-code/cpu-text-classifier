@@ -4,6 +4,8 @@
 
 A news-topic classifier that is trained, optimized and served entirely on a laptop CPU (AMD Ryzen 7 4750U, 16 GB RAM, no GPU). It sorts English news text into **World, Sports, Business or Sci/Tech**.
 
+**[Try it in your browser](https://youssefmohammedex-code.github.io/cpu-text-classifier/)** (downloads about 20 MB the first time; your text stays on your device).
+
 - **Trained on the CPU in 55 minutes:** MiniLM-L6 (22.7M parameters) fine-tuned on 20,000 AG News articles.
 - **92.2% accuracy on the 7,600-article held-out test set,** against 89.5% for a TF-IDF baseline.
 - **Made 2.9× faster and 4× smaller for serving:** ONNX export plus int8 quantization take one text from 15.4 ms to 5.3 ms and the model from 91 MB to 23 MB, for −0.07 points of accuracy. Sorting texts by length before batching then doubles batch throughput.
@@ -305,7 +307,7 @@ An endpoint that does nothing manages only about 190 requests/s here even one at
 | Time to weigh the words of an article | 1.5 s (median) |
 
 - **Word weights are less stable than topics.** The heaviest word was the same in 30 of 40 articles. Most of that is int8's dependence on the batch, not the browser: Python agrees with itself in only 32 of 40 when it uses batches of 8 instead of 32.
-- **The first visit downloads 39 MB** (about 20 MB if the host compresses it): the model, and the runtime.
+- **It is online at [youssefmohammedex-code.github.io/cpu-text-classifier](https://youssefmohammedex-code.github.io/cpu-text-classifier/).** GitHub Actions puts it there after every push to main that passes all the checks. The first visit downloads about 20 MB (39 MB uncompressed): the model, and the runtime.
 - **Timings vary with load:** an earlier run on a busier laptop took 94 ms per prediction and 5 s for the words. The page shows the topic first and the progress of the rest.
 
 To build it (needs [Node.js](https://nodejs.org)) and open it at http://127.0.0.1:8080:
@@ -396,7 +398,7 @@ tests/           pytest suite
 - [x] Warn about texts that aren't English news (42 of 48 held out) and correct the confidence.
 - [x] Test on recent news (84% on 260 articles, 2018 to 2026).
 - [x] Show which words drove each answer.
-- [x] Run the model in the browser, checked against the Python version.
+- [x] Run the model in the browser, checked against the Python version, and put it online.
 - [ ] Several uvicorn workers on Linux, load-tested with `wrk`.
 - [x] Sort texts by length before batching (less padding): 2× the batch throughput.
 - [ ] Static int8 quantization with a calibration set, on a CPU with VNNI, to see whether int8 then speeds up batches too.

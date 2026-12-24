@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from eval.collect_recent import first_sentence, publication_date
+from eval.collect_training import close, title_words
 from eval.run_headlines import DOUBTFUL_LABELS as NEW_DOUBTFUL
 from eval.run_recent import DOUBTFUL_LABELS
 from textclf.predictor import OnnxClassifier
@@ -58,3 +59,9 @@ def test_the_headline_set_is_clean_and_new():
               for t in ("World", "Sports", "Business", "Sci/Tech") for s in ("tuning", "test")}
     assert counts == {(t, s): 40 if s == "tuning" else 60 for t, s in counts}
     assert set(NEW_DOUBTFUL) <= {r["title"] for r in rows if r["split"] == "test"}
+
+
+def test_titles_about_the_same_event_are_close():
+    a = title_words("Football: Arsenal signs Aubameyang from Dortmund")
+    assert close(a, title_words("Arsenal signs Aubameyang from Borussia Dortmund"))
+    assert not close(a, title_words("Football: Marcelo signs contract extension with Real Madrid"))

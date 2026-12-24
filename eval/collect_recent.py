@@ -44,6 +44,10 @@ def api(**params: str) -> dict:
                 raise
             asked = e.headers.get("Retry-After", "")
             time.sleep(max(wait, int(asked) if asked.isdigit() else 0))
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if wait is None:
+                raise
+            time.sleep(wait)
     raise AssertionError("unreachable")
 
 

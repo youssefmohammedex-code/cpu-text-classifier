@@ -4,6 +4,7 @@ The splits are fixed so every model is compared on the same data:
 
 - train: 20,000 articles from AG News' training set, 5,000 per topic (a CPU can fine-tune on this in minutes).
 - train_full: every other training article that isn't in dev, and whose text isn't in dev or test (about 118,000).
+- train_wikinews: train plus newer articles from Wikinews, each with and without its first sentence (optional).
 - dev:   2,000 other training articles, 500 per topic. Every choice (epochs, learning rate) is made on dev.
 - test:  the official 7,600-article test set, held out: each final model is scored on it once.
 """
@@ -11,8 +12,10 @@ The splits are fixed so every model is compared on the same data:
 from __future__ import annotations
 
 import html
+import json
 import random
 import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -100,6 +103,22 @@ def download() -> None:
     print(f"train_full: {len(train_full):,} rows")
 
 
+def with_wikinews(train: pd.DataFrame, articles: list[dict]) -> pd.DataFrame:
+    """train plus every Wikinews article twice: headline and first sentence (AG News' form), and headline alone."""
+    rows = [{"text": clean(text), "label": LABELS.index(a["label"])}
+            for a in articles for text in (f"{a['title']} {a['lead']}", a["title"])]
+    both = pd.concat([train, pd.DataFrame(rows)], ignore_index=True).drop_duplicates("text")
+    return both.sample(frac=1.0, random_state=SEED).reset_index(drop=True)
+
+
+def add_wikinews() -> None:
+    """Needs data/wikinews.jsonl, from eval/collect_training.py."""
+    lines = (DATA_DIR / "wikinews.jsonl").read_text(encoding="utf-8").splitlines()
+    both = with_wikinews(load("train"), [json.loads(line) for line in lines])
+    both.to_parquet(DATA_DIR / "train_wikinews.parquet", index=False)
+    print(f"train_wikinews: {len(both):,} rows")
+
+
 def load(name: str) -> pd.DataFrame:
     path = DATA_DIR / f"{name}.parquet"
     if not path.exists():
@@ -108,4 +127,4 @@ def load(name: str) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    download()
+    add_wikinews() if sys.argv[1:] == ["--wikinews"] else download()

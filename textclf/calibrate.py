@@ -62,12 +62,14 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", default="minilm-onnx", help="folder under models/")
-    model_dir = MODELS / parser.parse_args(argv).model
+    parser.add_argument("--data", default="train", help="the training set the model saw, for the centers")
+    args = parser.parse_args(argv)
+    model_dir = MODELS / args.model
     path = model_dir / "newscheck.npz"
     output, patch = hidden_output(model_dir / "model.int8.onnx")
     save(path, np.zeros((1, 384)), 0.0, 1.0, output, patch)  # placeholder, so the classifier returns hidden states
     clf = OnnxClassifier(model_dir)
-    train, dev = data.load("train"), data.load("dev")
+    train, dev = data.load(args.data), data.load("dev")
 
     _, hidden = clf.forward(train.text.tolist()[:TRAIN_TEXTS])
     hidden /= np.linalg.norm(hidden, axis=1, keepdims=True)

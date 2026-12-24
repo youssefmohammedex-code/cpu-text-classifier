@@ -2,7 +2,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from textclf.data import DEV_PER_LABEL, TRAIN_PER_LABEL, all_but, batch_order, clean, first_words, sample_splits
+from textclf.data import (
+    DEV_PER_LABEL,
+    TRAIN_PER_LABEL,
+    all_but,
+    batch_order,
+    clean,
+    first_words,
+    sample_splits,
+    with_wikinews,
+)
 from textclf.metrics import confusion, scores
 from textclf.predictor import softmax
 
@@ -76,3 +85,10 @@ def test_first_words_keeps_the_start_and_is_repeatable():
     assert cut == first_words(texts, seed=1) != first_words(texts, seed=2)
     assert cut[:2] == texts[:2]
     assert all(t.startswith(c) and 4 <= len(c.split()) <= 12 for t, c in zip(texts[1:], cut[1:], strict=True))
+
+
+def test_with_wikinews_adds_each_article_with_and_without_its_first_sentence():
+    train = pd.DataFrame({"text": ["old news"], "label": [0]})
+    both = with_wikinews(train, [{"label": "Sci/Tech", "title": "Probe lands", "lead": "A probe landed on Mars."}])
+    assert set(zip(both.text, both.label, strict=True)) == {
+        ("old news", 0), ("Probe lands A probe landed on Mars.", 3), ("Probe lands", 3)}

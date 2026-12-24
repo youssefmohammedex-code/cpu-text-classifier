@@ -205,7 +205,25 @@ Nearly every training text is a headline plus a description, and the model is we
 | Wikinews headline + first sentence (160) | **86.3%** | 84.4% | 84.4% |
 | AG News dev articles cut to 4 to 12 words (2,000) | 84.2% | **86.0%** | 85.3% |
 
-**It didn't help, so it isn't served.** The model did get better at short texts, but only at AG News ones: it fixed 4 of the 160 headlines and broke 6, which is within chance. That suggests the problem is less the length of today's headlines than how they differ from 2004's, and more old news can't teach that. The model trained on all the articles is behind on this second set too. Since the new model was no better on tuning data, the 240 held-out headlines were not used and remain for a later idea.
+**It didn't help, so it isn't served.** The model did get better at short texts, but only at AG News ones: it fixed 4 of the 160 headlines and broke 6, which is within chance. That suggests the problem is less the length of today's headlines than how they differ from 2004's, and more old news can't teach that. The model trained on all the articles is behind on this second set too. Since the new model was no better on tuning data, the 240 held-out headlines were not used for it.
+
+### Would newer news help?
+
+Yes, on news like today's. I added 4,865 Wikinews articles from 2006 to 2023 to the 20,000, each with and without its first sentence ([eval/collect_training.py](eval/collect_training.py)). None of them is in a test set, and articles with a title close to a test headline were left out too. Before training I committed the rule for replacing the served model: ahead on the 160 tuning headlines, then a gain on the 240 held-out ones that isn't chance, and at most 0.5 points lost on the AG News test.
+
+| | Served | With Wikinews articles |
+|---|---|---|
+| Tuning headlines (160) | 81.3% | **87.5%** |
+| **Held-out headlines (240)** | 89.2% | **93.8%** (gain +4.6 points, 95% interval 2.1 to 7.5) |
+| Held-out headline + first sentence | 89.2% | **91.7%** |
+| The first 260 recent articles, headline + first sentence | 84.2% | **88.9%** |
+| AG News test accuracy | **92.20%** | 91.67% |
+| Not English news: warned | **42 of 48** | 36 of 48 |
+
+**It isn't served: it lost 0.53 points on AG News, 40 of 7,600 articles, and the rule allowed 38.** A near miss is still a miss, and the rule was set to stop me from arguing with a result afterwards.
+
+- **Part of the gain may be Wikinews itself:** the test headlines come from the same site, so the model may have learned its style and its editors' topic rules as well as newer news.
+- **Business gains least** (44 to 47 of 60), and its extra articles all date from 2006 to 2011: the newer ones are in the test sets.
 
 ### 7. Which words drove the answer
 
@@ -369,7 +387,7 @@ The int8 model and its tokenizer are committed (23 MB), so the API, its tests an
 python -m pytest -q
 ```
 
-73 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic, and that word weights point at the right place in the text. Four more tests in Node hold the browser version to the Python version's answers, in their own CI job. Another job builds the Docker image, starts it and checks that a football headline comes back as Sports.
+75 tests, run on GitHub Actions on Linux and Windows without PyTorch. They cover the text cleaning, the split sampling (balanced, disjoint, repeatable), the scoring code, the API (validation, batching order, OpenAPI) with a fake model, and the real int8 model: obvious headlines for each topic, at least 88% on a 200-article dev sample, batch and single answers agreeing, sorted batches returning answers in the order sent, long texts truncated rather than rejected. They also check that the news check warns about odd text and never changes a topic, and that word weights point at the right place in the text. Four more tests in Node hold the browser version to the Python version's answers, in their own CI job. Another job builds the Docker image, starts it and checks that a football headline comes back as Sports.
 
 ## Project layout
 
@@ -411,7 +429,8 @@ tests/           pytest suite
 - [ ] Static int8 quantization with a calibration set, on a CPU with VNNI, to see whether int8 then speeds up batches too.
 - [x] Train on all the articles: 94.0% on the test set, close to published results (about 94–95%), but no gain on recent news.
 - [x] Train on short copies of the articles too, for bare headlines: no gain on Wikinews headlines, so not served.
-- [ ] Train on recent news with an open license, and score it on the 240 held-out headlines.
+- [x] Train on newer news from Wikinews: +4.6 points on held-out headlines, but 0.53 points lost on AG News, just over the limit set beforehand, so not served.
+- [ ] Combine the newer articles with more of AG News, to keep both gains.
 
 ## License
 

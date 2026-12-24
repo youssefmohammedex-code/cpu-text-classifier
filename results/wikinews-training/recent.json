@@ -1,0 +1,4808 @@
+{
+ "from": "2018-03-02",
+ "to": "2026-05-03",
+ "headline_and_lead": {
+  "articles": 260,
+  "macro_accuracy": 0.8886,
+  "macro_accuracy_95": [
+   0.8424,
+   0.93
+  ],
+  "accuracy": 0.9154,
+  "right_by_topic": {
+   "World": [
+    71,
+    75
+   ],
+   "Sports": [
+    74,
+    75
+   ],
+   "Business": [
+    25,
+    35
+   ],
+   "Sci/Tech": [
+    68,
+    75
+   ]
+  },
+  "mean_confidence": 0.9281,
+  "warned": 9,
+  "right_where_warned": 7
+ },
+ "headline": {
+  "articles": 260,
+  "macro_accuracy": 0.861,
+  "macro_accuracy_95": [
+   0.8129,
+   0.9048
+  ],
+  "accuracy": 0.8923,
+  "right_by_topic": {
+   "World": [
+    69,
+    75
+   ],
+   "Sports": [
+    73,
+    75
+   ],
+   "Business": [
+    23,
+    35
+   ],
+   "Sci/Tech": [
+    67,
+    75
+   ]
+  },
+  "mean_confidence": 0.9216,
+  "warned": 16,
+  "right_where_warned": 11
+ },
+ "without_doubtful_labels": {
+  "headline_and_lead": {
+   "articles": 253,
+   "macro_accuracy": 0.9131,
+   "macro_accuracy_95": [
+    0.8694,
+    0.9522
+   ],
+   "accuracy": 0.9368,
+   "right_by_topic": {
+    "World": [
+     71,
+     75
+    ],
+    "Sports": [
+     74,
+     74
+    ],
+    "Business": [
+     24,
+     31
+    ],
+    "Sci/Tech": [
+     68,
+     73
+    ]
+   },
+   "mean_confidence": 0.9319,
+   "warned": 8,
+   "right_where_warned": 7
+  },
+  "headline": {
+   "articles": 253,
+   "macro_accuracy": 0.8916,
+   "macro_accuracy_95": [
+    0.8445,
+    0.9338
+   ],
+   "accuracy": 0.917,
+   "right_by_topic": {
+    "World": [
+     69,
+     75
+    ],
+    "Sports": [
+     73,
+     74
+    ],
+    "Business": [
+     23,
+     31
+    ],
+    "Sci/Tech": [
+     67,
+     73
+    ]
+   },
+   "mean_confidence": 0.9238,
+   "warned": 16,
+   "right_where_warned": 11
+  }
+ },
+ "articles": [
+  {
+   "date": "2026-04-24",
+   "label": "World",
+   "title": "Pope Leo XIV visits four nations in Africa",
+   "url": "https://en.wikinews.org/?curid=3093065",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9744,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9626,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-22",
+   "label": "World",
+   "title": "South Korean military halts small firearms drills after stray bullet strikes young girl on playground",
+   "url": "https://en.wikinews.org/?curid=3085450",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9818,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-16",
+   "label": "World",
+   "title": "Boats carrying Kyoto students capsize off Okinawa, fatalities reported",
+   "url": "https://en.wikinews.org/?curid=3084894",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9794,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9744,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-12",
+   "label": "World",
+   "title": "PM of Australia sends E-7A Wedgetail and air-to-air missiles to UAE",
+   "url": "https://en.wikinews.org/?curid=3083587",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9792,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.835,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-12",
+   "label": "World",
+   "title": "US president Donald Trump demands the unconditional surrender of Iran",
+   "url": "https://en.wikinews.org/?curid=3082598",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9825,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9823,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-07",
+   "label": "World",
+   "title": "US President Donald Trump appears to wear makeup after apparent rash breaks out on neck, reports say",
+   "url": "https://en.wikinews.org/?curid=3081737",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9743,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9732,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-02",
+   "label": "World",
+   "title": "Green Party wins major by-election in northern England city of Manchester",
+   "url": "https://en.wikinews.org/?curid=3079772",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9818,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9785,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-02-07",
+   "label": "World",
+   "title": "White House deletes Truth Social post portraying Obamas as apes",
+   "url": "https://en.wikinews.org/?curid=3074862",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.7203,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.7673,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-01-04",
+   "label": "World",
+   "title": "United States capture Venezuelan president, Nicolás Maduro",
+   "url": "https://en.wikinews.org/?curid=3064327",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9818,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-01-03",
+   "label": "World",
+   "title": "Residents shelter in place for hours after gas leak outside of Los Angeles",
+   "url": "https://en.wikinews.org/?curid=3062136",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.6155,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.5504,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-12-28",
+   "label": "World",
+   "title": "Opposition leader Tarique Rahman returns to Bangladesh after 17 years",
+   "url": "https://en.wikinews.org/?curid=3061605",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9825,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9807,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-12-26",
+   "label": "World",
+   "title": "Mexican Navy medical plane with children transported for Michou and Mau Foundation crashes off Texas coast",
+   "url": "https://en.wikinews.org/?curid=3060353",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.981,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9803,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-12-25",
+   "label": "World",
+   "title": "Protests erupt in New Delhi, envoy summoned following lynching of Hindu man in Bangladesh",
+   "url": "https://en.wikinews.org/?curid=3060283",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9825,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9825,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-12-25",
+   "label": "World",
+   "title": "Kennedy Center gets renamed to Trump-Kennedy Center",
+   "url": "https://en.wikinews.org/?curid=3059132",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.5165,
+    "right": true,
+    "warned": true
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.705,
+    "right": true,
+    "warned": true
+   }
+  },
+  {
+   "date": "2025-12-23",
+   "label": "World",
+   "title": "House fire triggers explosion in Salisbury, North Carolina",
+   "url": "https://en.wikinews.org/?curid=3057533",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9803,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9793,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-12-17",
+   "label": "World",
+   "title": "UK MI6 chief Blaise Metreweli warns of 'grey zone' warfare in first speech",
+   "url": "https://en.wikinews.org/?curid=3057460",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9767,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.977,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-12-15",
+   "label": "World",
+   "title": "NBI seeks Interpol Red Notice for former lawmaker Zaldy Co",
+   "url": "https://en.wikinews.org/?curid=3054779",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.7386,
+    "right": true,
+    "warned": true
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.861,
+    "right": false,
+    "warned": true
+   }
+  },
+  {
+   "date": "2025-12-15",
+   "label": "World",
+   "title": "Battery explosion triggers fatal office fire in Jakarta’s Kemayoran district",
+   "url": "https://en.wikinews.org/?curid=3053968",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-12-03",
+   "label": "World",
+   "title": "Australian MP Barnaby Joyce resigns from the National Party",
+   "url": "https://en.wikinews.org/?curid=3050061",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9819,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9807,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-11-26",
+   "label": "World",
+   "title": "Wikinews interviews the President of WSA: today's World Passports and World Citizen Government",
+   "url": "https://en.wikinews.org/?curid=3044616",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.6696,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.4703,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-11-20",
+   "label": "World",
+   "title": "Current New York Police Department commissioner agrees to stay on for Mamdani's mayoralty",
+   "url": "https://en.wikinews.org/?curid=3045502",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9783,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9705,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-11-18",
+   "label": "World",
+   "title": "Turkish military transport plane crashes near Georgia border, 20 dead",
+   "url": "https://en.wikinews.org/?curid=3043947",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9825,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9825,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-11-04",
+   "label": "World",
+   "title": "Avalanche in Italy's Dolomite mountains kills five German climbers",
+   "url": "https://en.wikinews.org/?curid=3033220",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9026,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.8423,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-09-26",
+   "label": "World",
+   "title": "Unification Church leader Hak Ja Han arrested in South Korea over bribery allegations",
+   "url": "https://en.wikinews.org/?curid=3022913",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9825,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9824,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-09-24",
+   "label": "World",
+   "title": "Country music songwriter Brett James dies in North Carolina plane crash",
+   "url": "https://en.wikinews.org/?curid=3022513",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9425,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9624,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-09-15",
+   "label": "World",
+   "title": "Brazil's supreme court sentences former president Jair Bolsonaro to 27 years in prison",
+   "url": "https://en.wikinews.org/?curid=3022229",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9809,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9811,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-09-10",
+   "label": "World",
+   "title": "Shark attack kills Australian surfer off Long Reef Beach, Sydney",
+   "url": "https://en.wikinews.org/?curid=3021691",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9617,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9609,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-09-10",
+   "label": "World",
+   "title": "Wikinews interviews Australian Fusion Party President Drew Wolfendale",
+   "url": "https://en.wikinews.org/?curid=3017619",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.8823,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.98,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-08-19",
+   "label": "World",
+   "title": "Three-car crash in New Hampshire on Frederick E. Everett Turnpike kills one",
+   "url": "https://en.wikinews.org/?curid=3020648",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9816,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9817,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-08-11",
+   "label": "World",
+   "title": "Ugandan court refuses bail to opposition politician Kizza Besigye",
+   "url": "https://en.wikinews.org/?curid=3020258",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9824,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9823,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-08-06",
+   "label": "World",
+   "title": "Several people hospitalized after thousands of hotdogs spill following collision on interstate in Pennsylvania",
+   "url": "https://en.wikinews.org/?curid=3019754",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.94,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9512,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-07-28",
+   "label": "World",
+   "title": "Train derails in southwest Germany after landslide, causing deaths",
+   "url": "https://en.wikinews.org/?curid=3019348",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9806,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-07-27",
+   "label": "World",
+   "title": "Malcolm-Jamal Warner, 'Cosby Show' actor, drowns in Costa Rica",
+   "url": "https://en.wikinews.org/?curid=3019030",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9161,
+    "right": true,
+    "warned": true
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9505,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-07-24",
+   "label": "World",
+   "title": "Jury convicts Minnesota lawmaker Nicole Mitchell of burglary",
+   "url": "https://en.wikinews.org/?curid=3018876",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9783,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9469,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-07-23",
+   "label": "World",
+   "title": "UK voting age to be lowered to 16, among other reforms",
+   "url": "https://en.wikinews.org/?curid=3018781",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9607,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9767,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-07-18",
+   "label": "World",
+   "title": "Car goes airborne twice in Indiana roundabout crash, man hospitalized",
+   "url": "https://en.wikinews.org/?curid=3018471",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9749,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9781,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-07-08",
+   "label": "World",
+   "title": "Ugandan military helicopter crashes in Mogadishu, Somalia",
+   "url": "https://en.wikinews.org/?curid=3017885",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9822,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-06-30",
+   "label": "World",
+   "title": "Beyoncé halts performance after \"flying car\" prop malfunctions mid-air above audience",
+   "url": "https://en.wikinews.org/?curid=3017604",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.6538,
+    "right": true,
+    "warned": true
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.8042,
+    "right": true,
+    "warned": true
+   }
+  },
+  {
+   "date": "2025-06-26",
+   "label": "World",
+   "title": "Cuomo concedes to Mamdani in Democratic primary election for New York City mayor",
+   "url": "https://en.wikinews.org/?curid=3017370",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9814,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-06-24",
+   "label": "World",
+   "title": "U.S. strikes Iranian nuclear sites Fordow, Natanz, Isfahan overnight",
+   "url": "https://en.wikinews.org/?curid=3017207",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9799,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9753,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-06-20",
+   "label": "World",
+   "title": "Bangladeshi interim leader Muhammad Yunus returns home after four-day visit to London",
+   "url": "https://en.wikinews.org/?curid=3016529",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9771,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9765,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-06-18",
+   "label": "World",
+   "title": "San Diego joins US-wide No Kings protests",
+   "url": "https://en.wikinews.org/?curid=3016797",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9498,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.6582,
+    "right": true,
+    "warned": true
+   }
+  },
+  {
+   "date": "2025-06-17",
+   "label": "World",
+   "title": "Hot air balloon crashes in Turkey, killing pilot and injuring tourists",
+   "url": "https://en.wikinews.org/?curid=3016814",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.976,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9734,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-06-10",
+   "label": "World",
+   "title": "Scottish Labour win Scottish Parliament by-election",
+   "url": "https://en.wikinews.org/?curid=3015279",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9812,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-06-07",
+   "label": "World",
+   "title": "Ukrainian drone strikes target four airfields in Russia",
+   "url": "https://en.wikinews.org/?curid=3015903",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9771,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9787,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-30",
+   "label": "World",
+   "title": "US, Florida: Hollywood train service halts in both directions for investigation of body discovered on tracks",
+   "url": "https://en.wikinews.org/?curid=3015581",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9039,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.4501,
+    "right": true,
+    "warned": true
+   }
+  },
+  {
+   "date": "2025-05-29",
+   "label": "World",
+   "title": "Australian Coalition reunite after one week",
+   "url": "https://en.wikinews.org/?curid=3015664",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9753,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9601,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-26",
+   "label": "World",
+   "title": "Australian Nationals leave Coalition with Liberal Party",
+   "url": "https://en.wikinews.org/?curid=3015107",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9775,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9803,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-26",
+   "label": "World",
+   "title": "Authorities arrest Belarusian Wikipedia sysop and only bureaucrat Maksim Lepushenka",
+   "url": "https://en.wikinews.org/?curid=3014957",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.933,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.5212,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-18",
+   "label": "World",
+   "title": "Trainmen and engineers go on statewide strike in New Jersey, first time in 42 years",
+   "url": "https://en.wikinews.org/?curid=3014830",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9508,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9191,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-17",
+   "label": "World",
+   "title": "Australian Greens choose Queensland Senator Larissa Waters as new leader",
+   "url": "https://en.wikinews.org/?curid=3014767",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9815,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9811,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-13",
+   "label": "World",
+   "title": "Australian Prime Minister Anthony Albanese reshuffles cabinet following re-election",
+   "url": "https://en.wikinews.org/?curid=3014602",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9821,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-09",
+   "label": "World",
+   "title": "United National Congress party wins elections, new government cabinet meets in Trinidad and Tobago",
+   "url": "https://en.wikinews.org/?curid=3014303",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9796,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.981,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-08",
+   "label": "World",
+   "title": "Official White House social media accounts repost AI image of US President Donald Trump dressed like Pope",
+   "url": "https://en.wikinews.org/?curid=3013904",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.891,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9247,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-07",
+   "label": "World",
+   "title": "People's Action Party wins Singaporean election in landslide victory",
+   "url": "https://en.wikinews.org/?curid=3012599",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9823,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-06",
+   "label": "World",
+   "title": "Competitive local elections held in England",
+   "url": "https://en.wikinews.org/?curid=3013869",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9599,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.4945,
+    "right": true,
+    "warned": true
+   }
+  },
+  {
+   "date": "2025-05-03",
+   "label": "World",
+   "title": "SUV strikes bus carrying suburban high school students in Chicago",
+   "url": "https://en.wikinews.org/?curid=3013802",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.8931,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.7784,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-03",
+   "label": "World",
+   "title": "Liberal government re-elected in Canada following election",
+   "url": "https://en.wikinews.org/?curid=3013713",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9795,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9809,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-01",
+   "label": "World",
+   "title": "Turkish court sentences journalist to prison for \"insulting Erdoğan\"",
+   "url": "https://en.wikinews.org/?curid=3013725",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9822,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9811,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-29",
+   "label": "World",
+   "title": "Streaming platform Twitch bans rapper Kanye West seven minutes into first stream for performing \"Nazi salute\"",
+   "url": "https://en.wikinews.org/?curid=3013539",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.7527,
+    "right": false,
+    "warned": true
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.828,
+    "right": false,
+    "warned": true
+   }
+  },
+  {
+   "date": "2025-04-29",
+   "label": "World",
+   "title": "Stunt pilot Rob Holland dies after crashing experimental aircraft",
+   "url": "https://en.wikinews.org/?curid=3013408",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9705,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9557,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-29",
+   "label": "World",
+   "title": "Explosion in Iran's largest port, Shahid Rajaee, heard 50 km away, leaves dozens killed, thousands injured",
+   "url": "https://en.wikinews.org/?curid=3013395",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9822,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9823,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-28",
+   "label": "World",
+   "title": "Iran and United States schedule fourth round of talks",
+   "url": "https://en.wikinews.org/?curid=3013435",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9822,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9703,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-26",
+   "label": "World",
+   "title": "Lion mauls, kills teenage girl in Kenya",
+   "url": "https://en.wikinews.org/?curid=3012947",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.977,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9771,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-25",
+   "label": "World",
+   "title": "Iran and US plan meetings of technical experts after second round of negotiations",
+   "url": "https://en.wikinews.org/?curid=3013122",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9729,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.5347,
+    "right": true,
+    "warned": true
+   }
+  },
+  {
+   "date": "2025-04-21",
+   "label": "World",
+   "title": "Several tourists die in cable car crash in south of Naples, Italy",
+   "url": "https://en.wikinews.org/?curid=3012759",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9772,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9719,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-20",
+   "label": "World",
+   "title": "Sandstorm in Iraq leaves thousands hospitalised",
+   "url": "https://en.wikinews.org/?curid=3012573",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9506,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9107,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-20",
+   "label": "World",
+   "title": "Nuclear negotiations between US and Iran commence in Muscat, Oman",
+   "url": "https://en.wikinews.org/?curid=3012338",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9819,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9807,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-17",
+   "label": "World",
+   "title": "No survivors onboard after small plane crashes near Interstate 95 in South Florida",
+   "url": "https://en.wikinews.org/?curid=3012310",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.98,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9801,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-15",
+   "label": "World",
+   "title": "South African Civil Aviation Authority attributes helicopter crash to 'unsecured' penguin in the cabin",
+   "url": "https://en.wikinews.org/?curid=3012409",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.6012,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.6609,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-11",
+   "label": "World",
+   "title": "Horse found dead along busy street in Atlanta, Georgia ten days after being bought at auction",
+   "url": "https://en.wikinews.org/?curid=3011993",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.7764,
+    "right": true,
+    "warned": true
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9215,
+    "right": false,
+    "warned": true
+   }
+  },
+  {
+   "date": "2025-04-08",
+   "label": "World",
+   "title": "South Korean Constitutional Court upholds impeachment of President Yoon Suk Yeol",
+   "url": "https://en.wikinews.org/?curid=3011832",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9826,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9825,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-04",
+   "label": "World",
+   "title": "U.S. Senator Cory Booker breaks records with marathon speech on floor of US Senate",
+   "url": "https://en.wikinews.org/?curid=3011642",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9751,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9758,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-03-31",
+   "label": "World",
+   "title": "Danish foreign minister responds to U.S. vice president on Greenland",
+   "url": "https://en.wikinews.org/?curid=3011413",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9688,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9752,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-03-27",
+   "label": "World",
+   "title": "Wildfires wreak havoc across parts of Texas",
+   "url": "https://en.wikinews.org/?curid=3010831",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9806,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9803,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-18",
+   "label": "Sports",
+   "title": "Caloundra win round 3 game in Australian soccer's Football Queensland Premier League 2 competition",
+   "url": "https://en.wikinews.org/?curid=3084787",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9815,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9818,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-11",
+   "label": "Sports",
+   "title": "Former Major League Baseball pitcher Julio Teherán retires",
+   "url": "https://en.wikinews.org/?curid=3083485",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9838,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9827,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-11",
+   "label": "Sports",
+   "title": "Caloundra lose round 2 game in Australian soccer's Football Queensland Premier League 2 competition",
+   "url": "https://en.wikinews.org/?curid=3083094",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9811,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9818,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-10",
+   "label": "Sports",
+   "title": "Australia grants refuge to five Iranian women's national soccer team players",
+   "url": "https://en.wikinews.org/?curid=3083386",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.8053,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9475,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-03",
+   "label": "Sports",
+   "title": "Caloundra wins first game in Australian soccer's Football Queensland Premier League 2 competition",
+   "url": "https://en.wikinews.org/?curid=3080600",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9829,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9826,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-02",
+   "label": "Sports",
+   "title": "Max Scherzer signs deal to return to Toronto Blue Jays",
+   "url": "https://en.wikinews.org/?curid=3079816",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9852,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9775,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-02-23",
+   "label": "Sports",
+   "title": "Caloundra through to next round of 2026 Australia Cup preliminaries",
+   "url": "https://en.wikinews.org/?curid=3078720",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9826,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9832,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-01-06",
+   "label": "Sports",
+   "title": "\"I came to be the manager ... not the coach\": Manchester United fire head coach Ruben Amorim",
+   "url": "https://en.wikinews.org/?curid=3065102",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9775,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9785,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-12-14",
+   "label": "Sports",
+   "title": "Football: Nottingham Forest defeat FC Utrecht 2-1",
+   "url": "https://en.wikinews.org/?curid=3054619",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.981,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-12-11",
+   "label": "Sports",
+   "title": "10-man Preston North End draw with Coventry City in Championship fixture",
+   "url": "https://en.wikinews.org/?curid=3054061",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9809,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.981,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-11-04",
+   "label": "Sports",
+   "title": "India wins 2025 Women's Cricket World Cup, defeating South Africa by 52 runs",
+   "url": "https://en.wikinews.org/?curid=3033222",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9623,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9607,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-07-03",
+   "label": "Sports",
+   "title": "Bangladesh beat hosts Myanmar 2–1 to qualify for 2026 AFC Women's Asian Cup",
+   "url": "https://en.wikinews.org/?curid=3017904",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9756,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9725,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-06-16",
+   "label": "Sports",
+   "title": "Football: Japan beats Indonesia with score 6-0 for 2026 FIFA World Cup",
+   "url": "https://en.wikinews.org/?curid=3016574",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9785,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9746,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-06-01",
+   "label": "Sports",
+   "title": "Baseball: Detroit Tigers sweep San Francisco Giants, making their fourth win in a row",
+   "url": "https://en.wikinews.org/?curid=3015652",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9843,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9795,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-22",
+   "label": "Sports",
+   "title": "Baseball: Cincinnati Reds win against Baltimore Orioles",
+   "url": "https://en.wikinews.org/?curid=3012854",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9822,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9773,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-03-31",
+   "label": "Sports",
+   "title": "New Brisbane stadium to replace Gabba as venue for Olympics, cricket, AFL",
+   "url": "https://en.wikinews.org/?curid=3011149",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.983,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9841,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-03-10",
+   "label": "Sports",
+   "title": "India defeats New Zealand to win 2025 Champions Trophy",
+   "url": "https://en.wikinews.org/?curid=3010320",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9701,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9722,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2024-12-13",
+   "label": "Sports",
+   "title": "Indian chess grandmaster Gukesh Dommaraju, 18, becomes youngest world chess champion of all time",
+   "url": "https://en.wikinews.org/?curid=3005216",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9639,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9463,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2024-10-24",
+   "label": "Sports",
+   "title": "New Zealand defeats South Africa to win 2024 women's T20 cricket world cup",
+   "url": "https://en.wikinews.org/?curid=3002749",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9799,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9791,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2024-10-01",
+   "label": "Sports",
+   "title": "Prosecutors charge man with attempted assassination of former US President Donald Trump",
+   "url": "https://en.wikinews.org/?curid=3001520",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9811,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9813,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2024-07-01",
+   "label": "Sports",
+   "title": "India wins T20 men's cricket world cup against South Africa",
+   "url": "https://en.wikinews.org/?curid=2996857",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9782,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9778,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2024-04-26",
+   "label": "Sports",
+   "title": "Wikinews interviews noted juggler for International Jugglers Day",
+   "url": "https://en.wikinews.org/?curid=2990448",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.959,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9616,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-09-11",
+   "label": "Sports",
+   "title": "U.S. tennis player Coco Gauff wins U.S. Open women's singles tournament",
+   "url": "https://en.wikinews.org/?curid=2978906",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9784,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9794,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-04-07",
+   "label": "Sports",
+   "title": "British boxer Amir Khan receives ban for doping",
+   "url": "https://en.wikinews.org/?curid=2969170",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9795,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9807,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-02-22",
+   "label": "Sports",
+   "title": "Coolum win tier 1 women’s cricket premiership on Australia’s Sunshine Coast",
+   "url": "https://en.wikinews.org/?curid=2965939",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9798,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9812,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-02-15",
+   "label": "Sports",
+   "title": "Coolum to host Grand Final of Tier 1 women's cricket final on Australia's Sunshine Coast",
+   "url": "https://en.wikinews.org/?curid=2965509",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9813,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9814,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-02-10",
+   "label": "Sports",
+   "title": "Glasshouse in to Tier 1 women's cricket final on Australia's Sunshine Coast",
+   "url": "https://en.wikinews.org/?curid=2965081",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9796,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9758,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-01-02",
+   "label": "Sports",
+   "title": "\"National treasure\": Former Brazilian footballer Pelé dies at age 82",
+   "url": "https://en.wikinews.org/?curid=2962892",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9839,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9796,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-12-21",
+   "label": "Sports",
+   "title": "Brothers Sunshine Coast to join A grade rugby union competition on Australia's Sunshine Coast",
+   "url": "https://en.wikinews.org/?curid=2961155",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9842,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9844,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-05-29",
+   "label": "Sports",
+   "title": "BBC apologises after 'Manchester United are rubbish' appears on news ticker",
+   "url": "https://en.wikinews.org/?curid=2948597",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9741,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9676,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-05-02",
+   "label": "Sports",
+   "title": "Brothers Sunshine Coast pick up first win in senior rugby at Australia's University of the Sunshine Coast",
+   "url": "https://en.wikinews.org/?curid=2947131",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9849,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9851,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-03-07",
+   "label": "Sports",
+   "title": "Australian cricketer Shane Warne dies aged 52",
+   "url": "https://en.wikinews.org/?curid=2942121",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.8538,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.8415,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-03-07",
+   "label": "Sports",
+   "title": "Grand Finals set in 2021-22 Sunshine Coast, Australia cricket season",
+   "url": "https://en.wikinews.org/?curid=2942114",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9806,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.983,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-02-04",
+   "label": "Sports",
+   "title": "Washington D.C. football team replaces controversial name with \"Commanders\"",
+   "url": "https://en.wikinews.org/?curid=2939716",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9805,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9716,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-10-26",
+   "label": "Sports",
+   "title": "Houston Astros to face Atlanta Braves in 2021 World Series",
+   "url": "https://en.wikinews.org/?curid=2934036",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9781,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9789,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-08-19",
+   "label": "Sports",
+   "title": "2021 rugby union season on Australia's Sunshine Coast to culminate with September 18 Grand Final",
+   "url": "https://en.wikinews.org/?curid=2928457",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9848,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9835,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-07-30",
+   "label": "Sports",
+   "title": "Weightlifter Hidilyn Diaz wins the Philippines' first-ever Olympic gold medal",
+   "url": "https://en.wikinews.org/?curid=2927381",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9767,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9806,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-07-23",
+   "label": "Sports",
+   "title": "2020 Olympics opening ceremony takes place in Tokyo",
+   "url": "https://en.wikinews.org/?curid=2927196",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9731,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9773,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-07-20",
+   "label": "Sports",
+   "title": "Baseball game suspended after three injured in shooting outside Washington Nationals–San Diego Padres game",
+   "url": "https://en.wikinews.org/?curid=2926813",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9751,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9775,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-07-04",
+   "label": "Sports",
+   "title": "Post match interview with Maroochydore Rugby Union Club's James Turvey on his 100 A grade games",
+   "url": "https://en.wikinews.org/?curid=2925722",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.984,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9841,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-05-06",
+   "label": "Sports",
+   "title": "Maroochydore pick up first win in round 5 Australia's Sunshine Coast Rugby Union 2021 season",
+   "url": "https://en.wikinews.org/?curid=2921672",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9841,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9846,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-04-28",
+   "label": "Sports",
+   "title": "Wynnum defeat Maroochydore in round 4 of Australia's Sunshine Coast Rugby Union 2021 season",
+   "url": "https://en.wikinews.org/?curid=2921149",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9843,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9844,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-02-26",
+   "label": "Sports",
+   "title": "Ahmedabad's Sardar Patel Cricket inaugrated after being renamed as 'Narendra Modi Stadium'",
+   "url": "https://en.wikinews.org/?curid=2916638",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.8412,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.7229,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-01-04",
+   "label": "Sports",
+   "title": "Uruguayan Language Academy rejects FA sanction against Edinson Cavani as 'poverty of cultural and linguistic knowledge'",
+   "url": "https://en.wikinews.org/?curid=2912426",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9602,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9147,
+    "right": false,
+    "warned": true
+   }
+  },
+  {
+   "date": "2020-12-28",
+   "label": "Sports",
+   "title": "US professional wrestler Jon Huber dies aged 41",
+   "url": "https://en.wikinews.org/?curid=2912056",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9783,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.982,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-09-01",
+   "label": "Sports",
+   "title": "University defeat Maroochydore in round five of 2020 Sunshine Coast Rugby Union season",
+   "url": "https://en.wikinews.org/?curid=2903443",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9845,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9847,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-08-25",
+   "label": "Sports",
+   "title": "Caloundra defeat Wynnum in fourth round of 2020 Sunshine Coast Rugby Union season",
+   "url": "https://en.wikinews.org/?curid=2903047",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9844,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9848,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-08-18",
+   "label": "Sports",
+   "title": "Caloundra defeat Maroochydore in third round of 2020 Sunshine Coast Rugby Union season",
+   "url": "https://en.wikinews.org/?curid=2902630",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9844,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9845,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-05-25",
+   "label": "Sports",
+   "title": "Georgian tennis player Nikoloz Basilashvili arrested on domestic violence charge",
+   "url": "https://en.wikinews.org/?curid=2896641",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9779,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9733,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-05-24",
+   "label": "Sports",
+   "title": "Japanese professional wrestler and Netflix star Hana Kimura dies aged 22",
+   "url": "https://en.wikinews.org/?curid=2896570",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.8163,
+    "right": true,
+    "warned": true
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.8841,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-10-14",
+   "label": "Sports",
+   "title": "Kenya's Brigid Kosgei sets new world record at Chicago Marathon",
+   "url": "https://en.wikinews.org/?curid=2880972",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9717,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9719,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-10-01",
+   "label": "Sports",
+   "title": "Norway's Warholm wins gold in 400 m hurdles at World Championships in Doha",
+   "url": "https://en.wikinews.org/?curid=2879961",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9785,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9554,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-11-06",
+   "label": "Sports",
+   "title": "Ross Edgley swims around Great Britain for first time in history",
+   "url": "https://en.wikinews.org/?curid=2855230",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.8142,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.881,
+    "right": true,
+    "warned": true
+   }
+  },
+  {
+   "date": "2018-08-09",
+   "label": "Sports",
+   "title": "Real Madrid agrees with Chelsea FC to sign goalkeeper Thibaut Courtois",
+   "url": "https://en.wikinews.org/?curid=2849239",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9761,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9768,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-08-08",
+   "label": "Sports",
+   "title": "Football: Manchester City beats Chelsea 2-0 to win English Community Shield",
+   "url": "https://en.wikinews.org/?curid=2849105",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9755,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9747,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-08-06",
+   "label": "Sports",
+   "title": "Brazilian footballer Gabriel Jesus signs contract extension with Manchester City",
+   "url": "https://en.wikinews.org/?curid=2849103",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9788,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9801,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-08-06",
+   "label": "Sports",
+   "title": "Spanish football: Sevilla signs Aleix Vidal from FC Barcelona",
+   "url": "https://en.wikinews.org/?curid=2849021",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9778,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9794,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-08-05",
+   "label": "Sports",
+   "title": "FC Barcelona signs Chilean footballer Arturo Vidal from Bayern",
+   "url": "https://en.wikinews.org/?curid=2849019",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9732,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9784,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-08-04",
+   "label": "Sports",
+   "title": "French footballer Lucas Digne joins Everton FC on five-year contract",
+   "url": "https://en.wikinews.org/?curid=2848979",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9822,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9833,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-16",
+   "label": "Sports",
+   "title": "France beats Croatia 4-2 to win 2018 FIFA World Cup",
+   "url": "https://en.wikinews.org/?curid=2847948",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9737,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9749,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-16",
+   "label": "Sports",
+   "title": "FIFA World Cup 2018: Belgium beats England 2-0 to claim third place finish",
+   "url": "https://en.wikinews.org/?curid=2847947",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9786,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9796,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-15",
+   "label": "Sports",
+   "title": "English football: Chelsea announces Maurizio Sarri as their head coach",
+   "url": "https://en.wikinews.org/?curid=2847934",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9779,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9783,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-14",
+   "label": "Sports",
+   "title": "Swiss footballer Xherdan Shaqiri joins Liverpool",
+   "url": "https://en.wikinews.org/?curid=2847864",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9821,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9805,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-13",
+   "label": "Sports",
+   "title": "FIFA World Cup 2018 semifinals: Croatia sends England home, 2-1",
+   "url": "https://en.wikinews.org/?curid=2847750",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9751,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9764,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-13",
+   "label": "Sports",
+   "title": "FIFA World Cup 2018 semifinals: Umtiti scores only goal, France reaches finals beating Belgium",
+   "url": "https://en.wikinews.org/?curid=2847649",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9785,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9781,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-12",
+   "label": "Sports",
+   "title": "Football: Manchester City signs Riyad Mahrez from Leicester",
+   "url": "https://en.wikinews.org/?curid=2847653",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9784,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9754,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-12",
+   "label": "Sports",
+   "title": "Football: Cristiano Ronaldo leaves Real Madrid for Juventus",
+   "url": "https://en.wikinews.org/?curid=2847652",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9743,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9735,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-12",
+   "label": "Sports",
+   "title": "Spanish Football Federation appoints Luis Enrique as men's national team coach",
+   "url": "https://en.wikinews.org/?curid=2847650",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9811,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9821,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-10",
+   "label": "Sports",
+   "title": "FIFA World Cup 2018 quarterfinals: England beats Sweden, Croatia knocks out hosts Russia",
+   "url": "https://en.wikinews.org/?curid=2847505",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.97,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9697,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-09",
+   "label": "Sports",
+   "title": "FIFA World Cup 2018 quarterfinals: France, Belgium beat Uruguay, Brazil",
+   "url": "https://en.wikinews.org/?curid=2847443",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9771,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9795,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-06",
+   "label": "Sports",
+   "title": "French football: Gianluigi Buffon signs one-year contract with Paris SG",
+   "url": "https://en.wikinews.org/?curid=2847447",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9833,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9825,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-06",
+   "label": "Sports",
+   "title": "FIFA World Cup 2018 Last 16: Sweden, England knock out Switzerland, Colombia",
+   "url": "https://en.wikinews.org/?curid=2847286",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9784,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9794,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-05",
+   "label": "Sports",
+   "title": "FIFA World Cup 2018 Last 16: Brazil, Belgium advance at expense of Mexico, Japan",
+   "url": "https://en.wikinews.org/?curid=2847283",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9784,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9811,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-04",
+   "label": "Sports",
+   "title": "FIFA World Cup 2018 Last 16: Russia, Croatia beat Spain, Denmark in penalties",
+   "url": "https://en.wikinews.org/?curid=2847027",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.9707,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.97,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-03",
+   "label": "Sports",
+   "title": "English football: Mohamed Salah signs contract extension with Liverpool",
+   "url": "https://en.wikinews.org/?curid=2847168",
+   "headline_and_lead": {
+    "answer": "Sports",
+    "confidence": 0.978,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sports",
+    "confidence": 0.9716,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-13",
+   "label": "Business",
+   "title": "Australian Minister for Energy lowers fuel standards for 60 days amid rising oil prices, panic buying",
+   "url": "https://en.wikinews.org/?curid=3083848",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.7479,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9135,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-03-12",
+   "label": "Business",
+   "title": "NSW government proposes rezoning to create residences midway between Sydney and Parramatta",
+   "url": "https://en.wikinews.org/?curid=3083476",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.815,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.8563,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-09-03",
+   "label": "Business",
+   "title": "German unemployment tops three million for first time since 2015",
+   "url": "https://en.wikinews.org/?curid=3021350",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9496,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9645,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-15",
+   "label": "Business",
+   "title": "Explosion occurs near railway offices in Athens, Greece",
+   "url": "https://en.wikinews.org/?curid=3012340",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9782,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9697,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2024-12-10",
+   "label": "Business",
+   "title": "Ruby slippers worn by American actress Judy Garland in 1939 film The Wizard of Oz break sales record, sold for US$28 million at auction",
+   "url": "https://en.wikinews.org/?curid=3004951",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.8595,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.8378,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2024-09-04",
+   "label": "Business",
+   "title": "England: Staffordshire town celebrates LGBTQ+ pride despite funding issues",
+   "url": "https://en.wikinews.org/?curid=3000453",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.89,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9773,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-07-09",
+   "label": "Business",
+   "title": "UK sells £4 billion of government debt at highest yield since 2007",
+   "url": "https://en.wikinews.org/?curid=2975290",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9636,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.959,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-02-27",
+   "label": "Business",
+   "title": "US President Biden nominates former Mastercard chief Ajay Banga for World Bank president",
+   "url": "https://en.wikinews.org/?curid=2966267",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.8975,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.8932,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-09-30",
+   "label": "Business",
+   "title": "Shooting injures three at Kennywood amusement park in Pennsylvania, US",
+   "url": "https://en.wikinews.org/?curid=2956900",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.7345,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.571,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-08-19",
+   "label": "Business",
+   "title": "Three injured in drive-by shooting at Six Flags amusement park",
+   "url": "https://en.wikinews.org/?curid=2953772",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.4882,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.5853,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-06-03",
+   "label": "Business",
+   "title": "Elon Musk emails tell Tesla employees return to office, or \"assume you have resigned\"",
+   "url": "https://en.wikinews.org/?curid=2949115",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.7696,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.7864,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-04-23",
+   "label": "Business",
+   "title": "Indian steel giant stops business with Russia",
+   "url": "https://en.wikinews.org/?curid=2946612",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9198,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9675,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-03-11",
+   "label": "Business",
+   "title": "Court finds UK allowed undervalued Chinese imports into EU",
+   "url": "https://en.wikinews.org/?curid=2942281",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.8121,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.885,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-03-08",
+   "label": "Business",
+   "title": "Financial Action Task Force places United Arab Emirates on money laundering 'grey' list",
+   "url": "https://en.wikinews.org/?curid=2942038",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.5127,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9206,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-02-01",
+   "label": "Business",
+   "title": "UAE to impose corporate tax on business profits",
+   "url": "https://en.wikinews.org/?curid=2939597",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9018,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9651,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-01-21",
+   "label": "Business",
+   "title": "Australian authorities probe rapid antigen test price gouging",
+   "url": "https://en.wikinews.org/?curid=2938926",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.5214,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.5025,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-01-16",
+   "label": "Business",
+   "title": "GSK rejects three Unilever bids to buy consumer healthcare arm, says unit was \"fundamentally undervalued\"",
+   "url": "https://en.wikinews.org/?curid=2938619",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9599,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9485,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-11-25",
+   "label": "Business",
+   "title": "New Zealand raises interest rates in second straight month to 0.75%",
+   "url": "https://en.wikinews.org/?curid=2935767",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9694,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.97,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-11-05",
+   "label": "Business",
+   "title": "Australian Fair Work Commission rules that farm workers on piece rate entitled to minimum wage",
+   "url": "https://en.wikinews.org/?curid=2934734",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9614,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9691,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-10-23",
+   "label": "Business",
+   "title": "Evergrande real estate firm makes missed September bond payment, avoids default",
+   "url": "https://en.wikinews.org/?curid=2933986",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9667,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9592,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-06-30",
+   "label": "Business",
+   "title": "'Each makes the other more difficult to recover from': University of Sussex professor L. Alan Winters speaks to Wikinews on trade, COVID-19, Brexit",
+   "url": "https://en.wikinews.org/?curid=2923763",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.7458,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.6885,
+    "right": false,
+    "warned": true
+   }
+  },
+  {
+   "date": "2021-04-17",
+   "label": "Business",
+   "title": "People protest in Berlin against German Court overturning five-year rent cap",
+   "url": "https://en.wikinews.org/?curid=2920292",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9414,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9402,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-02-10",
+   "label": "Business",
+   "title": "Disney to shut down Blue Sky Studios, animation studio behind 'Ice Age'",
+   "url": "https://en.wikinews.org/?curid=2915462",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9012,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.8351,
+    "right": true,
+    "warned": true
+   }
+  },
+  {
+   "date": "2021-01-24",
+   "label": "Business",
+   "title": "World Trade Organization declares US tariff hike illegal, rules in South Korea's favour",
+   "url": "https://en.wikinews.org/?curid=2914108",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9479,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9334,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-06-21",
+   "label": "Business",
+   "title": "British supermarket chain Tesco to sell its Polish branch to Salling Group A/S",
+   "url": "https://en.wikinews.org/?curid=2898878",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9695,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9675,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-03-13",
+   "label": "Business",
+   "title": "Stores in Australia lower toilet paper limits per transaction",
+   "url": "https://en.wikinews.org/?curid=2890848",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.8295,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9089,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-07-10",
+   "label": "Business",
+   "title": "Benin, Nigeria join African Union continental free trade bloc",
+   "url": "https://en.wikinews.org/?curid=2872001",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9458,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.5417,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-04-28",
+   "label": "Business",
+   "title": "US Department of Justice investigating Ford over emissions testing problems",
+   "url": "https://en.wikinews.org/?curid=2866865",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.8992,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.4885,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-12-03",
+   "label": "Business",
+   "title": "Investigation of Deutsche Bank headquarters spills into second day",
+   "url": "https://en.wikinews.org/?curid=2857173",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.8656,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9596,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-10-29",
+   "label": "Business",
+   "title": "Technology giant Microsoft completes acquisition of GitHub",
+   "url": "https://en.wikinews.org/?curid=2854643",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.7747,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.5555,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-05-23",
+   "label": "Business",
+   "title": "Software giant Adobe Systems to acquire Magento Commerce for US$1.68 billion",
+   "url": "https://en.wikinews.org/?curid=2843493",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.5968,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.7794,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-03-24",
+   "label": "Business",
+   "title": "Charles Lazarus, founder of US-based toy retail giant Toys 'R' Us, dies at 94",
+   "url": "https://en.wikinews.org/?curid=2838867",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9674,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9644,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-03-15",
+   "label": "Business",
+   "title": "US toy retail giant Toys 'R' Us files for liquidation in United States",
+   "url": "https://en.wikinews.org/?curid=2838274",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9687,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9685,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-03-04",
+   "label": "Business",
+   "title": "Maria Contreras-Sweet Group buys The Weinstein Company assets, saves it from bankruptcy",
+   "url": "https://en.wikinews.org/?curid=2837244",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9487,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9544,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-03-02",
+   "label": "Business",
+   "title": "Amazon to buy smart doorbell startup Ring",
+   "url": "https://en.wikinews.org/?curid=2837166",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.6196,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.5631,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-05-03",
+   "label": "Sci/Tech",
+   "title": "Wikimedia Foundation closes Wikinews after 21 years",
+   "url": "https://en.wikinews.org/?curid=3088290",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.6665,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.7266,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2026-01-15",
+   "label": "Sci/Tech",
+   "title": "Roblox player uncovers cheating, awarded Guinness World Record",
+   "url": "https://en.wikinews.org/?curid=3065598",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9543,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9328,
+    "right": true,
+    "warned": true
+   }
+  },
+  {
+   "date": "2025-07-10",
+   "label": "Sci/Tech",
+   "title": "20-year-old astrophotographer captures rare solar eclipse on Saturn",
+   "url": "https://en.wikinews.org/?curid=3017543",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9703,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9706,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-06-12",
+   "label": "Sci/Tech",
+   "title": "Players line up for the launch of the Nintendo Switch 2 in New York City",
+   "url": "https://en.wikinews.org/?curid=3016239",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.8952,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.8757,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-05-16",
+   "label": "Sci/Tech",
+   "title": "Thai officials seize 238 tons of illegal e-waste at Bangkok port",
+   "url": "https://en.wikinews.org/?curid=3014716",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9285,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9646,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-04-23",
+   "label": "Sci/Tech",
+   "title": "Researchers film colossal squid in its natural habitat for the first time",
+   "url": "https://en.wikinews.org/?curid=3013034",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9667,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9672,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-03-06",
+   "label": "Sci/Tech",
+   "title": "New Zealand court overturns Whakaari Management Limited conviction",
+   "url": "https://en.wikinews.org/?curid=3009713",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.7165,
+    "right": false,
+    "warned": true
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9389,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-02-25",
+   "label": "Sci/Tech",
+   "title": "NASA revises asteroid 2024 YR4 threat, near-zero chance of Earth impact",
+   "url": "https://en.wikinews.org/?curid=3009433",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9669,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9659,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-02-14",
+   "label": "Sci/Tech",
+   "title": "International Asteroid Warning Network issues alert on asteroid 2024 YR4 impact risk in 2032",
+   "url": "https://en.wikinews.org/?curid=3008096",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9611,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9399,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2025-01-09",
+   "label": "Sci/Tech",
+   "title": "Chilean president Gabriel Boric makes historic trip to South Pole becoming the first head of state to visit and third head of government",
+   "url": "https://en.wikinews.org/?curid=3006474",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9702,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9666,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2024-08-30",
+   "label": "Sci/Tech",
+   "title": "SpaceX will return stranded astronauts in February 2025, NASA announces",
+   "url": "https://en.wikinews.org/?curid=3000025",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9695,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9694,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2024-04-25",
+   "label": "Sci/Tech",
+   "title": "Industry leaders see energy supply as the next hurdle for AI",
+   "url": "https://en.wikinews.org/?curid=2992274",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.5455,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.6332,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-09-29",
+   "label": "Sci/Tech",
+   "title": "West Midlands, UK Metro stops open at Pipers Row, Wolverhampton Railway Station",
+   "url": "https://en.wikinews.org/?curid=2979655",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.7647,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.8624,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-09-26",
+   "label": "Sci/Tech",
+   "title": "NASA's OSIRIS-REx arrives in Houston, US after returning asteroid samples to Earth",
+   "url": "https://en.wikinews.org/?curid=2980176",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9682,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9687,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-07-02",
+   "label": "Sci/Tech",
+   "title": "European Space Agency's Euclid telescope launches from Florida, US",
+   "url": "https://en.wikinews.org/?curid=2974932",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9714,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9706,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-05-17",
+   "label": "Sci/Tech",
+   "title": "Scientists: Rock that hit New Jersey home is 4.6 billion-year-old meteorite",
+   "url": "https://en.wikinews.org/?curid=2971892",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9682,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9693,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-05-12",
+   "label": "Sci/Tech",
+   "title": "New American Psychological Association guidelines: Parents should advise teenagers on social media use, impose restrictions",
+   "url": "https://en.wikinews.org/?curid=2971555",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.8095,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.8772,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-05-09",
+   "label": "Sci/Tech",
+   "title": "First NASA TROPICS satellites launch to monitor tropical storms",
+   "url": "https://en.wikinews.org/?curid=2971362",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.969,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9636,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-02-15",
+   "label": "Sci/Tech",
+   "title": "Saudi Arabia announces astronaut to be nation's first female space traveler",
+   "url": "https://en.wikinews.org/?curid=2965595",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9071,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9607,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2023-02-12",
+   "label": "Sci/Tech",
+   "title": "India launches Small Satellite Launch Vehicle, deploying three low-earth orbit satellites",
+   "url": "https://en.wikinews.org/?curid=2965341",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9527,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.945,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-09-27",
+   "label": "Sci/Tech",
+   "title": "Polyurethane plastic substitute can biodegrade in seawater, say scientists",
+   "url": "https://en.wikinews.org/?curid=2956718",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9628,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9642,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-07-15",
+   "label": "Sci/Tech",
+   "title": "First deep space images from James Webb Space Telescope released",
+   "url": "https://en.wikinews.org/?curid=2951640",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9668,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9683,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-06-03",
+   "label": "Sci/Tech",
+   "title": "Scientists discover seagrass off Australia is world's largest plant",
+   "url": "https://en.wikinews.org/?curid=2949102",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9619,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9606,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-03-19",
+   "label": "Sci/Tech",
+   "title": "Scientists announce decoy-proof Ebola antibodies",
+   "url": "https://en.wikinews.org/?curid=2943542",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9608,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9636,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-03-10",
+   "label": "Sci/Tech",
+   "title": "Lost Antarctic shipwreck from 1915 Shackleton expedition, Endurance, rediscovered",
+   "url": "https://en.wikinews.org/?curid=2942367",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9679,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9676,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-03-08",
+   "label": "Sci/Tech",
+   "title": "Entomological Society of America renames invasive moth",
+   "url": "https://en.wikinews.org/?curid=2941871",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9302,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9166,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-03-05",
+   "label": "Sci/Tech",
+   "title": "30,000-year-old Austrian statue traced to stone from Italy",
+   "url": "https://en.wikinews.org/?curid=2941482",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9645,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.5546,
+    "right": true,
+    "warned": true
+   }
+  },
+  {
+   "date": "2022-02-18",
+   "label": "Sci/Tech",
+   "title": "Scientists use DNA analysis to track elephant poaching networks",
+   "url": "https://en.wikinews.org/?curid=2940349",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9609,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9653,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-02-11",
+   "label": "Sci/Tech",
+   "title": "Ten-year Tennessee study shows preschool associated with poorer student performance",
+   "url": "https://en.wikinews.org/?curid=2940132",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9296,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9427,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2022-01-29",
+   "label": "Sci/Tech",
+   "title": "James Webb Space Telescope moves to final orbit",
+   "url": "https://en.wikinews.org/?curid=2937193",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9696,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9712,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-07-24",
+   "label": "Sci/Tech",
+   "title": "According to recent study, deaths in India number roughly 4 million during COVID-19 pandemic",
+   "url": "https://en.wikinews.org/?curid=2926957",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.9135,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.9292,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-07-05",
+   "label": "Sci/Tech",
+   "title": "Ransomware attack hits over 200 US companies, forces Swedish grocery chain to close",
+   "url": "https://en.wikinews.org/?curid=2925714",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.8229,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.66,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2021-04-07",
+   "label": "Sci/Tech",
+   "title": "NASA's helicopter Ingenuity survives its first night at Mars",
+   "url": "https://en.wikinews.org/?curid=2919518",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9613,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9698,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-12-25",
+   "label": "Sci/Tech",
+   "title": "'Earth-based life can survive in hydrogen-rich atmospheres': MIT professor Dr Seager tells Wikinews about her research on organisms thriving in oxygen-less environment",
+   "url": "https://en.wikinews.org/?curid=2907434",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9658,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9604,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-12-18",
+   "label": "Sci/Tech",
+   "title": "Gregory Kurtzer discusses plans for Rocky Linux with Wikinews as Red Hat announces moving focus away from CentOS",
+   "url": "https://en.wikinews.org/?curid=2911293",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9512,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9581,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-12-14",
+   "label": "Sci/Tech",
+   "title": "Red Hat to move focus away from CentOS in favour of Stream; CentOS team discuss implications with Wikinews",
+   "url": "https://en.wikinews.org/?curid=2911067",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9406,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9472,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-07-07",
+   "label": "Sci/Tech",
+   "title": "Astronomer Anthony Boccaletti discusses observation of birth of potential exoplanet with Wikinews",
+   "url": "https://en.wikinews.org/?curid=2897504",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9716,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9722,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-06-30",
+   "label": "Sci/Tech",
+   "title": "Open source game developer Perttu Ahola talks about Minetest with Wikinews",
+   "url": "https://en.wikinews.org/?curid=2899539",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9608,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9555,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-06-28",
+   "label": "Sci/Tech",
+   "title": "Neanderthals 'knew what they were doing': Archæologist Dr Naomi Martisius discusses her findings about Neanderthals' behaviour with Wikinews",
+   "url": "https://en.wikinews.org/?curid=2896533",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9659,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9595,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-05-31",
+   "label": "Sci/Tech",
+   "title": "SpaceX successfully launches its first crewed spaceflight",
+   "url": "https://en.wikinews.org/?curid=2896804",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9721,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9695,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-05-22",
+   "label": "Sci/Tech",
+   "title": "Astronomer tells Wikinews about discovery of closest black hole known so far",
+   "url": "https://en.wikinews.org/?curid=2895775",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.972,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9718,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-04-30",
+   "label": "Sci/Tech",
+   "title": "Neuroscientists tell Wikinews about empathy and harm aversion observed in lab rats",
+   "url": "https://en.wikinews.org/?curid=2893319",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.962,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9603,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-03-26",
+   "label": "Sci/Tech",
+   "title": "Florida frog skull survey shows spikes, say scientists",
+   "url": "https://en.wikinews.org/?curid=2892035",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.969,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9702,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2020-03-12",
+   "label": "Sci/Tech",
+   "title": "British mathematician Richard K. Guy dies at 103",
+   "url": "https://en.wikinews.org/?curid=2891267",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9478,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9635,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-11-23",
+   "label": "Sci/Tech",
+   "title": "Researchers break down deaths due to power plant pollution in the United States",
+   "url": "https://en.wikinews.org/?curid=2883606",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9134,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9134,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-11-21",
+   "label": "Sci/Tech",
+   "title": "Slippery business: Materials scientists invent new coating for self-cleaning, water-efficient toilets",
+   "url": "https://en.wikinews.org/?curid=2883492",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9248,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9035,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-11-16",
+   "label": "Sci/Tech",
+   "title": "Ancient Egyptians collected wild ibis birds for sacrifice, says study",
+   "url": "https://en.wikinews.org/?curid=2883260",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9685,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9702,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-11-13",
+   "label": "Sci/Tech",
+   "title": "Lost 52 Project announces discovery of wrecked sub near Okinawa",
+   "url": "https://en.wikinews.org/?curid=2883037",
+   "headline_and_lead": {
+    "answer": "World",
+    "confidence": 0.8491,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "World",
+    "confidence": 0.5702,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-10-25",
+   "label": "Sci/Tech",
+   "title": "Wash your hands or else spread superbug E. coli, say scientists",
+   "url": "https://en.wikinews.org/?curid=2881740",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.8006,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.8104,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-10-12",
+   "label": "Sci/Tech",
+   "title": "Scientists describe how 'upside-down rivers' of warm water break Antarctica's ice shelf",
+   "url": "https://en.wikinews.org/?curid=2880651",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9671,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9686,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-10-10",
+   "label": "Sci/Tech",
+   "title": "Swedish academy announces 2019 Nobel Prize winners in physics",
+   "url": "https://en.wikinews.org/?curid=2880536",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9329,
+    "right": true,
+    "warned": true
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.948,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-10-05",
+   "label": "Sci/Tech",
+   "title": "Voracious fish defend coral reefs against warming, say scientists",
+   "url": "https://en.wikinews.org/?curid=2880165",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9611,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9662,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-09-14",
+   "label": "Sci/Tech",
+   "title": "Astronomers find water vapour in atmosphere of exoplanet K2-18b",
+   "url": "https://en.wikinews.org/?curid=2878448",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9705,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9695,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-08-15",
+   "label": "Sci/Tech",
+   "title": "Scientists report two life-saving treatments for Ebola",
+   "url": "https://en.wikinews.org/?curid=2875261",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9329,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9589,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-08-06",
+   "label": "Sci/Tech",
+   "title": "French inventor Franky Zapata successfully crosses English Channel on jet-powered hoverboard",
+   "url": "https://en.wikinews.org/?curid=2874250",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9106,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.8789,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-05-05",
+   "label": "Sci/Tech",
+   "title": "Scientific study suggests dinosaurs flapped their wings as they ran",
+   "url": "https://en.wikinews.org/?curid=2867213",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9692,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9693,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-04-30",
+   "label": "Sci/Tech",
+   "title": "Wikinews attends Maker Faire in Tyler, Texas",
+   "url": "https://en.wikinews.org/?curid=2866860",
+   "headline_and_lead": {
+    "answer": "Business",
+    "confidence": 0.9677,
+    "right": false,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Business",
+    "confidence": 0.9656,
+    "right": false,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-04-11",
+   "label": "Sci/Tech",
+   "title": "New studies may bring slug-made glues closer to use in medicine",
+   "url": "https://en.wikinews.org/?curid=2865891",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9393,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.826,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-03-05",
+   "label": "Sci/Tech",
+   "title": "SpaceX Crew Dragon capsule docks with International Space Station",
+   "url": "https://en.wikinews.org/?curid=2863121",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9642,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9622,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-02-23",
+   "label": "Sci/Tech",
+   "title": "Zebra stripes may 'dazzle' pathogen-packing horse flies, say scientists",
+   "url": "https://en.wikinews.org/?curid=2862731",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.961,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9576,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-02-11",
+   "label": "Sci/Tech",
+   "title": "Pioneering oceanographer Walter Munk dies of pneumonia in California",
+   "url": "https://en.wikinews.org/?curid=2861937",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9605,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9679,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-01-27",
+   "label": "Sci/Tech",
+   "title": "Male Magellanic penguins pine for pairings: Wikinews interviews biologist Natasha Gownaris",
+   "url": "https://en.wikinews.org/?curid=2859425",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9687,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9679,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-01-26",
+   "label": "Sci/Tech",
+   "title": "US study finds correlation between youth suicide, household gun ownership",
+   "url": "https://en.wikinews.org/?curid=2860456",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.551,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.8883,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-01-12",
+   "label": "Sci/Tech",
+   "title": "Scientists report correlation between locations of Easter Island statues and water resources",
+   "url": "https://en.wikinews.org/?curid=2859919",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9625,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9638,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2019-01-09",
+   "label": "Sci/Tech",
+   "title": "Simple animals could live in Martian brines: Wikinews interviews planetary scientist Vlada Stamenković",
+   "url": "https://en.wikinews.org/?curid=2854354",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9687,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9703,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-12-28",
+   "label": "Sci/Tech",
+   "title": "Police warn new drone owners to obey law after disruption at UK's Gatwick Airport",
+   "url": "https://en.wikinews.org/?curid=2858439",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.6071,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.7762,
+    "right": true,
+    "warned": true
+   }
+  },
+  {
+   "date": "2018-11-29",
+   "label": "Sci/Tech",
+   "title": "NASA's InSight Lander makes it to Mars",
+   "url": "https://en.wikinews.org/?curid=2856568",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9674,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9625,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-10-12",
+   "label": "Sci/Tech",
+   "title": "Manned Soyuz space mission aborts during launch",
+   "url": "https://en.wikinews.org/?curid=2853623",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9625,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9523,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-10-10",
+   "label": "Sci/Tech",
+   "title": "UN Report on Global Warming calls for rapid 'unprecedented' changes globally to limit planetary warming to 1.5 degree C",
+   "url": "https://en.wikinews.org/?curid=2853420",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.8784,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9116,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-09-26",
+   "label": "Sci/Tech",
+   "title": "Study suggests Mars hosted life-sustaining habitat for millions of years",
+   "url": "https://en.wikinews.org/?curid=2852392",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9681,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.969,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-09-20",
+   "label": "Sci/Tech",
+   "title": "NASA's TESS spacecraft reports its first exoplanet",
+   "url": "https://en.wikinews.org/?curid=2852092",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.969,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9703,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-08-25",
+   "label": "Sci/Tech",
+   "title": "Fossil genome shows hybrid of two extinct species of human",
+   "url": "https://en.wikinews.org/?curid=2850144",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9691,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9694,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-31",
+   "label": "Sci/Tech",
+   "title": "Total lunar eclipse occurs in July 2018",
+   "url": "https://en.wikinews.org/?curid=2848733",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9592,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9689,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-21",
+   "label": "Sci/Tech",
+   "title": "Cretaceous baby snake fossil found in Myanmar",
+   "url": "https://en.wikinews.org/?curid=2848204",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9674,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9695,
+    "right": true,
+    "warned": false
+   }
+  },
+  {
+   "date": "2018-07-19",
+   "label": "Sci/Tech",
+   "title": "US astronomers announce discovering ten tiny Jovian satellites",
+   "url": "https://en.wikinews.org/?curid=2848090",
+   "headline_and_lead": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9626,
+    "right": true,
+    "warned": false
+   },
+   "headline": {
+    "answer": "Sci/Tech",
+    "confidence": 0.9647,
+    "right": true,
+    "warned": false
+   }
+  }
+ ]
+}

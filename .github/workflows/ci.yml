@@ -40,6 +40,10 @@ jobs:
       - run: python scripts/build_web.py
       - run: npm test
         working-directory: web
+      - if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
 
   docker:
     runs-on: ubuntu-latest
@@ -56,3 +60,18 @@ jobs:
           docker image ls news-topic-api --format 'Image size: {{.Size}}'
       - if: failure()
         run: docker logs api
+
+  # Put the browser demo online, only from main and only if everything above passed.
+  pages:
+    needs: [test, web, docker]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

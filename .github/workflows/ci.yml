@@ -40,6 +40,10 @@ jobs:
       - run: python scripts/build_web.py
       - run: npm test
         working-directory: web
+      # The finished page, used like a visitor in the engines of Chrome, Firefox and Safari.
+      - run: pip install pytest==9.2.0 playwright==1.66.1
+      - run: playwright install --with-deps chromium firefox webkit
+      - run: python -m pytest -q web
       - if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: actions/upload-pages-artifact@v5
         with:

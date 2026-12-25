@@ -6,6 +6,8 @@ A news-topic classifier that is trained, optimized and served entirely on a lapt
 
 **[Try it in your browser](https://youssefmohammedex-code.github.io/cpu-text-classifier/)** (downloads about 20 MB the first time; your text stays on your device).
 
+**[Get the model on Hugging Face](https://huggingface.co/youssefmohammad/minilm-ag-news)** to use it in your own code, with `transformers` or ONNX Runtime.
+
 <a href="https://youssefmohammedex-code.github.io/cpu-text-classifier/"><img src="docs/demo.png" alt="The demo page for the headline San Diego joins US-wide No Kings protests. A green band for Sports fills 88% of the page, and the words Kings, Diego and joins are the heaviest" width="760"></a>
 
 The page is the chart: each topic's band is as wide as it is likely, and the words that pushed the answer are heavier. This one is a mistake, and "Kings" caused it. Strike that word out and the page turns to World.

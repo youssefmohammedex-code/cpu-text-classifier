@@ -128,7 +128,7 @@ class OnnxClassifier:
         """Logits and mean hidden states (None without a news check), in the order of `texts`.
 
         Texts are sorted by length and run in batches of `batch_size`, so short texts aren't padded to the
-        length of a long one: on dev this doubles the texts per second (README, "Sorting texts by length").
+        length of a long one: on dev this doubles the texts per second (docs/experiments.md).
         """
         encs = self.tokenizer.encode_batch(texts)
         order = sorted(range(len(encs)), key=lambda i: len(encs[i].ids))

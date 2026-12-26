@@ -17,8 +17,10 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import Depends, FastAPI
-from fastapi.responses import FileResponse
+from fastapi import Depends, FastAPI, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from textclf.predictor import OnnxClassifier, Prediction
@@ -79,6 +81,13 @@ app = FastAPI(title="News topic classifier",
               description="Classifies English news text as World, Sports, Business or Sci/Tech. "
                           "MiniLM fine-tuned on AG News, served with ONNX Runtime on the CPU.",
               version="1.0.0")
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(_: Request, exc: RequestValidationError) -> JSONResponse:
+    """FastAPI's usual 422 answer without the rejected input: repeating half an emoji or a NaN made it fail with a 500."""
+    errors = [{k: v for k, v in e.items() if k != "input"} for e in exc.errors()]
+    return JSONResponse({"detail": jsonable_encoder(errors)}, status_code=422)
 
 
 @app.get("/", include_in_schema=False)

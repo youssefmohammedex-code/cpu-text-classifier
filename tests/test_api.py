@@ -59,6 +59,15 @@ def test_predict_rejects_bad_input(client, fake, body):
     assert fake.calls == []
 
 
+@pytest.mark.parametrize("raw", [b'{"text": "\\ud83d"}', b'{"text": NaN}', b'{"text": '])
+@pytest.mark.parametrize("path", ["/predict", "/explain"])
+def test_input_that_cannot_be_repeated_is_rejected_not_a_crash(client, fake, path, raw):
+    r = client.post(path, content=raw, headers={"Content-Type": "application/json"})
+    assert r.status_code == 422
+    assert r.json()["detail"][0]["msg"]
+    assert fake.calls == []
+
+
 @pytest.mark.parametrize("texts", [[], ["ok", ""], ["x"] * (MAX_BATCH + 1)])
 def test_batch_rejects_bad_input(client, fake, texts):
     assert client.post("/predict/batch", json={"texts": texts}).status_code == 422

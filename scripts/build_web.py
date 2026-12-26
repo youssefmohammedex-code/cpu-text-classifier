@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +23,7 @@ SITE = ROOT / "site"
 
 def main() -> int:
     SITE.mkdir(exist_ok=True)
-    for name in ("index.html", "page.js", "worker.js", "classifier.js"):
+    for name in ("index.html", "style.css", "page.js", "worker.js", "classifier.js", "shared.png"):
         shutil.copy(ROOT / "web" / name, SITE / name)
     shutil.copy(RUNTIME / "dist" / "ort.wasm.bundle.min.mjs", SITE / "ort.js")  # some servers don't know .mjs
     shutil.copy(RUNTIME / "dist" / "ort-wasm-simd-threaded.wasm", SITE / "ort-wasm-simd-threaded.wasm")
@@ -43,6 +44,7 @@ def main() -> int:
     config["vocab"] = sorted(vocab, key=vocab.get)
     (SITE / "config.json").write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
     (SITE / ".nojekyll").touch()
+    subprocess.run(["node", "web/answers.js"], cwd=ROOT, check=True)  # headlines.json
     print(f"site/: {sum(f.stat().st_size for f in SITE.iterdir()) / 1e6:.0f} MB")
     return 0
 

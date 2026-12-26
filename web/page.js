@@ -1,46 +1,42 @@
 const $ = id => document.getElementById(id);
 
-// Real headlines from Wikinews, with the topic its editors chose. The model gets some of them wrong.
-const EXAMPLES = [
-  {text: "Kenya's Brigid Kosgei sets new world record at Chicago Marathon", filed: "Sports", id: 2880972},
-  {text: "San Diego joins US-wide No Kings protests", filed: "World", id: 3016797},
-  {text: "Technology giant Microsoft completes acquisition of GitHub", filed: "Business", id: 2854643},
-  {text: "Zebra stripes may 'dazzle' pathogen-packing horse flies, say scientists", filed: "Sci/Tech", id: 2862731},
-  {text: "Ross Edgley swims around Great Britain for first time in history", filed: "Sports", id: 2855230},
-  {text: "German unemployment tops three million for first time since 2015", filed: "Business", id: 3021350},
-  {text: "Competitive local elections held in England", filed: "World", id: 3013869},
-  {text: "BBC apologises after 'Manchester United are rubbish' appears on news ticker", filed: "Sports", id: 2948597},
-];
 // Below this, leaving the word out barely moves the answer, and int8 rounding alone can move a weight by 0.1 to 0.2.
 const MATTERS = 0.5;
 const NORMAL = 520; // the headline's font weight
 
-const worker = new Worker(new URL("./worker.js", import.meta.url), {type: "module"});
-const topics = [...document.querySelectorAll("#field div")].map(band => band.dataset.topic);
-let ready = false, example = 0;
+const bands = [...$("sections").children];
+const topics = bands.map(band => band.dataset.topic);
+let headlines = []; // the ready ones, answered when the page was built (answers.js)
+let ready = false, failed = "", loaded = 0;
 let textId = 0, strikeId = 0; // the newest requests; answers to older ones are dropped
-let text = "", source = null, words = [], answer = null; // words: {start, end, button}
-let explained = ""; // what the weights of the words say
+let text = "", source = null, words = [], answer = null; // words: {start, end, button, weight, without}
+let typing = false, busy = false, typed = null; // while you type: one text at a time, always the newest
 
-const percent = p => `${Math.round(p * 100)}%`;
-const DOUBT = "The model doubts this is English news, so the page is faded and the topic may mean nothing. ";
+const percent = p => (p > 0.99 && p < 1 ? ">99%" : p > 0 && p < 0.01 ? "<1%" : `${Math.round(p * 100)}%`);
+const sure = ({label, confidence}) => `${label}, ${percent(confidence).replace(">", "over ")} sure`;
+const DOUBT = "The model isn’t sure this is English news, so the page is faded and the answer may mean nothing. ";
 const struck = () => words.filter(w => w.button.getAttribute("aria-pressed") === "true");
+const bare = word => word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "") || word;
+const loading = () => failed || `The model is still loading, ${Math.round(loaded * 100)}% of 19 MB. This happens once.`;
 
 function element(tag, content, properties = {}) {
   return Object.assign(document.createElement(tag), {textContent: content}, properties);
 }
 
-function divide(scores, doubted) {
-  for (const topic of topics) {
-    const share = scores?.[topic] ?? 1 / topics.length, box = $("scores").querySelector(`[data-topic="${topic}"] dd`);
-    $("field").querySelector(`[data-topic="${topic}"]`).style.flexGrow = share;
-    box.textContent = scores ? percent(share) : "";
-    box.style.fontWeight = Math.round(300 + 600 * share);
+/** Open the sections as wide as their topics are likely. Without an answer they share the page. */
+function open(prediction) {
+  for (const band of bands) {
+    const topic = band.dataset.topic, share = prediction?.scores[topic];
+    band.style.flexGrow = 100 * (share ?? 1 / topics.length);
+    band.querySelector("b").textContent = prediction ? percent(share) : "";
+    band.classList.toggle("top", topic === prediction?.label);
   }
-  document.body.classList.toggle("doubted", doubted);
+  if (prediction) $("paper").dataset.topic = prediction.label; else delete $("paper").dataset.topic;
+  $("paper").classList.toggle("doubted", Boolean(prediction?.warning));
 }
 
 function size(target, length) {
+  target.classList.toggle("large", length > 44 && length <= 90);
   target.classList.toggle("medium", length > 90 && length <= 280);
   target.classList.toggle("long", length > 280);
 }
@@ -51,30 +47,36 @@ function setHeadline() {
   let at = 0;
   for (const match of text.matchAll(/\S+/g)) {
     const start = match.index, end = start + match[0].length;
-    const button = element("button", match[0], {type: "button", disabled: !ready});
+    const button = element("button", match[0], {type: "button"});
     button.setAttribute("aria-pressed", "false");
     button.addEventListener("click", () => strike(button));
     parts.push(text.slice(at, start), button);
-    words.push({start, end, button});
+    words.push({start, end, button, weight: 0});
     at = end;
   }
   $("headline").replaceChildren(...parts, text.slice(at));
   size($("headline"), text.length);
 }
 
+/** Show a ready headline (`from`) or your own text. */
 function show(newText, from = null) {
   text = newText.trim();
   source = from;
   answer = null;
-  explained = "";
   textId++;
   strikeId++;
   setHeadline();
   edit(false);
-  $("restore").hidden = true;
+  $("try").hidden = $("restore").hidden = true;
   $("reading").textContent = "";
-  if (ready) {
-    $("verdict").textContent = "Reading…";
+  for (const button of document.querySelectorAll(".columns button")) button.setAttribute("aria-current", String(button.dataset.text === text));
+  if (from) {
+    answer = from.answer;
+    weigh(from.words);
+    showAnswer();
+  } else {
+    open(null);
+    $("verdict").textContent = ready ? "Reading…" : loading();
     worker.postMessage({id: textId, text, weigh: true});
   }
 }
@@ -90,108 +92,191 @@ function reread() {
   strikeId++;
   const gone = struck();
   $("restore").hidden = !gone.length;
+  $("restore").textContent = gone.length === 1 ? "Put it back" : "Put them back";
+  $("try").hidden = gone.length > 0 || !$("try").textContent;
   if (!gone.length) {
     if (answer) showAnswer();
     return;
   }
+  if (gone.length === 1 && gone[0].without) return showStruck(gone[0].without);
   let rest = "", at = 0;
   for (const {start, end} of gone) {
     rest += text.slice(at, start);
     at = end;
   }
+  if (!ready) $("verdict").textContent = loading();
   worker.postMessage({id: textId, strike: strikeId, text: rest + text.slice(at)});
 }
 
-function sentence(before, {label, confidence, warning}, extra = []) {
-  $("verdict").replaceChildren(`${before}${label}, ${percent(confidence)} sure.`, ...extra);
-  return Boolean(warning);
+function showAnswer() {
+  open(answer);
+  $("verdict").replaceChildren(`${sure(answer)}.`);
+  if (source) {
+    const link = element("a", "Wikinews’s editors", {href: source.url});
+    const note = element("span", " ");
+    note.append(link, source.filed === answer.label ? " put it there too." : ` put it in ${source.filed} instead.`);
+    $("verdict").append(note);
+  }
+  explain();
 }
 
-function showAnswer() {
-  const extra = [];
-  if (source) {
-    const link = element("a", `filed it under ${source.filed}`, {href: `https://en.wikinews.org/?curid=${source.id}`});
-    const note = element("span", " Wikinews ");
-    note.append(link, ".");
-    extra.push(note);
-  }
-  divide(answer.scores, sentence("The model says ", answer, extra));
-  if (explained) $("reading").textContent = explained;
+/** What the weights of the words say, once they are there. */
+function explain() {
+  if (!words.some(w => w.known)) return;
+  const pushed = words.some(w => w.weight >= MATTERS), away = words.some(w => w.weight <= -MATTERS);
+  $("reading").textContent = (answer.warning ? DOUBT : "") + (pushed || away
+    ? `${pushed ? `Heavy words pushed it towards ${answer.label}. ` : ""}${away ? "Thin words pushed it away. " : ""}Click any word to take it out.`
+    : "No single word decided this. Take out a few and see how long the answer holds.");
 }
 
 function showStruck(prediction) {
-  const gone = struck();
-  const before = gone.length === 1 ? `Without “${gone[0].button.textContent}”: ` : `Without those ${gone.length} words: `;
-  divide(prediction.scores, sentence(before, prediction));
-  $("reading").textContent = (prediction.warning ? DOUBT : "") + `Click ${gone.length === 1 ? "the word" : "a struck word"} again to put it back.`;
+  const gone = struck(), changed = answer && prediction.label !== answer.label;
+  open(prediction);
+  $("verdict").textContent = `Without ${gone.length === 1 ? `“${bare(gone[0].button.textContent)}”` : `those ${gone.length} words`}, it’s ${changed ? "" : "still "}${sure(prediction)}.`;
+  $("reading").textContent = prediction.warning ? DOUBT : "";
 }
 
-function showWeights(weighed) {
-  const weights = new Map(weighed.map(w => [w.start, w.weight]));
+/** Draw every word as heavy as its push, and offer to take out the one that matters most. */
+function weigh(weighed) {
+  const found = new Map(weighed.map(w => [w.start, w]));
   const most = Math.max(1, ...weighed.map(w => Math.abs(w.weight)));
-  let any = false;
-  for (const {start, button} of words) {
-    const weight = weights.get(start);
+  for (const word of words) {
+    const {button} = word, {weight, without} = found.get(word.start) ?? {};
     if (weight === undefined) { // past the 128 tokens the model reads
       button.disabled = true;
       button.title = "The model stops reading before this word";
       continue;
     }
+    Object.assign(word, {weight, without, known: true});
     if (Math.abs(weight) < MATTERS) continue;
-    any = true;
     const share = Math.abs(weight) / most;
     button.style.setProperty("--weight", Math.round(weight > 0 ? 620 + 280 * share : NORMAL - 120 - 220 * share));
     button.style.setProperty("--width", `${Math.round(weight > 0 ? 104 + 21 * share : 92 - 22 * share)}%`);
     button.title = weight > 0 ? `Pushed towards ${answer.label}` : `Pushed away from ${answer.label}`;
   }
-  explained = (answer.warning ? DOUBT : "") + (any
-    ? `The heavy words pushed it towards ${answer.label}, and the thin ones pushed away. Click a word to strike it out.`
-    : "No single word decides this one. Strike out a few and see how long the answer holds.");
-  if (!struck().length) $("reading").textContent = explained;
+  // Best is a word that changes the answer; that is only known in advance for the ready headlines
+  const flips = words.filter(w => w.without && w.without.label !== answer.label && !w.without.warning);
+  const best = flips.length ? flips.reduce((a, b) => (b.without.confidence > a.without.confidence ? b : a))
+    : words.reduce((a, b) => (b.weight > a.weight ? b : a));
+  const offer = words.length > 1 && (flips.length || best.weight >= MATTERS);
+  $("try").textContent = offer ? `Take out “${bare(best.button.textContent)}”` : "";
+  $("try").hidden = !offer || struck().length > 0;
+  $("try").onclick = () => {
+    strike(best.button);
+    $("restore").focus();
+  };
 }
 
 function edit(on) {
-  $("form").hidden = !on;
-  $("headline").hidden = $("result").hidden = on;
+  typing = on;
+  $("form").hidden = $("edit").hidden = !on;
+  $("headline").hidden = $("read").hidden = on;
+  $("verdict").setAttribute("aria-live", on ? "off" : "polite"); // a screen reader would talk over your typing
 }
 
-function fail(message) {
-  $("verdict").textContent = message;
+/** Ask for the newest text you typed, one at a time. */
+function follow() {
+  const now = $("text").value;
+  size($("text"), now.length);
+  if (!CSS.supports("field-sizing", "content")) {
+    $("text").style.height = "auto";
+    $("text").style.height = `${$("text").scrollHeight + 5}px`;
+  }
+  if (!now.trim()) {
+    typed = null;
+    open(null);
+    $("verdict").textContent = "";
+    $("reading").textContent = ready ? "The page moves while you type." : loading();
+    return;
+  }
+  typed = now;
+  if (!ready) $("reading").textContent = loading();
+  else if (!busy) send();
 }
 
+function send() {
+  busy = true;
+  worker.postMessage({id: "typing", text: typed});
+  typed = null;
+}
+
+const worker = new Worker(new URL("./worker.js", import.meta.url), {type: "module"});
 worker.onmessage = ({data}) => {
   if (data.type === "progress") {
-    $("verdict").textContent = `Loading the model, ${percent(data.share)}.`;
-    $("reading").textContent = "Until it has read something, every topic gets a quarter of the page.";
+    loaded = data.share;
+    if (typing) $("reading").textContent = loading();
+    else if (!source && !answer) $("verdict").textContent = loading();
   } else if (data.type === "failed") {
-    $("reading").textContent = "";
     fail(`The model could not be loaded: ${data.message}. Check your connection and reload the page.`);
   } else if (data.type === "ready") {
     ready = true;
-    $("verdict").setAttribute("role", "status"); // only now: the loading progress would be read out many times
     $("sort").disabled = false;
-    if ($("form").hidden) show(text, source);
-  } else if (data.id !== textId) {
+    if (typing) follow();
+    else if (!source && !answer) $("verdict").textContent = "Reading…";
+  } else if (data.id === "typing") {
+    busy = false;
+    if (!typing) return;
+    if (typed) send(); // you have typed more since
+    if (data.type === "prediction" && $("text").value.trim()) {
+      open(data.prediction);
+      $("verdict").textContent = `${sure(data.prediction)}.`;
+      $("reading").textContent = data.prediction.warning ? DOUBT : "The page moves while you type.";
+    }
+  } else if (typing || data.id !== textId) {
     return; // about a headline that was replaced
   } else if (data.type === "error") {
-    fail(`The model could not read this text: ${data.message}`);
+    $("verdict").textContent = `The model could not read this text: ${data.message}`;
   } else if (data.strike) {
     if (data.strike === strikeId) showStruck(data.prediction);
   } else if (data.type === "prediction") {
     answer = data.prediction;
+    if (struck().length) return;
     showAnswer();
     $("reading").textContent = "Weighing each word…";
   } else if (data.type === "weighing") {
     if (!struck().length) $("reading").textContent = `Weighing each word, ${percent(data.share)}.`;
   } else if (data.type === "words") {
-    showWeights(data.words);
+    weigh(data.words);
+    if (!struck().length) explain();
   }
 };
-worker.onerror = () => fail("This browser can't run the model. Try a recent Chrome, Edge, Firefox or Safari.");
+worker.onerror = () => fail("This browser can’t run the model. Try a recent Chrome, Edge, Firefox or Safari.");
+
+/** The ready headlines work without the model, so the page only says so when you need it. */
+function fail(message) {
+  failed = message;
+  if (typing) $("reading").textContent = message;
+  else if (!source) $("verdict").textContent = message;
+}
+
+function fillColumns() {
+  for (const headline of headlines) {
+    const {text: title, filed, answer: {label}} = headline;
+    const button = element("button", title, {type: "button"});
+    button.dataset.text = title;
+    if (filed !== label) button.append(" ", element("mark", `Belongs in ${filed}`));
+    button.addEventListener("click", () => {
+      show(title, headline);
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("paper").scrollIntoView({behavior: still ? "auto" : "smooth"});
+    });
+    const item = element("li", "");
+    item.append(button);
+    document.querySelector(`.columns [data-topic="${label}"] ul`).append(item);
+  }
+  const right = headlines.filter(h => h.filed === h.answer.label).length;
+  $("sorted-title").textContent = `${headlines.length} headlines it had never seen, and where it put them`;
+  $("sorted-note").textContent = `These are the newest ${headlines.length / topics.length} of each section from the test set, not the ones it does best on. `
+    + `${right} are where Wikinews’s editors put them. Click one to see why it went there.`;
+  $("sorted").hidden = $("another").hidden = false;
+}
 
 $("form").addEventListener("submit", event => {
   event.preventDefault();
-  if (ready && $("text").value.trim()) show($("text").value);
+  if (ready && $("text").value.trim()) {
+    show($("text").value);
+    $("write").focus();
+  }
 });
 $("text").addEventListener("keydown", event => {
   if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
@@ -201,29 +286,37 @@ $("text").addEventListener("keydown", event => {
     $("cancel").click();
   }
 });
-$("text").addEventListener("input", () => size($("text"), $("text").value.length));
+$("text").addEventListener("input", follow);
 $("write").addEventListener("click", () => {
   $("text").value = source ? "" : text; // start fresh after an example, or go on with your own text
-  size($("text"), $("text").value.length);
   edit(true);
+  $("verdict").textContent = "";
+  follow();
   $("text").focus();
 });
 $("cancel").addEventListener("click", () => {
-  edit(false);
-  if (ready && !answer) show(text, source); // the model finished loading while the box was open
+  show(text, source);
   $("write").focus();
 });
 $("another").addEventListener("click", () => {
-  example = (example + 1) % EXAMPLES.length;
-  show(EXAMPLES[example].text, EXAMPLES[example]);
+  const now = headlines.indexOf(source), next = headlines[(now + 7) % headlines.length]; // 7 steps change the topic every time
+  show(next.text, next);
 });
 $("restore").addEventListener("click", () => {
   for (const {button} of words) button.setAttribute("aria-pressed", "false");
   reread();
-  $("write").focus();
+  ($("try").hidden ? $("write") : $("try")).focus();
 });
 
 $("sort").disabled = true;
-$("verdict").textContent = "Loading the model.";
-divide(null, false);
-show(EXAMPLES[0].text, EXAMPLES[0]);
+open(null);
+try {
+  const response = await fetch("headlines.json");
+  if (!response.ok) throw new Error(response.status);
+  const {first, ...rest} = await response.json();
+  headlines = rest.headlines;
+  fillColumns();
+  if (!typing && !text) show(first.text, first);
+} catch { // your own headlines still work
+  if (!typing && !text) $("write").click();
+}

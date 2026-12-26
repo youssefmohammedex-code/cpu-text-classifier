@@ -4,13 +4,13 @@
 
 A news-topic classifier that is trained, optimized and served entirely on a laptop CPU (AMD Ryzen 7 4750U, 16 GB RAM, no GPU). It sorts English news text into **World, Sports, Business or Sci/Tech**.
 
-**[Try it in your browser](https://youssefmohammedex-code.github.io/cpu-text-classifier/)** (downloads about 20 MB the first time; your text stays on your device).
+**[Try it in your browser](https://youssefmohammedex-code.github.io/cpu-text-classifier/)** (your own headlines need a 19 MB download the first time; what you type stays on your device).
 
 **[Get the model on Hugging Face](https://huggingface.co/youssefmohammad/minilm-ag-news)** to use it in your own code, with `transformers` or ONNX Runtime.
 
-<a href="https://youssefmohammedex-code.github.io/cpu-text-classifier/"><img src="docs/demo.png" alt="The demo page for the headline San Diego joins US-wide No Kings protests. A green band for Sports fills 88% of the page, and the words Kings, Diego and joins are the heaviest" width="760"></a>
+<a href="https://youssefmohammedex-code.github.io/cpu-text-classifier/"><img src="docs/demo.png" alt="The demo page for the headline Kenya's Brigid Kosgei sets new world record at Chicago Marathon. The green of Sports fills most of the page, and Marathon is the heaviest word" width="760"></a>
 
-The page is the chart: each topic's band is as wide as it is likely, and the words that pushed the answer are heavier. This one is a mistake, and "Kings" caused it. Strike that word out and the page turns to World.
+The page is the chart: each section is as wide as it is likely, and the words that pushed the answer are heavier. Here "Marathon" decides: take that word out and the page turns to World. Below it are 24 headlines the model had never seen, in the columns it put them in, mistakes included.
 
 - **Trained without a GPU:** MiniLM-L6 (22.7M parameters), fine-tuned on 20,000 AG News articles in 55 minutes.
 - **2.9× faster and 4× smaller:** one text went from 15.4 ms to 5.3 ms and the model from 91 MB to 23 MB, for 0.07 points of accuracy.

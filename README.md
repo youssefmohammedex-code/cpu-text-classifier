@@ -156,4 +156,4 @@ tests/           pytest suite
 
 ## License
 
-MIT. AG News comes from the [AG corpus of news articles](http://groups.di.unipi.it/~gulli/AG_corpus_of_news_articles.html); see its page for terms of use. The Wikinews texts are by its contributors, under CC BY ([details](docs/experiments.md#6-does-it-still-work-on-recent-news)).
+MIT. AG News comes from the [AG corpus of news articles](https://web.archive.org/web/20261112071833/http://groups.di.unipi.it/~gulli/AG_corpus_of_news_articles.html); see its page for terms of use. The Wikinews texts are by its contributors, under CC BY ([details](docs/experiments.md#6-does-it-still-work-on-recent-news)).
